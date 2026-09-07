@@ -1,0 +1,2 @@
+{"document_id": "duplicate_job", "title": "First Role", "location": "Sydney", "job_type": "Full time", "salary": null, "benefits": [], "description": "First description"}
+{"document_id": "duplicate_job", "title": "Second Role", "location": "Melbourne", "job_type": "Full time", "salary": null, "benefits": [], "description": "Second description with same ID"}

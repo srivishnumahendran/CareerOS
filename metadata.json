@@ -1,0 +1,6 @@
+{
+  "name": "Evidence-Based AI CV Builder",
+  "description": "Scaffold and project organisation for the Evidence-Based AI CV Builder assessment project.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

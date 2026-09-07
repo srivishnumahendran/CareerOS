@@ -1,0 +1,2 @@
+{"document_id": "valid_job_1", "title": "AI Engineer", "location": "Sydney", "job_type": "Full time", "salary": null, "benefits": [], "description": "Valid description"}
+{"document_id": "", "title": "Missing document_id", "location": "Sydney", "job_type": "Full time", "salary": null, "benefits": [], "description": "Invalid because document_id is empty"}
