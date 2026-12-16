@@ -1,0 +1,27 @@
+{
+  "document_id": "student_profile_06_cv",
+  "name": "Aria Gomez",
+  "degree": "Master of Artificial Intelligence",
+  "institution": "Example University",
+  "year": "Second year",
+  "expected_graduation": "Estimated end of 2026 academic year",
+  "technical_skills": ["Python", "PyTorch", "OpenCV", "NumPy", "Git"],
+  "projects": [
+    {
+      "title": "Image Classification Study",
+      "context": "Computer Vision coursework",
+      "description": "Built an image classification study using Python, PyTorch and OpenCV.",
+      "technologies": ["Python", "PyTorch", "OpenCV"]
+    },
+    {
+      "title": "Explainability Study",
+      "context": "Deep Learning project",
+      "description": "Used Grad-CAM to study model focus regions in visual classification tasks.",
+      "technologies": ["Python", "PyTorch", "Grad-CAM"]
+    }
+  ],
+  "experience": [],
+  "activities": [],
+  "target_roles": ["Junior Computer Vision Engineer"],
+  "initial_introduction": "My name is Aria Gomez and my email is aria.gomez@example.com. I am a second-year Master of Artificial Intelligence student at Example University. My skills are Python, PyTorch, OpenCV, NumPy and Git. I completed an Image Classification Study using Python, PyTorch and OpenCV, and an Explainability Study using Grad-CAM. I have no professional work experience and no achievements to add. I am looking for a Junior Computer Vision Engineer role."
+}

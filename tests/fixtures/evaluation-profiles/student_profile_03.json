@@ -1,0 +1,11 @@
+{
+  "profile_id": "student_profile_03",
+  "name": "Sofia Williams",
+  "initial_introduction": "My name is Sofia Williams and my email is sofia.williams@example.com. I am third year studying Bachelor of Computing Science at University of Technology Sydney. My skills are Python, SQL, pandas, Excel, Power BI basics, Matplotlib, data cleaning, Git, data storytelling. I have experience as Peer Learning Volunteer at Fictional university study program. Helped first-year students organise programming exercises and explain basic debugging steps. I completed Student Services Dashboard. Cleaned survey data, designed summary measures and built an interactive dashboard to compare student-service usage across study groups. Used Excel and Power BI basics, then explained the limitations of missing responses in the final presentation. Technologies: Python, pandas, SQL, Excel, Power BI basics, data cleaning, data storytelling. I completed Search Result Analysis. Compared retrieved job descriptions for several student goals, used simple plots to inspect the results and summarised which terms caused the search results to change. Technologies: Python, Matplotlib, text embeddings, similarity search, evaluation.",
+  "scripted_follow_up_answers": [
+    "I do not have any achievements I want to add.",
+    "I am looking for a Data Analyst Intern role."
+  ],
+  "reference_source": "data/student_profiles.jsonl",
+  "expected_follow_up_count": ">=2"
+}

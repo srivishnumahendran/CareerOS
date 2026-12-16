@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+coverage/
+.runtime/
+
+# Local editor/extension state
+.github/modernize/
+.DS_Store
+# Never commit keys or server certificates
+*.pem
+*.key

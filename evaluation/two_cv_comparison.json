@@ -1,0 +1,70 @@
+{
+  "comparison_type": "same_confirmed_profile_two_target_jobs",
+  "profile_id": "student_profile_02",
+  "user_name": "Liam Patel",
+  "profile_hash": "067de87bef7dcb72b1af52e36db26ac7ccfb2d3e4f87e63d8d1a173b7c605ac6",
+  "profile_hash_unchanged": true,
+  "cv_1": {
+    "target_document_id": "graduate_ai_engineer",
+    "filename": "Liam_Patel_graduate_ai_engineer_CV.pdf",
+    "tailored_for": "Graduate AI Engineer",
+    "professional_summary": "Technical skills include Python, pandas, NumPy, scikit-learn. Project work includes Coursework Retrieval Assistant. Seeking AI Intern.",
+    "section_order": [
+      "projects",
+      "education",
+      "skills",
+      "achievements"
+    ],
+    "project_emphasis": [
+      "Coursework Retrieval Assistant",
+      "Text Classification Study"
+    ],
+    "skills_emphasis": [
+      "Python",
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "PyTorch basics",
+      "SQL",
+      "Hugging Face Transformers basics",
+      "Git",
+      "Jupyter Notebook"
+    ]
+  },
+  "cv_2": {
+    "target_document_id": "agentic_ai_engineer",
+    "filename": "Liam_Patel_agentic_ai_engineer_CV.pdf",
+    "tailored_for": "AI Engineer",
+    "professional_summary": "Technical skills include Python, pandas, NumPy, scikit-learn. Project work includes Coursework Retrieval Assistant. Seeking AI Intern.",
+    "section_order": [
+      "projects",
+      "education",
+      "skills",
+      "achievements"
+    ],
+    "project_emphasis": [
+      "Coursework Retrieval Assistant",
+      "Text Classification Study"
+    ],
+    "skills_emphasis": [
+      "Python",
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "PyTorch basics",
+      "SQL",
+      "Hugging Face Transformers basics",
+      "Git",
+      "Jupyter Notebook"
+    ]
+  },
+  "observations": {
+    "target_job_changed": true,
+    "target_heading_changed": true,
+    "summary_changed": false,
+    "section_order_changed": false,
+    "project_order_changed": false,
+    "skills_order_changed": false,
+    "note": "The two final selected target jobs produced limited visible tailoring differences for this particular confirmed profile. This is recorded honestly; the important verified behaviour is that the target job changed while the confirmed profile and profile hash remained stable."
+  }
+}

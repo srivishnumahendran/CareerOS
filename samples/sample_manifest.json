@@ -1,0 +1,33 @@
+{
+  "generated_for_submission": true,
+  "note": "Three candidate-facing sample PDFs. The first two reuse the same Liam Patel confirmed profile for two different target jobs. Profile hashes below are the recorded confirmed-profile hashes from the formal runtime evaluation; if the manually generated sample session displays a different hash, replace the corresponding value before submission.",
+  "samples": [
+    {
+      "sample_id": "sample_01",
+      "profile_id": "student_profile_02",
+      "user_name": "Liam Patel",
+      "target_document_id": "graduate_ai_engineer",
+      "profile_hash": "067de87bef7dcb72b1af52e36db26ac7ccfb2d3e4f87e63d8d1a173b7c605ac6",
+      "filename": "Liam_Patel_graduate_ai_engineer_CV.pdf",
+      "validation_status": "candidate_facing_sample"
+    },
+    {
+      "sample_id": "sample_02",
+      "profile_id": "student_profile_02",
+      "user_name": "Liam Patel",
+      "target_document_id": "agentic_ai_engineer",
+      "profile_hash": "067de87bef7dcb72b1af52e36db26ac7ccfb2d3e4f87e63d8d1a173b7c605ac6",
+      "filename": "Liam_Patel_agentic_ai_engineer_CV.pdf",
+      "validation_status": "candidate_facing_sample"
+    },
+    {
+      "sample_id": "sample_03",
+      "profile_id": "student_profile_05",
+      "user_name": "Ethan Nguyen",
+      "target_document_id": "agentic_ai_engineer",
+      "profile_hash": "5b1d7657249d9122ede6e839ae824b08529b5bfbaca92368502bc29e23b13e9f",
+      "filename": "Ethan_Nguyen_agentic_ai_engineer_CV.pdf",
+      "validation_status": "candidate_facing_sample"
+    }
+  ]
+}

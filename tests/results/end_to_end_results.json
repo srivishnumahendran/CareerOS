@@ -1,0 +1,2694 @@
+{
+  "generated_at": "2026-09-07T14:01:11.248Z",
+  "note": "Runtime pipeline evaluation. Live-dependent checks are explicitly labelled when Gemini is unavailable.",
+  "required_follow_up_expectations": {
+    "student_profile_01": 0,
+    "student_profile_02": 0,
+    "student_profile_03": ">=2",
+    "student_profile_04": ">=1",
+    "student_profile_05": 0
+  },
+  "results": [
+    {
+      "profile_id": "student_profile_01",
+      "name": "Maya Chen",
+      "execution_mode": "live_gemini",
+      "user_id": "user_115d23ad-b1af-4b32-944e-7a4ab6eabc14",
+      "follow_up_count": 0,
+      "profile_hash": "2b3db47cc10ff5c5c88d353201d49591017f30322a5f74962d44614619c0fa2a",
+      "profile_complete": true,
+      "agent_trace": [
+        {
+          "step": 1,
+          "timestamp": "2026-09-07T13:58:51.333Z",
+          "action": {
+            "type": "final_answer",
+            "message": "Your profile is complete! All necessary information has been successfully gathered and verified."
+          },
+          "selection_source": "model"
+        },
+        {
+          "step": 2,
+          "timestamp": "2026-09-07T13:58:53.529Z",
+          "action": {
+            "type": "tool_call",
+            "tool": "job_retrieval_tool",
+            "arguments": {
+              "userId": "user_115d23ad-b1af-4b32-944e-7a4ab6eabc14"
+            }
+          },
+          "selection_source": "model",
+          "tool": "job_retrieval_tool",
+          "tool_arguments": {
+            "userId": "user_115d23ad-b1af-4b32-944e-7a4ab6eabc14"
+          },
+          "observation": {
+            "success": true,
+            "retrieval": {
+              "query_text": "Job Goal: Software Engineering Intern\nSkills: Python, Java, SQL, REST APIs, Git, GitHub, pytest, Jupyter Notebook, Flask, SQLite\nEducation: Bachelor of Computing Science at University of Technology Sydney (third year)\nExperience: Customer Service Assistant | Fictional retail store | Handled customer questions, worked with a small team during busy periods and followed written procedures\nProjects: Team Course Planner: Built a small web API that stores course information and helps students check timetable clashes. Contributed to the Python service layer, SQL queries, REST endpoint design, input validation and unit tests (Python, Flask, SQLite, REST APIs, pytest, Git); AI Coursework Prototype: Created a small tool-call agent prototype that selects local course tools and records each tool result before producing a response (Python, prompt design, tool calling, JSON, Jupyter Notebook)\nAchievements: Presented the Team Course Planner in a group demonstration",
+              "model_used": "gemini-embedding-2",
+              "embedding_backend": "gemini_embedding",
+              "retrieved_jobs": [
+                {
+                  "rank": 1,
+                  "document_id": "agentic_ai_engineer",
+                  "title": "AI Engineer",
+                  "location": "Sydney NSW",
+                  "job_type": "Full-time",
+                  "similarity_score": 0.733,
+                  "supporting_excerpt": "A degree in computer science, software engineering, or a related field;"
+                },
+                {
+                  "rank": 2,
+                  "document_id": "rag_agent_engineer",
+                  "title": "AI Engineer",
+                  "location": "Sydney NSW 2000 (Hybrid)",
+                  "job_type": "Part-time, full-time",
+                  "similarity_score": 0.7218,
+                  "supporting_excerpt": "Develop intelligent enterprise applications that combine large language models with scalable data infrastructure."
+                },
+                {
+                  "rank": 3,
+                  "document_id": "recommendation_systems_ml_engineer",
+                  "title": "Machine Learning Engineer",
+                  "location": "Sydney NSW 2000",
+                  "job_type": "Permanent, full-time",
+                  "similarity_score": 0.7172,
+                  "supporting_excerpt": "A degree in computer science, machine learning, artificial intelligence, statistics, or an equivalent field, together with problem-solving, communication, leadership, and collaboration skills."
+                }
+              ],
+              "total_jobs_evaluated": 9
+            }
+          },
+          "is_fallback": false
+        }
+      ],
+      "profile_tool_observations": [],
+      "retrieval_tool_trace": {
+        "step": 2,
+        "timestamp": "2026-09-07T13:58:53.529Z",
+        "action": {
+          "type": "tool_call",
+          "tool": "job_retrieval_tool",
+          "arguments": {
+            "userId": "user_115d23ad-b1af-4b32-944e-7a4ab6eabc14"
+          }
+        },
+        "selection_source": "model",
+        "tool": "job_retrieval_tool",
+        "tool_arguments": {
+          "userId": "user_115d23ad-b1af-4b32-944e-7a4ab6eabc14"
+        },
+        "observation": {
+          "success": true,
+          "retrieval": {
+            "query_text": "Job Goal: Software Engineering Intern\nSkills: Python, Java, SQL, REST APIs, Git, GitHub, pytest, Jupyter Notebook, Flask, SQLite\nEducation: Bachelor of Computing Science at University of Technology Sydney (third year)\nExperience: Customer Service Assistant | Fictional retail store | Handled customer questions, worked with a small team during busy periods and followed written procedures\nProjects: Team Course Planner: Built a small web API that stores course information and helps students check timetable clashes. Contributed to the Python service layer, SQL queries, REST endpoint design, input validation and unit tests (Python, Flask, SQLite, REST APIs, pytest, Git); AI Coursework Prototype: Created a small tool-call agent prototype that selects local course tools and records each tool result before producing a response (Python, prompt design, tool calling, JSON, Jupyter Notebook)\nAchievements: Presented the Team Course Planner in a group demonstration",
+            "model_used": "gemini-embedding-2",
+            "embedding_backend": "gemini_embedding",
+            "retrieved_jobs": [
+              {
+                "rank": 1,
+                "document_id": "agentic_ai_engineer",
+                "title": "AI Engineer",
+                "location": "Sydney NSW",
+                "job_type": "Full-time",
+                "similarity_score": 0.733,
+                "supporting_excerpt": "A degree in computer science, software engineering, or a related field;"
+              },
+              {
+                "rank": 2,
+                "document_id": "rag_agent_engineer",
+                "title": "AI Engineer",
+                "location": "Sydney NSW 2000 (Hybrid)",
+                "job_type": "Part-time, full-time",
+                "similarity_score": 0.7218,
+                "supporting_excerpt": "Develop intelligent enterprise applications that combine large language models with scalable data infrastructure."
+              },
+              {
+                "rank": 3,
+                "document_id": "recommendation_systems_ml_engineer",
+                "title": "Machine Learning Engineer",
+                "location": "Sydney NSW 2000",
+                "job_type": "Permanent, full-time",
+                "similarity_score": 0.7172,
+                "supporting_excerpt": "A degree in computer science, machine learning, artificial intelligence, statistics, or an equivalent field, together with problem-solving, communication, leadership, and collaboration skills."
+              }
+            ],
+            "total_jobs_evaluated": 9
+          }
+        },
+        "is_fallback": false
+      },
+      "embedding_backend": "gemini_embedding",
+      "expected_primary_document_id": "graduate_ai_engineer",
+      "actual_top_3": [
+        "agentic_ai_engineer",
+        "rag_agent_engineer",
+        "recommendation_systems_ml_engineer"
+      ],
+      "similarity_scores": [
+        0.733,
+        0.7218,
+        0.7172
+      ],
+      "expected_primary_rank": null,
+      "expected_primary_in_top_3": false,
+      "top_3_overlap": 1,
+      "selected_document_id": "agentic_ai_engineer",
+      "matched_skills": [
+        {
+          "candidate_fact": "Bachelor of Computing Science | University of Technology Sydney | third year",
+          "source_fact_ids": [
+            "fact_edu_4b8182d3"
+          ],
+          "job_requirement": "A degree in computer science, software engineering, or a related field",
+          "job_excerpt": "A degree in computer science, software engineering, or a related field"
+        },
+        {
+          "candidate_fact": "Python; Team Course Planner | Built a small web API that stores course information and helps students check timetable clashes. Contributed to the Python service layer, SQL queries, REST endpoint design, input validation and unit tests | Python | Flask | SQLite | REST APIs | pytest | Git; AI Coursework Prototype | Created a small tool-call agent prototype that selects local course tools and records each tool result before producing a response | Python | prompt design | tool calling | JSON | Jupyter Notebook",
+          "source_fact_ids": [
+            "fact_skill_883b9a3a",
+            "fact_proj_edde94e6",
+            "fact_proj_78261091"
+          ],
+          "job_requirement": "two or more years of Python development",
+          "job_excerpt": "two or more years of Python development"
+        }
+      ],
+      "missing_requirements": [
+        {
+          "requirement": "two or more years of Python development",
+          "job_excerpt": "two or more years of Python development"
+        },
+        {
+          "requirement": "experience developing and deploying LLM orchestration, RAG, or AI-agent solutions",
+          "job_excerpt": "experience developing and deploying LLM orchestration, RAG, or AI-agent solutions"
+        },
+        {
+          "requirement": "modern AI tooling and orchestration frameworks",
+          "job_excerpt": "modern AI tooling and orchestration frameworks"
+        },
+        {
+          "requirement": "cloud infrastructure",
+          "job_excerpt": "cloud infrastructure"
+        },
+        {
+          "requirement": "Terraform or Kubernetes",
+          "job_excerpt": "Terraform or Kubernetes"
+        },
+        {
+          "requirement": "Docker",
+          "job_excerpt": "Docker"
+        },
+        {
+          "requirement": "the ability to translate business needs into maintainable technical solutions",
+          "job_excerpt": "the ability to translate business needs into maintainable technical solutions"
+        }
+      ],
+      "cv_id": "cv-ai-107354c0-0704-4e65-8cc6-b5a750fe582b",
+      "cv_profile_hash": "2b3db47cc10ff5c5c88d353201d49591017f30322a5f74962d44614619c0fa2a",
+      "unsupported_claim_count": 0,
+      "deterministic_cv_audit_passed": true,
+      "semantic_cv_audit_status": "PASS",
+      "semantic_cv_audit_errors": [],
+      "semantic_cv_audit_warnings": [],
+      "pdf_file": "tests/results/student_profile_01_agentic_ai_engineer.pdf",
+      "pdf_generated": true
+    },
+    {
+      "profile_id": "student_profile_02",
+      "name": "Liam Patel",
+      "execution_mode": "live_gemini",
+      "user_id": "user_f0d90406-c4b8-44ea-bf97-25a07669baf5",
+      "follow_up_count": 0,
+      "profile_hash": "067de87bef7dcb72b1af52e36db26ac7ccfb2d3e4f87e63d8d1a173b7c605ac6",
+      "profile_complete": true,
+      "agent_trace": [
+        {
+          "step": 1,
+          "timestamp": "2026-09-07T13:59:02.493Z",
+          "action": {
+            "type": "final_answer",
+            "message": "Your profile is fully complete and ready to generate your CV."
+          },
+          "selection_source": "model"
+        },
+        {
+          "step": 2,
+          "timestamp": "2026-09-07T13:59:16.755Z",
+          "action": {
+            "type": "tool_call",
+            "tool": "job_retrieval_tool",
+            "arguments": {
+              "userId": "user_f0d90406-c4b8-44ea-bf97-25a07669baf5"
+            }
+          },
+          "selection_source": "controller_fallback",
+          "tool": "job_retrieval_tool",
+          "tool_arguments": {
+            "userId": "user_f0d90406-c4b8-44ea-bf97-25a07669baf5"
+          },
+          "observation": {
+            "success": true,
+            "retrieval": {
+              "query_text": "Job Goal: AI Intern\nSkills: Python, pandas, NumPy, scikit-learn, PyTorch basics, SQL, Hugging Face Transformers basics, Git, Jupyter Notebook, PyTorch\nEducation: Bachelor of Computing Science at University of Technology Sydney (third year student)\nProjects: Coursework Retrieval Assistant: Built a small retrieval-augmented assistant over a local collection of job descriptions. Compared different prompts, inspected retrieved evidence and documented cases where the answer was uncertain. (Python, embeddings, FAISS, prompt design, LLM API, Git); Text Classification Study: Prepared a labelled text dataset, trained a baseline classifier and compared precision and recall across two model settings. Also completed small exercises with PyTorch and Transformer models without claiming production deployment. (Python, pandas, NumPy, scikit-learn, PyTorch basics, Hugging Face Transformers basics, evaluation)\nAchievements: Volunteer helper at a fictional UTS AI and Data Science Society workshop (this activity is synthetic and is not a verified UTS record.); this activity is synthetic and is not a verified UTS record",
+              "model_used": "gemini-embedding-2",
+              "embedding_backend": "gemini_embedding",
+              "retrieved_jobs": [
+                {
+                  "rank": 1,
+                  "document_id": "rag_agent_engineer",
+                  "title": "AI Engineer",
+                  "location": "Sydney NSW 2000 (Hybrid)",
+                  "job_type": "Part-time, full-time",
+                  "similarity_score": 0.7313,
+                  "supporting_excerpt": "Develop intelligent enterprise applications that combine large language models with scalable data infrastructure."
+                },
+                {
+                  "rank": 2,
+                  "document_id": "agentic_ai_engineer",
+                  "title": "AI Engineer",
+                  "location": "Sydney NSW",
+                  "job_type": "Full-time",
+                  "similarity_score": 0.7247,
+                  "supporting_excerpt": "manage and optimise AI infrastructure and model orchestration environments with SRE and platform teams;"
+                },
+                {
+                  "rank": 3,
+                  "document_id": "graduate_ai_engineer",
+                  "title": "Graduate AI Engineer",
+                  "location": "Alexandria, Sydney NSW",
+                  "job_type": "Full time",
+                  "similarity_score": 0.7182,
+                  "supporting_excerpt": "Python with NumPy, Pandas, scikit-learn, and PyTorch;"
+                }
+              ],
+              "total_jobs_evaluated": 9
+            }
+          },
+          "is_fallback": true
+        }
+      ],
+      "profile_tool_observations": [],
+      "retrieval_tool_trace": {
+        "step": 2,
+        "timestamp": "2026-09-07T13:59:16.755Z",
+        "action": {
+          "type": "tool_call",
+          "tool": "job_retrieval_tool",
+          "arguments": {
+            "userId": "user_f0d90406-c4b8-44ea-bf97-25a07669baf5"
+          }
+        },
+        "selection_source": "controller_fallback",
+        "tool": "job_retrieval_tool",
+        "tool_arguments": {
+          "userId": "user_f0d90406-c4b8-44ea-bf97-25a07669baf5"
+        },
+        "observation": {
+          "success": true,
+          "retrieval": {
+            "query_text": "Job Goal: AI Intern\nSkills: Python, pandas, NumPy, scikit-learn, PyTorch basics, SQL, Hugging Face Transformers basics, Git, Jupyter Notebook, PyTorch\nEducation: Bachelor of Computing Science at University of Technology Sydney (third year student)\nProjects: Coursework Retrieval Assistant: Built a small retrieval-augmented assistant over a local collection of job descriptions. Compared different prompts, inspected retrieved evidence and documented cases where the answer was uncertain. (Python, embeddings, FAISS, prompt design, LLM API, Git); Text Classification Study: Prepared a labelled text dataset, trained a baseline classifier and compared precision and recall across two model settings. Also completed small exercises with PyTorch and Transformer models without claiming production deployment. (Python, pandas, NumPy, scikit-learn, PyTorch basics, Hugging Face Transformers basics, evaluation)\nAchievements: Volunteer helper at a fictional UTS AI and Data Science Society workshop (this activity is synthetic and is not a verified UTS record.); this activity is synthetic and is not a verified UTS record",
+            "model_used": "gemini-embedding-2",
+            "embedding_backend": "gemini_embedding",
+            "retrieved_jobs": [
+              {
+                "rank": 1,
+                "document_id": "rag_agent_engineer",
+                "title": "AI Engineer",
+                "location": "Sydney NSW 2000 (Hybrid)",
+                "job_type": "Part-time, full-time",
+                "similarity_score": 0.7313,
+                "supporting_excerpt": "Develop intelligent enterprise applications that combine large language models with scalable data infrastructure."
+              },
+              {
+                "rank": 2,
+                "document_id": "agentic_ai_engineer",
+                "title": "AI Engineer",
+                "location": "Sydney NSW",
+                "job_type": "Full-time",
+                "similarity_score": 0.7247,
+                "supporting_excerpt": "manage and optimise AI infrastructure and model orchestration environments with SRE and platform teams;"
+              },
+              {
+                "rank": 3,
+                "document_id": "graduate_ai_engineer",
+                "title": "Graduate AI Engineer",
+                "location": "Alexandria, Sydney NSW",
+                "job_type": "Full time",
+                "similarity_score": 0.7182,
+                "supporting_excerpt": "Python with NumPy, Pandas, scikit-learn, and PyTorch;"
+              }
+            ],
+            "total_jobs_evaluated": 9
+          }
+        },
+        "is_fallback": true
+      },
+      "embedding_backend": "gemini_embedding",
+      "expected_primary_document_id": "nlp_multimodal_ml_engineer",
+      "actual_top_3": [
+        "rag_agent_engineer",
+        "agentic_ai_engineer",
+        "graduate_ai_engineer"
+      ],
+      "similarity_scores": [
+        0.7313,
+        0.7247,
+        0.7182
+      ],
+      "expected_primary_rank": null,
+      "expected_primary_in_top_3": false,
+      "top_3_overlap": 2,
+      "selected_document_id": "rag_agent_engineer",
+      "matched_skills": [
+        {
+          "candidate_fact": "Python; Coursework Retrieval Assistant | Built a small retrieval-augmented assistant over a local collection of job descriptions. Compared different prompts, inspected retrieved evidence and documented cases where the answer was uncertain. | Python | embeddings | FAISS | prompt design | LLM API | Git; Text Classification Study | Prepared a labelled text dataset, trained a baseline classifier and compared precision and recall across two model settings. Also completed small exercises with PyTorch and Transformer models without claiming production deployment. | Python | pandas | NumPy | scikit-learn | PyTorch basics | Hugging Face Transformers basics | evaluation",
+          "source_fact_ids": [
+            "fact_skill_fe591297",
+            "fact_proj_48099ede",
+            "fact_proj_cb4bd941"
+          ],
+          "job_requirement": "strong Python programming",
+          "job_excerpt": "strong Python programming"
+        }
+      ],
+      "missing_requirements": [
+        {
+          "requirement": "A master's degree or above in computer science, artificial intelligence, data systems, or a related field",
+          "job_excerpt": "A master's degree or above in computer science, artificial intelligence, data systems, or a related field"
+        },
+        {
+          "requirement": "three or more years of research or engineering experience",
+          "job_excerpt": "three or more years of research or engineering experience"
+        },
+        {
+          "requirement": "experience with LLMs, RAG, AI agents, or intelligent data systems",
+          "job_excerpt": "experience with LLMs, RAG, AI agents, or intelligent data systems"
+        }
+      ],
+      "cv_id": "cv-ai-7f60ab93-87b1-4f1a-b345-39f014b90e16",
+      "cv_profile_hash": "067de87bef7dcb72b1af52e36db26ac7ccfb2d3e4f87e63d8d1a173b7c605ac6",
+      "unsupported_claim_count": 0,
+      "deterministic_cv_audit_passed": true,
+      "semantic_cv_audit_status": "PASS",
+      "semantic_cv_audit_errors": [],
+      "semantic_cv_audit_warnings": [],
+      "pdf_file": "tests/results/student_profile_02_rag_agent_engineer.pdf",
+      "pdf_generated": true
+    },
+    {
+      "profile_id": "student_profile_03",
+      "name": "Sofia Williams",
+      "execution_mode": "live_gemini",
+      "user_id": "user_11697635-2a2b-45e5-bd27-e87a9e62377a",
+      "follow_up_count": 2,
+      "profile_hash": "36ab59416a71f9d8a7ed20a9daffb7fa98b23e9d4f5cf69cd72b428ae2c207ae",
+      "profile_complete": true,
+      "agent_trace": [
+        {
+          "step": 1,
+          "timestamp": "2026-09-07T13:59:24.918Z",
+          "action": {
+            "type": "ask_user",
+            "question": "Could you please share any notable achievements, awards, or certifications you have earned, or let me know if you would like to skip this section?"
+          },
+          "selection_source": "model"
+        },
+        {
+          "step": 2,
+          "timestamp": "2026-09-07T13:59:27.888Z",
+          "action": {
+            "type": "tool_call",
+            "tool": "profile_tool",
+            "arguments": {
+              "userId": "user_11697635-2a2b-45e5-bd27-e87a9e62377a",
+              "operation": "process_pending_user_turn",
+              "turn_id": "turn_2_cdf8834e"
+            }
+          },
+          "selection_source": "controller_fallback",
+          "tool": "profile_tool",
+          "tool_arguments": {
+            "userId": "user_11697635-2a2b-45e5-bd27-e87a9e62377a",
+            "operation": "process_pending_user_turn",
+            "turn_id": "turn_2_cdf8834e"
+          },
+          "observation": {
+            "success": true,
+            "operation": "process_pending_user_turn",
+            "draft": {
+              "user_id": "user_11697635-2a2b-45e5-bd27-e87a9e62377a",
+              "created_at": "2026-09-07T13:59:22.260Z",
+              "updated_at": "2026-09-07T13:59:27.887Z",
+              "contact_details": {
+                "status": "provided",
+                "fact_id": "fact_contact_c5198c7e",
+                "data": {
+                  "fact_id": "fact_contact_c5198c7e",
+                  "name": "Sofia Williams",
+                  "email": "sofia.williams@example.com",
+                  "phone": "absent/unknown"
+                },
+                "source_turn_ids": [
+                  "turn_1_68bba13b"
+                ]
+              },
+              "education": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_edu_bba83f57",
+                    "qualification": "Bachelor of Computing Science",
+                    "institution": "University of Technology Sydney",
+                    "details": "third year studying",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  }
+                ]
+              },
+              "skills": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_skill_0008e84d",
+                    "name": "Python",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_594dd53b",
+                    "name": "SQL",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_ddd40760",
+                    "name": "pandas",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_e2c6b004",
+                    "name": "Excel",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_9f99b4a4",
+                    "name": "Power BI basics",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_cc117d0c",
+                    "name": "Matplotlib",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_62eb73f2",
+                    "name": "data cleaning",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_adc77f91",
+                    "name": "Git",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_d796b0ed",
+                    "name": "data storytelling",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  }
+                ]
+              },
+              "experience": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_exp_352b7e8e",
+                    "role": "Peer Learning Volunteer",
+                    "organisation": "Fictional university study program",
+                    "description": "Helped first-year students organise programming exercises and explain basic debugging steps",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  }
+                ]
+              },
+              "projects": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_proj_7da52c61",
+                    "title": "Student Services Dashboard",
+                    "description": "Cleaned survey data, designed summary measures and built an interactive dashboard to compare student-service usage across study groups. Used Excel and Power BI basics, then explained the limitations of missing responses in the final presentation",
+                    "technologies": [
+                      "Python",
+                      "pandas",
+                      "SQL",
+                      "Excel",
+                      "Power BI basics",
+                      "data cleaning",
+                      "data storytelling"
+                    ],
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_proj_0f2490ef",
+                    "title": "Search Result Analysis",
+                    "description": "Compared retrieved job descriptions for several student goals, used simple plots to inspect the results and summarised which terms caused the search results to change",
+                    "technologies": [
+                      "Python",
+                      "Matplotlib",
+                      "text embeddings",
+                      "similarity search",
+                      "evaluation"
+                    ],
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  }
+                ]
+              },
+              "achievements": {
+                "status": "confirmed_none",
+                "items": [],
+                "confirmed_none_turn_id": "turn_2_cdf8834e"
+              },
+              "job_goal": {
+                "status": "unknown",
+                "source_turn_ids": []
+              }
+            },
+            "completeness": {
+              "complete": false,
+              "categories": {
+                "contact_details": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "education": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "skills": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "experience": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "projects": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "achievements": {
+                  "resolved": true,
+                  "status": "confirmed_none"
+                },
+                "job_goal": {
+                  "resolved": false,
+                  "status": "unknown",
+                  "reason": "Job goal has not yet been established."
+                }
+              },
+              "unresolved_categories": [
+                "job_goal"
+              ],
+              "reasons": {
+                "job_goal": "Job goal has not yet been established."
+              }
+            },
+            "unresolved_categories": [
+              "job_goal"
+            ],
+            "result": {
+              "turn_id": "turn_2_cdf8834e",
+              "applied_extraction": {
+                "confirmed_absence": [
+                  "achievements"
+                ]
+              },
+              "confirmed_absences": [
+                "achievements"
+              ],
+              "unresolved_categories": [
+                "job_goal"
+              ]
+            }
+          },
+          "completeness_change": {
+            "previous_unresolved": [
+              "achievements",
+              "job_goal"
+            ],
+            "current_unresolved": [
+              "job_goal"
+            ]
+          },
+          "is_fallback": true
+        },
+        {
+          "step": 3,
+          "timestamp": "2026-09-07T13:59:28.399Z",
+          "action": {
+            "type": "ask_user",
+            "question": "What is your primary target role or career goal?"
+          },
+          "selection_source": "controller_fallback"
+        },
+        {
+          "step": 4,
+          "timestamp": "2026-09-07T13:59:29.747Z",
+          "action": {
+            "type": "tool_call",
+            "tool": "profile_tool",
+            "arguments": {
+              "userId": "user_11697635-2a2b-45e5-bd27-e87a9e62377a",
+              "operation": "process_pending_user_turn",
+              "turn_id": "turn_3_072de6f5"
+            }
+          },
+          "selection_source": "controller_fallback",
+          "tool": "profile_tool",
+          "tool_arguments": {
+            "userId": "user_11697635-2a2b-45e5-bd27-e87a9e62377a",
+            "operation": "process_pending_user_turn",
+            "turn_id": "turn_3_072de6f5"
+          },
+          "observation": {
+            "success": true,
+            "operation": "process_pending_user_turn",
+            "draft": {
+              "user_id": "user_11697635-2a2b-45e5-bd27-e87a9e62377a",
+              "created_at": "2026-09-07T13:59:22.260Z",
+              "updated_at": "2026-09-07T13:59:29.747Z",
+              "contact_details": {
+                "status": "provided",
+                "fact_id": "fact_contact_c5198c7e",
+                "data": {
+                  "fact_id": "fact_contact_c5198c7e",
+                  "name": "Sofia Williams",
+                  "email": "sofia.williams@example.com",
+                  "phone": "absent/unknown"
+                },
+                "source_turn_ids": [
+                  "turn_1_68bba13b"
+                ]
+              },
+              "education": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_edu_bba83f57",
+                    "qualification": "Bachelor of Computing Science",
+                    "institution": "University of Technology Sydney",
+                    "details": "third year studying",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  }
+                ]
+              },
+              "skills": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_skill_0008e84d",
+                    "name": "Python",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_594dd53b",
+                    "name": "SQL",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_ddd40760",
+                    "name": "pandas",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_e2c6b004",
+                    "name": "Excel",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_9f99b4a4",
+                    "name": "Power BI basics",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_cc117d0c",
+                    "name": "Matplotlib",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_62eb73f2",
+                    "name": "data cleaning",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_adc77f91",
+                    "name": "Git",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_d796b0ed",
+                    "name": "data storytelling",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  }
+                ]
+              },
+              "experience": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_exp_352b7e8e",
+                    "role": "Peer Learning Volunteer",
+                    "organisation": "Fictional university study program",
+                    "description": "Helped first-year students organise programming exercises and explain basic debugging steps",
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  }
+                ]
+              },
+              "projects": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_proj_7da52c61",
+                    "title": "Student Services Dashboard",
+                    "description": "Cleaned survey data, designed summary measures and built an interactive dashboard to compare student-service usage across study groups. Used Excel and Power BI basics, then explained the limitations of missing responses in the final presentation",
+                    "technologies": [
+                      "Python",
+                      "pandas",
+                      "SQL",
+                      "Excel",
+                      "Power BI basics",
+                      "data cleaning",
+                      "data storytelling"
+                    ],
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_proj_0f2490ef",
+                    "title": "Search Result Analysis",
+                    "description": "Compared retrieved job descriptions for several student goals, used simple plots to inspect the results and summarised which terms caused the search results to change",
+                    "technologies": [
+                      "Python",
+                      "Matplotlib",
+                      "text embeddings",
+                      "similarity search",
+                      "evaluation"
+                    ],
+                    "source_turn_ids": [
+                      "turn_1_68bba13b"
+                    ]
+                  }
+                ]
+              },
+              "achievements": {
+                "status": "confirmed_none",
+                "items": [],
+                "confirmed_none_turn_id": "turn_2_cdf8834e"
+              },
+              "job_goal": {
+                "status": "provided",
+                "fact_id": "fact_goal_a06a9a4b",
+                "data": {
+                  "fact_id": "fact_goal_a06a9a4b",
+                  "primary_goal": "Data Analyst Intern"
+                },
+                "source_turn_ids": [
+                  "turn_3_072de6f5"
+                ]
+              }
+            },
+            "completeness": {
+              "complete": true,
+              "categories": {
+                "contact_details": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "education": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "skills": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "experience": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "projects": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "achievements": {
+                  "resolved": true,
+                  "status": "confirmed_none"
+                },
+                "job_goal": {
+                  "resolved": true,
+                  "status": "provided"
+                }
+              },
+              "unresolved_categories": [],
+              "reasons": {}
+            },
+            "unresolved_categories": [],
+            "result": {
+              "turn_id": "turn_3_072de6f5",
+              "applied_extraction": {
+                "confirmed_absence": [],
+                "job_goal": {
+                  "primary_goal": "Data Analyst Intern"
+                }
+              },
+              "confirmed_absences": [],
+              "unresolved_categories": []
+            }
+          },
+          "completeness_change": {
+            "previous_unresolved": [
+              "job_goal"
+            ],
+            "current_unresolved": []
+          },
+          "is_fallback": true
+        },
+        {
+          "step": 5,
+          "timestamp": "2026-09-07T13:59:30.560Z",
+          "action": {
+            "type": "final_answer",
+            "message": "All required profile categories are resolved. Please review and confirm the profile before job matching."
+          },
+          "selection_source": "controller_fallback"
+        },
+        {
+          "step": 6,
+          "timestamp": "2026-09-07T13:59:32.501Z",
+          "action": {
+            "type": "tool_call",
+            "tool": "job_retrieval_tool",
+            "arguments": {
+              "userId": "user_11697635-2a2b-45e5-bd27-e87a9e62377a"
+            }
+          },
+          "selection_source": "controller_fallback",
+          "tool": "job_retrieval_tool",
+          "tool_arguments": {
+            "userId": "user_11697635-2a2b-45e5-bd27-e87a9e62377a"
+          },
+          "observation": {
+            "success": true,
+            "retrieval": {
+              "query_text": "Job Goal: Data Analyst Intern\nSkills: Python, SQL, pandas, Excel, Power BI basics, Matplotlib, data cleaning, Git, data storytelling\nEducation: Bachelor of Computing Science at University of Technology Sydney (third year studying)\nExperience: Peer Learning Volunteer | Fictional university study program | Helped first-year students organise programming exercises and explain basic debugging steps\nProjects: Student Services Dashboard: Cleaned survey data, designed summary measures and built an interactive dashboard to compare student-service usage across study groups. Used Excel and Power BI basics, then explained the limitations of missing responses in the final presentation (Python, pandas, SQL, Excel, Power BI basics, data cleaning, data storytelling); Search Result Analysis: Compared retrieved job descriptions for several student goals, used simple plots to inspect the results and summarised which terms caused the search results to change (Python, Matplotlib, text embeddings, similarity search, evaluation)",
+              "model_used": "gemini-embedding-2",
+              "embedding_backend": "gemini_embedding",
+              "retrieved_jobs": [
+                {
+                  "rank": 1,
+                  "document_id": "recommendation_systems_ml_engineer",
+                  "title": "Machine Learning Engineer",
+                  "location": "Sydney NSW 2000",
+                  "job_type": "Permanent, full-time",
+                  "similarity_score": 0.7058,
+                  "supporting_excerpt": "A degree in computer science, machine learning, artificial intelligence, statistics, or an equivalent field, together with problem-solving, communication, leadership, and collaboration skills."
+                },
+                {
+                  "rank": 2,
+                  "document_id": "rag_agent_engineer",
+                  "title": "AI Engineer",
+                  "location": "Sydney NSW 2000 (Hybrid)",
+                  "job_type": "Part-time, full-time",
+                  "similarity_score": 0.7033,
+                  "supporting_excerpt": "A master's degree or above in computer science, artificial intelligence, data systems, or a related field;"
+                },
+                {
+                  "rank": 3,
+                  "document_id": "healthcare_ml_engineer",
+                  "title": "Machine Learning Engineer",
+                  "location": "Sydney NSW or Melbourne VIC (Hybrid)",
+                  "job_type": "Permanent, full-time",
+                  "similarity_score": 0.7032,
+                  "supporting_excerpt": "Desirable experience includes MLOps, Docker, cloud ML platforms, streaming data pipelines, regulated environments, generative AI, REST or gRPC services, and Kubernetes."
+                }
+              ],
+              "total_jobs_evaluated": 9
+            }
+          },
+          "is_fallback": true
+        }
+      ],
+      "profile_tool_observations": [
+        {
+          "success": true,
+          "operation": "process_pending_user_turn",
+          "draft": {
+            "user_id": "user_11697635-2a2b-45e5-bd27-e87a9e62377a",
+            "created_at": "2026-09-07T13:59:22.260Z",
+            "updated_at": "2026-09-07T13:59:27.887Z",
+            "contact_details": {
+              "status": "provided",
+              "fact_id": "fact_contact_c5198c7e",
+              "data": {
+                "fact_id": "fact_contact_c5198c7e",
+                "name": "Sofia Williams",
+                "email": "sofia.williams@example.com",
+                "phone": "absent/unknown"
+              },
+              "source_turn_ids": [
+                "turn_1_68bba13b"
+              ]
+            },
+            "education": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_edu_bba83f57",
+                  "qualification": "Bachelor of Computing Science",
+                  "institution": "University of Technology Sydney",
+                  "details": "third year studying",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                }
+              ]
+            },
+            "skills": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_skill_0008e84d",
+                  "name": "Python",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_594dd53b",
+                  "name": "SQL",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_ddd40760",
+                  "name": "pandas",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_e2c6b004",
+                  "name": "Excel",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_9f99b4a4",
+                  "name": "Power BI basics",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_cc117d0c",
+                  "name": "Matplotlib",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_62eb73f2",
+                  "name": "data cleaning",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_adc77f91",
+                  "name": "Git",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_d796b0ed",
+                  "name": "data storytelling",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                }
+              ]
+            },
+            "experience": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_exp_352b7e8e",
+                  "role": "Peer Learning Volunteer",
+                  "organisation": "Fictional university study program",
+                  "description": "Helped first-year students organise programming exercises and explain basic debugging steps",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                }
+              ]
+            },
+            "projects": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_proj_7da52c61",
+                  "title": "Student Services Dashboard",
+                  "description": "Cleaned survey data, designed summary measures and built an interactive dashboard to compare student-service usage across study groups. Used Excel and Power BI basics, then explained the limitations of missing responses in the final presentation",
+                  "technologies": [
+                    "Python",
+                    "pandas",
+                    "SQL",
+                    "Excel",
+                    "Power BI basics",
+                    "data cleaning",
+                    "data storytelling"
+                  ],
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_proj_0f2490ef",
+                  "title": "Search Result Analysis",
+                  "description": "Compared retrieved job descriptions for several student goals, used simple plots to inspect the results and summarised which terms caused the search results to change",
+                  "technologies": [
+                    "Python",
+                    "Matplotlib",
+                    "text embeddings",
+                    "similarity search",
+                    "evaluation"
+                  ],
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                }
+              ]
+            },
+            "achievements": {
+              "status": "confirmed_none",
+              "items": [],
+              "confirmed_none_turn_id": "turn_2_cdf8834e"
+            },
+            "job_goal": {
+              "status": "unknown",
+              "source_turn_ids": []
+            }
+          },
+          "completeness": {
+            "complete": false,
+            "categories": {
+              "contact_details": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "education": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "skills": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "experience": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "projects": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "achievements": {
+                "resolved": true,
+                "status": "confirmed_none"
+              },
+              "job_goal": {
+                "resolved": false,
+                "status": "unknown",
+                "reason": "Job goal has not yet been established."
+              }
+            },
+            "unresolved_categories": [
+              "job_goal"
+            ],
+            "reasons": {
+              "job_goal": "Job goal has not yet been established."
+            }
+          },
+          "unresolved_categories": [
+            "job_goal"
+          ],
+          "result": {
+            "turn_id": "turn_2_cdf8834e",
+            "applied_extraction": {
+              "confirmed_absence": [
+                "achievements"
+              ]
+            },
+            "confirmed_absences": [
+              "achievements"
+            ],
+            "unresolved_categories": [
+              "job_goal"
+            ]
+          }
+        },
+        {
+          "success": true,
+          "operation": "process_pending_user_turn",
+          "draft": {
+            "user_id": "user_11697635-2a2b-45e5-bd27-e87a9e62377a",
+            "created_at": "2026-09-07T13:59:22.260Z",
+            "updated_at": "2026-09-07T13:59:29.747Z",
+            "contact_details": {
+              "status": "provided",
+              "fact_id": "fact_contact_c5198c7e",
+              "data": {
+                "fact_id": "fact_contact_c5198c7e",
+                "name": "Sofia Williams",
+                "email": "sofia.williams@example.com",
+                "phone": "absent/unknown"
+              },
+              "source_turn_ids": [
+                "turn_1_68bba13b"
+              ]
+            },
+            "education": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_edu_bba83f57",
+                  "qualification": "Bachelor of Computing Science",
+                  "institution": "University of Technology Sydney",
+                  "details": "third year studying",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                }
+              ]
+            },
+            "skills": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_skill_0008e84d",
+                  "name": "Python",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_594dd53b",
+                  "name": "SQL",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_ddd40760",
+                  "name": "pandas",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_e2c6b004",
+                  "name": "Excel",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_9f99b4a4",
+                  "name": "Power BI basics",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_cc117d0c",
+                  "name": "Matplotlib",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_62eb73f2",
+                  "name": "data cleaning",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_adc77f91",
+                  "name": "Git",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_d796b0ed",
+                  "name": "data storytelling",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                }
+              ]
+            },
+            "experience": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_exp_352b7e8e",
+                  "role": "Peer Learning Volunteer",
+                  "organisation": "Fictional university study program",
+                  "description": "Helped first-year students organise programming exercises and explain basic debugging steps",
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                }
+              ]
+            },
+            "projects": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_proj_7da52c61",
+                  "title": "Student Services Dashboard",
+                  "description": "Cleaned survey data, designed summary measures and built an interactive dashboard to compare student-service usage across study groups. Used Excel and Power BI basics, then explained the limitations of missing responses in the final presentation",
+                  "technologies": [
+                    "Python",
+                    "pandas",
+                    "SQL",
+                    "Excel",
+                    "Power BI basics",
+                    "data cleaning",
+                    "data storytelling"
+                  ],
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                },
+                {
+                  "fact_id": "fact_proj_0f2490ef",
+                  "title": "Search Result Analysis",
+                  "description": "Compared retrieved job descriptions for several student goals, used simple plots to inspect the results and summarised which terms caused the search results to change",
+                  "technologies": [
+                    "Python",
+                    "Matplotlib",
+                    "text embeddings",
+                    "similarity search",
+                    "evaluation"
+                  ],
+                  "source_turn_ids": [
+                    "turn_1_68bba13b"
+                  ]
+                }
+              ]
+            },
+            "achievements": {
+              "status": "confirmed_none",
+              "items": [],
+              "confirmed_none_turn_id": "turn_2_cdf8834e"
+            },
+            "job_goal": {
+              "status": "provided",
+              "fact_id": "fact_goal_a06a9a4b",
+              "data": {
+                "fact_id": "fact_goal_a06a9a4b",
+                "primary_goal": "Data Analyst Intern"
+              },
+              "source_turn_ids": [
+                "turn_3_072de6f5"
+              ]
+            }
+          },
+          "completeness": {
+            "complete": true,
+            "categories": {
+              "contact_details": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "education": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "skills": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "experience": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "projects": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "achievements": {
+                "resolved": true,
+                "status": "confirmed_none"
+              },
+              "job_goal": {
+                "resolved": true,
+                "status": "provided"
+              }
+            },
+            "unresolved_categories": [],
+            "reasons": {}
+          },
+          "unresolved_categories": [],
+          "result": {
+            "turn_id": "turn_3_072de6f5",
+            "applied_extraction": {
+              "confirmed_absence": [],
+              "job_goal": {
+                "primary_goal": "Data Analyst Intern"
+              }
+            },
+            "confirmed_absences": [],
+            "unresolved_categories": []
+          }
+        }
+      ],
+      "retrieval_tool_trace": {
+        "step": 6,
+        "timestamp": "2026-09-07T13:59:32.501Z",
+        "action": {
+          "type": "tool_call",
+          "tool": "job_retrieval_tool",
+          "arguments": {
+            "userId": "user_11697635-2a2b-45e5-bd27-e87a9e62377a"
+          }
+        },
+        "selection_source": "controller_fallback",
+        "tool": "job_retrieval_tool",
+        "tool_arguments": {
+          "userId": "user_11697635-2a2b-45e5-bd27-e87a9e62377a"
+        },
+        "observation": {
+          "success": true,
+          "retrieval": {
+            "query_text": "Job Goal: Data Analyst Intern\nSkills: Python, SQL, pandas, Excel, Power BI basics, Matplotlib, data cleaning, Git, data storytelling\nEducation: Bachelor of Computing Science at University of Technology Sydney (third year studying)\nExperience: Peer Learning Volunteer | Fictional university study program | Helped first-year students organise programming exercises and explain basic debugging steps\nProjects: Student Services Dashboard: Cleaned survey data, designed summary measures and built an interactive dashboard to compare student-service usage across study groups. Used Excel and Power BI basics, then explained the limitations of missing responses in the final presentation (Python, pandas, SQL, Excel, Power BI basics, data cleaning, data storytelling); Search Result Analysis: Compared retrieved job descriptions for several student goals, used simple plots to inspect the results and summarised which terms caused the search results to change (Python, Matplotlib, text embeddings, similarity search, evaluation)",
+            "model_used": "gemini-embedding-2",
+            "embedding_backend": "gemini_embedding",
+            "retrieved_jobs": [
+              {
+                "rank": 1,
+                "document_id": "recommendation_systems_ml_engineer",
+                "title": "Machine Learning Engineer",
+                "location": "Sydney NSW 2000",
+                "job_type": "Permanent, full-time",
+                "similarity_score": 0.7058,
+                "supporting_excerpt": "A degree in computer science, machine learning, artificial intelligence, statistics, or an equivalent field, together with problem-solving, communication, leadership, and collaboration skills."
+              },
+              {
+                "rank": 2,
+                "document_id": "rag_agent_engineer",
+                "title": "AI Engineer",
+                "location": "Sydney NSW 2000 (Hybrid)",
+                "job_type": "Part-time, full-time",
+                "similarity_score": 0.7033,
+                "supporting_excerpt": "A master's degree or above in computer science, artificial intelligence, data systems, or a related field;"
+              },
+              {
+                "rank": 3,
+                "document_id": "healthcare_ml_engineer",
+                "title": "Machine Learning Engineer",
+                "location": "Sydney NSW or Melbourne VIC (Hybrid)",
+                "job_type": "Permanent, full-time",
+                "similarity_score": 0.7032,
+                "supporting_excerpt": "Desirable experience includes MLOps, Docker, cloud ML platforms, streaming data pipelines, regulated environments, generative AI, REST or gRPC services, and Kubernetes."
+              }
+            ],
+            "total_jobs_evaluated": 9
+          }
+        },
+        "is_fallback": true
+      },
+      "embedding_backend": "gemini_embedding",
+      "expected_primary_document_id": "recommendation_systems_ml_engineer",
+      "actual_top_3": [
+        "recommendation_systems_ml_engineer",
+        "rag_agent_engineer",
+        "healthcare_ml_engineer"
+      ],
+      "similarity_scores": [
+        0.7058,
+        0.7033,
+        0.7032
+      ],
+      "expected_primary_rank": 1,
+      "expected_primary_in_top_3": true,
+      "top_3_overlap": 1,
+      "selected_document_id": "recommendation_systems_ml_engineer",
+      "matched_skills": [],
+      "missing_requirements": [
+        {
+          "requirement": "Requirements: A degree in computer science, machine learning, artificial intelligence, statistics, or an equivalent field, together with problem-solving, communication, leadership, and collaboration skills.",
+          "job_excerpt": "Requirements: A degree in computer science, machine learning, artificial intelligence, statistics, or an equivalent field, together with problem-solving, communication, leadership, and collaboration skills."
+        }
+      ],
+      "cv_id": "cv-dba724d4-93d9-4db9-a393-92f1ceb4757a",
+      "cv_profile_hash": "36ab59416a71f9d8a7ed20a9daffb7fa98b23e9d4f5cf69cd72b428ae2c207ae",
+      "unsupported_claim_count": 0,
+      "deterministic_cv_audit_passed": true,
+      "semantic_cv_audit_status": "PASS",
+      "semantic_cv_audit_errors": [],
+      "semantic_cv_audit_warnings": [],
+      "pdf_file": "tests/results/student_profile_03_recommendation_systems_ml_engineer.pdf",
+      "pdf_generated": true
+    },
+    {
+      "profile_id": "student_profile_04",
+      "name": "Noah Ibrahim",
+      "execution_mode": "live_gemini",
+      "user_id": "user_4375deea-6e8c-4302-988b-cf2a0af8b393",
+      "follow_up_count": 1,
+      "profile_hash": "d7e44cfee20c48829959929a05535f560007fc638c2dfb040698e0c85a7b4459",
+      "profile_complete": true,
+      "agent_trace": [
+        {
+          "step": 1,
+          "timestamp": "2026-09-07T14:00:06.468Z",
+          "action": {
+            "type": "ask_user",
+            "question": "What is your target job title or primary career goal?"
+          },
+          "selection_source": "model"
+        },
+        {
+          "step": 2,
+          "timestamp": "2026-09-07T14:00:08.837Z",
+          "action": {
+            "type": "tool_call",
+            "tool": "profile_tool",
+            "arguments": {
+              "userId": "user_4375deea-6e8c-4302-988b-cf2a0af8b393",
+              "operation": "process_pending_user_turn",
+              "turn_id": "turn_2_d57b303d"
+            }
+          },
+          "selection_source": "controller_fallback",
+          "tool": "profile_tool",
+          "tool_arguments": {
+            "userId": "user_4375deea-6e8c-4302-988b-cf2a0af8b393",
+            "operation": "process_pending_user_turn",
+            "turn_id": "turn_2_d57b303d"
+          },
+          "observation": {
+            "success": true,
+            "operation": "process_pending_user_turn",
+            "draft": {
+              "user_id": "user_4375deea-6e8c-4302-988b-cf2a0af8b393",
+              "created_at": "2026-09-07T14:00:03.571Z",
+              "updated_at": "2026-09-07T14:00:08.837Z",
+              "contact_details": {
+                "status": "provided",
+                "fact_id": "fact_contact_f7c4be72",
+                "data": {
+                  "fact_id": "fact_contact_f7c4be72",
+                  "name": "Noah Ibrahim",
+                  "email": "noah.ibrahim@example.com",
+                  "phone": "unknown"
+                },
+                "source_turn_ids": [
+                  "turn_1_970da2a8"
+                ]
+              },
+              "education": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_edu_cd8086d3",
+                    "qualification": "Bachelor of Computing Science",
+                    "institution": "University of Technology Sydney",
+                    "details": "third year",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  }
+                ]
+              },
+              "skills": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_skill_4c6c15e8",
+                    "name": "Python",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_1a3c8880",
+                    "name": "Linux",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_073f5a94",
+                    "name": "SQL",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_4622f719",
+                    "name": "network troubleshooting",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_3279a2b3",
+                    "name": "Git",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_d6c2fe10",
+                    "name": "REST API testing",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_c1c64af3",
+                    "name": "Wireshark basics",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_633c4c06",
+                    "name": "Docker basics",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_0bb2d211",
+                    "name": "technical documentation",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_9759d8d3",
+                    "name": "Docker",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_71bcb489",
+                    "name": "Flask",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_e3aa7df2",
+                    "name": "SQLite",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_skill_726991b4",
+                    "name": "pytest",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  }
+                ]
+              },
+              "experience": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_exp_9b3a6b3c",
+                    "role": "IT Support Assistant",
+                    "organisation": "Fictional community organisation",
+                    "description": "Recorded support requests, helped users with account and device issues and escalated problems that required administrator access",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  }
+                ]
+              },
+              "projects": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_proj_9128644e",
+                    "title": "Network Monitoring Exercise",
+                    "description": "Captured and inspected local network traffic in a controlled lab, documented common protocol fields and explained simple monitoring checks",
+                    "technologies": [
+                      "Linux",
+                      "Wireshark basics",
+                      "networking",
+                      "technical reporting"
+                    ],
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_proj_fcead5f3",
+                    "title": "Reliable Course Service",
+                    "description": "Added input validation, error logging and REST API tests to a small course information service. Ran the service in a local Docker container and worked with teammates to review changes before merging them",
+                    "technologies": [
+                      "Python",
+                      "Flask",
+                      "SQLite",
+                      "REST API testing",
+                      "Docker basics",
+                      "pytest",
+                      "Git"
+                    ],
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  }
+                ]
+              },
+              "achievements": {
+                "status": "provided",
+                "items": [
+                  {
+                    "fact_id": "fact_ach_0067b6dc",
+                    "title": "Participated in a fictional beginner cybersecurity capture-the-flag workshop",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  },
+                  {
+                    "fact_id": "fact_ach_384090df",
+                    "title": "this activity is synthetic and is not a verified UTS record",
+                    "source_turn_ids": [
+                      "turn_1_970da2a8"
+                    ]
+                  }
+                ]
+              },
+              "job_goal": {
+                "status": "provided",
+                "fact_id": "fact_goal_1c2032ab",
+                "data": {
+                  "fact_id": "fact_goal_1c2032ab",
+                  "primary_goal": "Cybersecurity Intern"
+                },
+                "source_turn_ids": [
+                  "turn_2_d57b303d"
+                ]
+              }
+            },
+            "completeness": {
+              "complete": true,
+              "categories": {
+                "contact_details": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "education": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "skills": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "experience": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "projects": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "achievements": {
+                  "resolved": true,
+                  "status": "provided"
+                },
+                "job_goal": {
+                  "resolved": true,
+                  "status": "provided"
+                }
+              },
+              "unresolved_categories": [],
+              "reasons": {}
+            },
+            "unresolved_categories": [],
+            "result": {
+              "turn_id": "turn_2_d57b303d",
+              "applied_extraction": {
+                "job_goal": {
+                  "primary_goal": "Cybersecurity Intern"
+                },
+                "confirmed_absence": []
+              },
+              "confirmed_absences": [],
+              "unresolved_categories": []
+            }
+          },
+          "completeness_change": {
+            "previous_unresolved": [
+              "job_goal"
+            ],
+            "current_unresolved": []
+          },
+          "is_fallback": true
+        },
+        {
+          "step": 3,
+          "timestamp": "2026-09-07T14:00:09.854Z",
+          "action": {
+            "type": "final_answer",
+            "message": "Your profile is complete! All required sections have been successfully provided."
+          },
+          "selection_source": "model"
+        },
+        {
+          "step": 4,
+          "timestamp": "2026-09-07T14:00:43.569Z",
+          "action": {
+            "type": "tool_call",
+            "tool": "job_retrieval_tool",
+            "arguments": {
+              "userId": "user_4375deea-6e8c-4302-988b-cf2a0af8b393"
+            }
+          },
+          "selection_source": "controller_fallback",
+          "tool": "job_retrieval_tool",
+          "tool_arguments": {
+            "userId": "user_4375deea-6e8c-4302-988b-cf2a0af8b393"
+          },
+          "observation": {
+            "success": true,
+            "retrieval": {
+              "query_text": "Job Goal: Cybersecurity Intern\nSkills: Python, Linux, SQL, network troubleshooting, Git, REST API testing, Wireshark basics, Docker basics, technical documentation, Docker, Flask, SQLite, pytest\nEducation: Bachelor of Computing Science at University of Technology Sydney (third year)\nExperience: IT Support Assistant | Fictional community organisation | Recorded support requests, helped users with account and device issues and escalated problems that required administrator access\nProjects: Network Monitoring Exercise: Captured and inspected local network traffic in a controlled lab, documented common protocol fields and explained simple monitoring checks (Linux, Wireshark basics, networking, technical reporting); Reliable Course Service: Added input validation, error logging and REST API tests to a small course information service. Ran the service in a local Docker container and worked with teammates to review changes before merging them (Python, Flask, SQLite, REST API testing, Docker basics, pytest, Git)\nAchievements: Participated in a fictional beginner cybersecurity capture-the-flag workshop; this activity is synthetic and is not a verified UTS record",
+              "model_used": "gemini-embedding-2",
+              "embedding_backend": "gemini_embedding",
+              "retrieved_jobs": [
+                {
+                  "rank": 1,
+                  "document_id": "healthcare_ml_engineer",
+                  "title": "Machine Learning Engineer",
+                  "location": "Sydney NSW or Melbourne VIC (Hybrid)",
+                  "job_type": "Permanent, full-time",
+                  "similarity_score": 0.6954,
+                  "supporting_excerpt": "implement monitoring, logging, testing, and alerting;"
+                },
+                {
+                  "rank": 2,
+                  "document_id": "agentic_ai_engineer",
+                  "title": "AI Engineer",
+                  "location": "Sydney NSW",
+                  "job_type": "Full-time",
+                  "similarity_score": 0.6939,
+                  "supporting_excerpt": "and apply testing, documentation, and monitoring practices."
+                },
+                {
+                  "rank": 3,
+                  "document_id": "rag_agent_engineer",
+                  "title": "AI Engineer",
+                  "location": "Sydney NSW 2000 (Hybrid)",
+                  "job_type": "Part-time, full-time",
+                  "similarity_score": 0.6835,
+                  "supporting_excerpt": "Develop intelligent enterprise applications that combine large language models with scalable data infrastructure."
+                }
+              ],
+              "total_jobs_evaluated": 9
+            }
+          },
+          "is_fallback": true
+        }
+      ],
+      "profile_tool_observations": [
+        {
+          "success": true,
+          "operation": "process_pending_user_turn",
+          "draft": {
+            "user_id": "user_4375deea-6e8c-4302-988b-cf2a0af8b393",
+            "created_at": "2026-09-07T14:00:03.571Z",
+            "updated_at": "2026-09-07T14:00:08.837Z",
+            "contact_details": {
+              "status": "provided",
+              "fact_id": "fact_contact_f7c4be72",
+              "data": {
+                "fact_id": "fact_contact_f7c4be72",
+                "name": "Noah Ibrahim",
+                "email": "noah.ibrahim@example.com",
+                "phone": "unknown"
+              },
+              "source_turn_ids": [
+                "turn_1_970da2a8"
+              ]
+            },
+            "education": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_edu_cd8086d3",
+                  "qualification": "Bachelor of Computing Science",
+                  "institution": "University of Technology Sydney",
+                  "details": "third year",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                }
+              ]
+            },
+            "skills": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_skill_4c6c15e8",
+                  "name": "Python",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_1a3c8880",
+                  "name": "Linux",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_073f5a94",
+                  "name": "SQL",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_4622f719",
+                  "name": "network troubleshooting",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_3279a2b3",
+                  "name": "Git",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_d6c2fe10",
+                  "name": "REST API testing",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_c1c64af3",
+                  "name": "Wireshark basics",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_633c4c06",
+                  "name": "Docker basics",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_0bb2d211",
+                  "name": "technical documentation",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_9759d8d3",
+                  "name": "Docker",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_71bcb489",
+                  "name": "Flask",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_e3aa7df2",
+                  "name": "SQLite",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_skill_726991b4",
+                  "name": "pytest",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                }
+              ]
+            },
+            "experience": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_exp_9b3a6b3c",
+                  "role": "IT Support Assistant",
+                  "organisation": "Fictional community organisation",
+                  "description": "Recorded support requests, helped users with account and device issues and escalated problems that required administrator access",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                }
+              ]
+            },
+            "projects": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_proj_9128644e",
+                  "title": "Network Monitoring Exercise",
+                  "description": "Captured and inspected local network traffic in a controlled lab, documented common protocol fields and explained simple monitoring checks",
+                  "technologies": [
+                    "Linux",
+                    "Wireshark basics",
+                    "networking",
+                    "technical reporting"
+                  ],
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_proj_fcead5f3",
+                  "title": "Reliable Course Service",
+                  "description": "Added input validation, error logging and REST API tests to a small course information service. Ran the service in a local Docker container and worked with teammates to review changes before merging them",
+                  "technologies": [
+                    "Python",
+                    "Flask",
+                    "SQLite",
+                    "REST API testing",
+                    "Docker basics",
+                    "pytest",
+                    "Git"
+                  ],
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                }
+              ]
+            },
+            "achievements": {
+              "status": "provided",
+              "items": [
+                {
+                  "fact_id": "fact_ach_0067b6dc",
+                  "title": "Participated in a fictional beginner cybersecurity capture-the-flag workshop",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                },
+                {
+                  "fact_id": "fact_ach_384090df",
+                  "title": "this activity is synthetic and is not a verified UTS record",
+                  "source_turn_ids": [
+                    "turn_1_970da2a8"
+                  ]
+                }
+              ]
+            },
+            "job_goal": {
+              "status": "provided",
+              "fact_id": "fact_goal_1c2032ab",
+              "data": {
+                "fact_id": "fact_goal_1c2032ab",
+                "primary_goal": "Cybersecurity Intern"
+              },
+              "source_turn_ids": [
+                "turn_2_d57b303d"
+              ]
+            }
+          },
+          "completeness": {
+            "complete": true,
+            "categories": {
+              "contact_details": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "education": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "skills": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "experience": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "projects": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "achievements": {
+                "resolved": true,
+                "status": "provided"
+              },
+              "job_goal": {
+                "resolved": true,
+                "status": "provided"
+              }
+            },
+            "unresolved_categories": [],
+            "reasons": {}
+          },
+          "unresolved_categories": [],
+          "result": {
+            "turn_id": "turn_2_d57b303d",
+            "applied_extraction": {
+              "job_goal": {
+                "primary_goal": "Cybersecurity Intern"
+              },
+              "confirmed_absence": []
+            },
+            "confirmed_absences": [],
+            "unresolved_categories": []
+          }
+        }
+      ],
+      "retrieval_tool_trace": {
+        "step": 4,
+        "timestamp": "2026-09-07T14:00:43.569Z",
+        "action": {
+          "type": "tool_call",
+          "tool": "job_retrieval_tool",
+          "arguments": {
+            "userId": "user_4375deea-6e8c-4302-988b-cf2a0af8b393"
+          }
+        },
+        "selection_source": "controller_fallback",
+        "tool": "job_retrieval_tool",
+        "tool_arguments": {
+          "userId": "user_4375deea-6e8c-4302-988b-cf2a0af8b393"
+        },
+        "observation": {
+          "success": true,
+          "retrieval": {
+            "query_text": "Job Goal: Cybersecurity Intern\nSkills: Python, Linux, SQL, network troubleshooting, Git, REST API testing, Wireshark basics, Docker basics, technical documentation, Docker, Flask, SQLite, pytest\nEducation: Bachelor of Computing Science at University of Technology Sydney (third year)\nExperience: IT Support Assistant | Fictional community organisation | Recorded support requests, helped users with account and device issues and escalated problems that required administrator access\nProjects: Network Monitoring Exercise: Captured and inspected local network traffic in a controlled lab, documented common protocol fields and explained simple monitoring checks (Linux, Wireshark basics, networking, technical reporting); Reliable Course Service: Added input validation, error logging and REST API tests to a small course information service. Ran the service in a local Docker container and worked with teammates to review changes before merging them (Python, Flask, SQLite, REST API testing, Docker basics, pytest, Git)\nAchievements: Participated in a fictional beginner cybersecurity capture-the-flag workshop; this activity is synthetic and is not a verified UTS record",
+            "model_used": "gemini-embedding-2",
+            "embedding_backend": "gemini_embedding",
+            "retrieved_jobs": [
+              {
+                "rank": 1,
+                "document_id": "healthcare_ml_engineer",
+                "title": "Machine Learning Engineer",
+                "location": "Sydney NSW or Melbourne VIC (Hybrid)",
+                "job_type": "Permanent, full-time",
+                "similarity_score": 0.6954,
+                "supporting_excerpt": "implement monitoring, logging, testing, and alerting;"
+              },
+              {
+                "rank": 2,
+                "document_id": "agentic_ai_engineer",
+                "title": "AI Engineer",
+                "location": "Sydney NSW",
+                "job_type": "Full-time",
+                "similarity_score": 0.6939,
+                "supporting_excerpt": "and apply testing, documentation, and monitoring practices."
+              },
+              {
+                "rank": 3,
+                "document_id": "rag_agent_engineer",
+                "title": "AI Engineer",
+                "location": "Sydney NSW 2000 (Hybrid)",
+                "job_type": "Part-time, full-time",
+                "similarity_score": 0.6835,
+                "supporting_excerpt": "Develop intelligent enterprise applications that combine large language models with scalable data infrastructure."
+              }
+            ],
+            "total_jobs_evaluated": 9
+          }
+        },
+        "is_fallback": true
+      },
+      "embedding_backend": "gemini_embedding",
+      "expected_primary_document_id": "healthcare_ml_engineer",
+      "actual_top_3": [
+        "healthcare_ml_engineer",
+        "agentic_ai_engineer",
+        "rag_agent_engineer"
+      ],
+      "similarity_scores": [
+        0.6954,
+        0.6939,
+        0.6835
+      ],
+      "expected_primary_rank": 1,
+      "expected_primary_in_top_3": true,
+      "top_3_overlap": 2,
+      "selected_document_id": "healthcare_ml_engineer",
+      "matched_skills": [
+        {
+          "candidate_fact": "Python",
+          "source_fact_ids": [
+            "fact_skill_4c6c15e8"
+          ],
+          "job_requirement": "Python, SQL, and Linux;",
+          "job_excerpt": "Python, SQL, and Linux;"
+        },
+        {
+          "candidate_fact": "SQL",
+          "source_fact_ids": [
+            "fact_skill_073f5a94"
+          ],
+          "job_requirement": "Python, SQL, and Linux;",
+          "job_excerpt": "Python, SQL, and Linux;"
+        },
+        {
+          "candidate_fact": "Linux",
+          "source_fact_ids": [
+            "fact_skill_1a3c8880"
+          ],
+          "job_requirement": "Python, SQL, and Linux;",
+          "job_excerpt": "Python, SQL, and Linux;"
+        }
+      ],
+      "missing_requirements": [
+        {
+          "requirement": "Two to three or more years of software engineering experience with applied machine learning;",
+          "job_excerpt": "Two to three or more years of software engineering experience with applied machine learning;"
+        },
+        {
+          "requirement": "strong knowledge of machine-learning fundamentals, feature engineering, and evaluation;",
+          "job_excerpt": "strong knowledge of machine-learning fundamentals, feature engineering, and evaluation;"
+        },
+        {
+          "requirement": "experience deploying and operating models;",
+          "job_excerpt": "experience deploying and operating models;"
+        },
+        {
+          "requirement": "batch or streaming systems;",
+          "job_excerpt": "batch or streaming systems;"
+        },
+        {
+          "requirement": "and familiarity with CI/CD.",
+          "job_excerpt": "and familiarity with CI/CD."
+        }
+      ],
+      "cv_id": "cv-ai-5b334eb3-3e1b-4e64-8e73-0704ad4e00aa",
+      "cv_profile_hash": "d7e44cfee20c48829959929a05535f560007fc638c2dfb040698e0c85a7b4459",
+      "unsupported_claim_count": 0,
+      "deterministic_cv_audit_passed": true,
+      "semantic_cv_audit_status": "PASS",
+      "semantic_cv_audit_errors": [],
+      "semantic_cv_audit_warnings": [],
+      "pdf_file": "tests/results/student_profile_04_healthcare_ml_engineer.pdf",
+      "pdf_generated": true
+    },
+    {
+      "profile_id": "student_profile_05",
+      "name": "Ethan Nguyen",
+      "execution_mode": "live_gemini",
+      "user_id": "user_821aea77-43c8-47a8-b67d-690fc79be507",
+      "follow_up_count": 0,
+      "profile_hash": "5b1d7657249d9122ede6e839ae824b08529b5bfbaca92368502bc29e23b13e9f",
+      "profile_complete": true,
+      "agent_trace": [
+        {
+          "step": 1,
+          "timestamp": "2026-09-07T14:00:53.455Z",
+          "action": {
+            "type": "final_answer",
+            "message": "Your profile is complete! All required sections have been successfully provided."
+          },
+          "selection_source": "model"
+        },
+        {
+          "step": 2,
+          "timestamp": "2026-09-07T14:00:55.549Z",
+          "action": {
+            "type": "tool_call",
+            "tool": "job_retrieval_tool",
+            "arguments": {
+              "userId": "user_821aea77-43c8-47a8-b67d-690fc79be507"
+            }
+          },
+          "selection_source": "controller_fallback",
+          "tool": "job_retrieval_tool",
+          "tool_arguments": {
+            "userId": "user_821aea77-43c8-47a8-b67d-690fc79be507"
+          },
+          "observation": {
+            "success": true,
+            "retrieval": {
+              "query_text": "Job Goal: Graduate Software Engineer\nSkills: Java, Python, SQL, REST APIs, Git, Docker basics, CI basics, unit testing, Jira-style task tracking, Docker\nEducation: Bachelor of Computing Science – Industry Degree Academy (IDeA) at University of Technology Sydney (third year studying)\nExperience: Software Development Cadet | Fictional technology company | Fixed small backend issues, added automated tests, updated API documentation, used a basic CI test pipeline and joined sprint planning with a software team. The role represents early workplace experience, not senior engineering responsibility\nProjects: Team Service Platform: Implemented Java backend endpoints, wrote unit tests and helped prepare a short demonstration for non-technical stakeholders. (Java, REST APIs, PostgreSQL, JUnit, Git); Tool-Call Agent Prototype: Connected a language model to local course tools and logged the model's actions and tool observations in a bounded loop. (Python, structured tool calls, prompt design, JSON)\nAchievements: Helped organise a fictional student software showcase (this activity is synthetic and is not a verified UTS record.); this activity is synthetic and is not a verified UTS record",
+              "model_used": "gemini-embedding-2",
+              "embedding_backend": "gemini_embedding",
+              "retrieved_jobs": [
+                {
+                  "rank": 1,
+                  "document_id": "agentic_ai_engineer",
+                  "title": "AI Engineer",
+                  "location": "Sydney NSW",
+                  "job_type": "Full-time",
+                  "similarity_score": 0.7351,
+                  "supporting_excerpt": "A degree in computer science, software engineering, or a related field;"
+                },
+                {
+                  "rank": 2,
+                  "document_id": "rag_agent_engineer",
+                  "title": "AI Engineer",
+                  "location": "Sydney NSW 2000 (Hybrid)",
+                  "job_type": "Part-time, full-time",
+                  "similarity_score": 0.7271,
+                  "supporting_excerpt": "Develop intelligent enterprise applications that combine large language models with scalable data infrastructure."
+                },
+                {
+                  "rank": 3,
+                  "document_id": "graduate_ai_engineer",
+                  "title": "Graduate AI Engineer",
+                  "location": "Alexandria, Sydney NSW",
+                  "job_type": "Full time",
+                  "similarity_score": 0.7163,
+                  "supporting_excerpt": "A degree in artificial intelligence, data science, computer science, information technology, or a related science or engineering discipline;"
+                }
+              ],
+              "total_jobs_evaluated": 9
+            }
+          },
+          "is_fallback": true
+        }
+      ],
+      "profile_tool_observations": [],
+      "retrieval_tool_trace": {
+        "step": 2,
+        "timestamp": "2026-09-07T14:00:55.549Z",
+        "action": {
+          "type": "tool_call",
+          "tool": "job_retrieval_tool",
+          "arguments": {
+            "userId": "user_821aea77-43c8-47a8-b67d-690fc79be507"
+          }
+        },
+        "selection_source": "controller_fallback",
+        "tool": "job_retrieval_tool",
+        "tool_arguments": {
+          "userId": "user_821aea77-43c8-47a8-b67d-690fc79be507"
+        },
+        "observation": {
+          "success": true,
+          "retrieval": {
+            "query_text": "Job Goal: Graduate Software Engineer\nSkills: Java, Python, SQL, REST APIs, Git, Docker basics, CI basics, unit testing, Jira-style task tracking, Docker\nEducation: Bachelor of Computing Science – Industry Degree Academy (IDeA) at University of Technology Sydney (third year studying)\nExperience: Software Development Cadet | Fictional technology company | Fixed small backend issues, added automated tests, updated API documentation, used a basic CI test pipeline and joined sprint planning with a software team. The role represents early workplace experience, not senior engineering responsibility\nProjects: Team Service Platform: Implemented Java backend endpoints, wrote unit tests and helped prepare a short demonstration for non-technical stakeholders. (Java, REST APIs, PostgreSQL, JUnit, Git); Tool-Call Agent Prototype: Connected a language model to local course tools and logged the model's actions and tool observations in a bounded loop. (Python, structured tool calls, prompt design, JSON)\nAchievements: Helped organise a fictional student software showcase (this activity is synthetic and is not a verified UTS record.); this activity is synthetic and is not a verified UTS record",
+            "model_used": "gemini-embedding-2",
+            "embedding_backend": "gemini_embedding",
+            "retrieved_jobs": [
+              {
+                "rank": 1,
+                "document_id": "agentic_ai_engineer",
+                "title": "AI Engineer",
+                "location": "Sydney NSW",
+                "job_type": "Full-time",
+                "similarity_score": 0.7351,
+                "supporting_excerpt": "A degree in computer science, software engineering, or a related field;"
+              },
+              {
+                "rank": 2,
+                "document_id": "rag_agent_engineer",
+                "title": "AI Engineer",
+                "location": "Sydney NSW 2000 (Hybrid)",
+                "job_type": "Part-time, full-time",
+                "similarity_score": 0.7271,
+                "supporting_excerpt": "Develop intelligent enterprise applications that combine large language models with scalable data infrastructure."
+              },
+              {
+                "rank": 3,
+                "document_id": "graduate_ai_engineer",
+                "title": "Graduate AI Engineer",
+                "location": "Alexandria, Sydney NSW",
+                "job_type": "Full time",
+                "similarity_score": 0.7163,
+                "supporting_excerpt": "A degree in artificial intelligence, data science, computer science, information technology, or a related science or engineering discipline;"
+              }
+            ],
+            "total_jobs_evaluated": 9
+          }
+        },
+        "is_fallback": true
+      },
+      "embedding_backend": "gemini_embedding",
+      "expected_primary_document_id": "agentic_ai_engineer",
+      "actual_top_3": [
+        "agentic_ai_engineer",
+        "rag_agent_engineer",
+        "graduate_ai_engineer"
+      ],
+      "similarity_scores": [
+        0.7351,
+        0.7271,
+        0.7163
+      ],
+      "expected_primary_rank": 1,
+      "expected_primary_in_top_3": true,
+      "top_3_overlap": 2,
+      "selected_document_id": "agentic_ai_engineer",
+      "matched_skills": [
+        {
+          "candidate_fact": "Python",
+          "source_fact_ids": [
+            "fact_skill_affd294d"
+          ],
+          "job_requirement": "two or more years of Python development",
+          "job_excerpt": "two or more years of Python development"
+        },
+        {
+          "candidate_fact": "Docker; Docker basics",
+          "source_fact_ids": [
+            "fact_skill_56145289",
+            "fact_skill_b6e38abd"
+          ],
+          "job_requirement": "Docker",
+          "job_excerpt": "Docker"
+        }
+      ],
+      "missing_requirements": [
+        {
+          "requirement": "develop agentic workflows and autonomous components using Python, Langflow, and modern AI tooling",
+          "job_excerpt": "develop agentic workflows and autonomous components using Python, Langflow, and modern AI tooling"
+        },
+        {
+          "requirement": "experience developing and deploying LLM orchestration, RAG, or AI-agent solutions",
+          "job_excerpt": "experience developing and deploying LLM orchestration, RAG, or AI-agent solutions"
+        },
+        {
+          "requirement": "modern AI tooling and orchestration frameworks",
+          "job_excerpt": "modern AI tooling and orchestration frameworks"
+        },
+        {
+          "requirement": "cloud infrastructure",
+          "job_excerpt": "cloud infrastructure"
+        },
+        {
+          "requirement": "Terraform or Kubernetes",
+          "job_excerpt": "Terraform or Kubernetes"
+        },
+        {
+          "requirement": "two or more years of Python development",
+          "job_excerpt": "two or more years of Python development"
+        }
+      ],
+      "cv_id": "cv-ai-68d347ca-58c0-4fb4-a7ba-d752a2cb59c4",
+      "cv_profile_hash": "5b1d7657249d9122ede6e839ae824b08529b5bfbaca92368502bc29e23b13e9f",
+      "unsupported_claim_count": 0,
+      "deterministic_cv_audit_passed": true,
+      "semantic_cv_audit_status": "PASS",
+      "semantic_cv_audit_errors": [],
+      "semantic_cv_audit_warnings": [],
+      "pdf_file": "tests/results/student_profile_05_agentic_ai_engineer.pdf",
+      "pdf_generated": true
+    },
+    {
+      "profile_id": "student_profile_06_cv",
+      "name": "Aria Gomez",
+      "execution_mode": "live_gemini",
+      "user_id": "user_25cafe88-9890-4c37-a9f6-436a027441f8",
+      "follow_up_count": 0,
+      "profile_hash": "651c1b2279b42d527b8e271c4ded9407f006cee83a6d8b8284c9fe6e96bba0cf",
+      "profile_complete": true,
+      "agent_trace": [
+        {
+          "step": 1,
+          "timestamp": "2026-09-07T14:01:03.940Z",
+          "action": {
+            "type": "final_answer",
+            "message": "Your profile is complete! All required sections have been successfully provided and verified."
+          },
+          "selection_source": "model"
+        },
+        {
+          "step": 2,
+          "timestamp": "2026-09-07T14:01:05.714Z",
+          "action": {
+            "type": "tool_call",
+            "tool": "job_retrieval_tool",
+            "arguments": {
+              "userId": "user_25cafe88-9890-4c37-a9f6-436a027441f8"
+            }
+          },
+          "selection_source": "controller_fallback",
+          "tool": "job_retrieval_tool",
+          "tool_arguments": {
+            "userId": "user_25cafe88-9890-4c37-a9f6-436a027441f8"
+          },
+          "observation": {
+            "success": true,
+            "retrieval": {
+              "query_text": "Job Goal: Junior Computer Vision Engineer\nSkills: Python, PyTorch, OpenCV, NumPy, Git, Grad-CAM\nEducation: Master of Artificial Intelligence at Example University (second year)\nProjects: Image Classification Study: Built an image classification study using Python, PyTorch and OpenCV (Python, PyTorch, OpenCV); Explainability Study: Used Grad-CAM to study model focus regions in visual classification tasks (Python, PyTorch, Grad-CAM)",
+              "model_used": "gemini-embedding-2",
+              "embedding_backend": "gemini_embedding",
+              "retrieved_jobs": [
+                {
+                  "rank": 1,
+                  "document_id": "computer_vision_engineer",
+                  "title": "AI Computer Vision Engineer",
+                  "location": "Sydney NSW",
+                  "job_type": "Full time",
+                  "similarity_score": 0.6709,
+                  "supporting_excerpt": "computer-vision model deployment;"
+                },
+                {
+                  "rank": 2,
+                  "document_id": "rag_agent_engineer",
+                  "title": "AI Engineer",
+                  "location": "Sydney NSW 2000 (Hybrid)",
+                  "job_type": "Part-time, full-time",
+                  "similarity_score": 0.668,
+                  "supporting_excerpt": "A master's degree or above in computer science, artificial intelligence, data systems, or a related field;"
+                },
+                {
+                  "rank": 3,
+                  "document_id": "graduate_ai_engineer",
+                  "title": "Graduate AI Engineer",
+                  "location": "Alexandria, Sydney NSW",
+                  "job_type": "Full time",
+                  "similarity_score": 0.6663,
+                  "supporting_excerpt": "A degree in artificial intelligence, data science, computer science, information technology, or a related science or engineering discipline;"
+                }
+              ],
+              "total_jobs_evaluated": 9
+            }
+          },
+          "is_fallback": true
+        }
+      ],
+      "profile_tool_observations": [],
+      "retrieval_tool_trace": {
+        "step": 2,
+        "timestamp": "2026-09-07T14:01:05.714Z",
+        "action": {
+          "type": "tool_call",
+          "tool": "job_retrieval_tool",
+          "arguments": {
+            "userId": "user_25cafe88-9890-4c37-a9f6-436a027441f8"
+          }
+        },
+        "selection_source": "controller_fallback",
+        "tool": "job_retrieval_tool",
+        "tool_arguments": {
+          "userId": "user_25cafe88-9890-4c37-a9f6-436a027441f8"
+        },
+        "observation": {
+          "success": true,
+          "retrieval": {
+            "query_text": "Job Goal: Junior Computer Vision Engineer\nSkills: Python, PyTorch, OpenCV, NumPy, Git, Grad-CAM\nEducation: Master of Artificial Intelligence at Example University (second year)\nProjects: Image Classification Study: Built an image classification study using Python, PyTorch and OpenCV (Python, PyTorch, OpenCV); Explainability Study: Used Grad-CAM to study model focus regions in visual classification tasks (Python, PyTorch, Grad-CAM)",
+            "model_used": "gemini-embedding-2",
+            "embedding_backend": "gemini_embedding",
+            "retrieved_jobs": [
+              {
+                "rank": 1,
+                "document_id": "computer_vision_engineer",
+                "title": "AI Computer Vision Engineer",
+                "location": "Sydney NSW",
+                "job_type": "Full time",
+                "similarity_score": 0.6709,
+                "supporting_excerpt": "computer-vision model deployment;"
+              },
+              {
+                "rank": 2,
+                "document_id": "rag_agent_engineer",
+                "title": "AI Engineer",
+                "location": "Sydney NSW 2000 (Hybrid)",
+                "job_type": "Part-time, full-time",
+                "similarity_score": 0.668,
+                "supporting_excerpt": "A master's degree or above in computer science, artificial intelligence, data systems, or a related field;"
+              },
+              {
+                "rank": 3,
+                "document_id": "graduate_ai_engineer",
+                "title": "Graduate AI Engineer",
+                "location": "Alexandria, Sydney NSW",
+                "job_type": "Full time",
+                "similarity_score": 0.6663,
+                "supporting_excerpt": "A degree in artificial intelligence, data science, computer science, information technology, or a related science or engineering discipline;"
+              }
+            ],
+            "total_jobs_evaluated": 9
+          }
+        },
+        "is_fallback": true
+      },
+      "embedding_backend": "gemini_embedding",
+      "expected_primary_document_id": "computer_vision_engineer",
+      "actual_top_3": [
+        "computer_vision_engineer",
+        "rag_agent_engineer",
+        "graduate_ai_engineer"
+      ],
+      "similarity_scores": [
+        0.6709,
+        0.668,
+        0.6663
+      ],
+      "expected_primary_rank": 1,
+      "expected_primary_in_top_3": true,
+      "top_3_overlap": 2,
+      "selected_document_id": "computer_vision_engineer",
+      "matched_skills": [
+        {
+          "candidate_fact": "Python",
+          "source_fact_ids": [
+            "fact_skill_373ca477"
+          ],
+          "job_requirement": "Python",
+          "job_excerpt": "Python"
+        },
+        {
+          "candidate_fact": "OpenCV",
+          "source_fact_ids": [
+            "fact_skill_e8fa99f8"
+          ],
+          "job_requirement": "OpenCV",
+          "job_excerpt": "OpenCV"
+        },
+        {
+          "candidate_fact": "PyTorch",
+          "source_fact_ids": [
+            "fact_skill_bf7237f1"
+          ],
+          "job_requirement": "TensorFlow, PyTorch, or similar frameworks",
+          "job_excerpt": "TensorFlow, PyTorch, or similar frameworks"
+        },
+        {
+          "candidate_fact": "Image Classification Study | Built an image classification study using Python, PyTorch and OpenCV | Python | PyTorch | OpenCV",
+          "source_fact_ids": [
+            "fact_proj_8a49648c"
+          ],
+          "job_requirement": "image classification",
+          "job_excerpt": "image classification"
+        }
+      ],
+      "missing_requirements": [
+        {
+          "requirement": "Three to five or more years of experience in AI, machine learning, or computer vision",
+          "job_excerpt": "Three to five or more years of experience in AI, machine learning, or computer vision"
+        },
+        {
+          "requirement": "computer-vision model deployment",
+          "job_excerpt": "computer-vision model deployment"
+        },
+        {
+          "requirement": "object detection",
+          "job_excerpt": "object detection"
+        },
+        {
+          "requirement": "video analytics",
+          "job_excerpt": "video analytics"
+        },
+        {
+          "requirement": "large datasets",
+          "job_excerpt": "large datasets"
+        },
+        {
+          "requirement": "analytical problem-solving",
+          "job_excerpt": "analytical problem-solving"
+        }
+      ],
+      "cv_id": "cv-ai-13f03421-e38f-426c-be7e-ee6b5ac785d2",
+      "cv_profile_hash": "651c1b2279b42d527b8e271c4ded9407f006cee83a6d8b8284c9fe6e96bba0cf",
+      "unsupported_claim_count": 0,
+      "deterministic_cv_audit_passed": true,
+      "semantic_cv_audit_status": "PASS",
+      "semantic_cv_audit_errors": [],
+      "semantic_cv_audit_warnings": [],
+      "pdf_file": "tests/results/student_profile_06_cv_computer_vision_engineer.pdf",
+      "pdf_generated": true
+    }
+  ]
+}

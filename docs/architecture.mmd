@@ -1,0 +1,26 @@
+flowchart TD
+  UI[React UI] --> API[Node/Express API]
+  API --> TURN[User Turns]
+  TURN --> EXT[Gemini Extraction + deterministic evidence recovery]
+  EXT --> DRAFT[Profile Draft]
+  DRAFT --> COMP[Deterministic Completeness]
+  COMP --> AG[Agent Action Loop]
+  AG --> PT[profile_tool]
+  PT --> OBS[Observation / State Update]
+  OBS --> AG
+  AG --> CONF[Confirmed Profile + SHA-256 profile_hash]
+  CONF --> JRT[job_retrieval_tool]
+  JRT --> EMB[gemini-embedding-2]
+  JOBS[(data/jobs.jsonl: 9 jobs)] --> EMB
+  EMB --> COS[Cosine Similarity]
+  COS --> TOP[Top 3 Unique Jobs + Source Excerpts]
+  CONF --> MATCH[Matched Skills / Missing Requirements]
+  TOP --> MATCH
+  CONF --> CV[Evidence-constrained CV Generator]
+  TOP --> CV
+  CV --> EDIT[Editable CV]
+  EDIT --> PDF[Direct Candidate PDF Export]
+  CV -. evaluation / regression checks .-> AUD[Grounding Audit]
+  EDIT -. optional audit evidence .-> AUD
+  CONF -. same profile_hash, new target job .-> CV
+  API -. isolated user_id sessions .-> OTHER[Other User]

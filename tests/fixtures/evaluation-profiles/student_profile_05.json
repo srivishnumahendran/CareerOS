@@ -1,0 +1,8 @@
+{
+  "profile_id": "student_profile_05",
+  "name": "Ethan Nguyen",
+  "initial_introduction": "My name is Ethan Nguyen and my email is ethan.nguyen@example.com. I am third year studying Bachelor of Computing Science \u2013 Industry Degree Academy (IDeA) at University of Technology Sydney. My skills are Java, Python, SQL, REST APIs, Git, Docker basics, CI basics, unit testing, Jira-style task tracking. I have experience as Software Development Cadet at Fictional technology company. Fixed small backend issues, added automated tests, updated API documentation, used a basic CI test pipeline and joined sprint planning with a software team. The role represents early workplace experience, not senior engineering responsibility. I completed Team Service Platform. Worked in a small team on a service platform. Implemented Java backend endpoints, wrote unit tests and helped prepare a short demonstration for non-technical stakeholders. Technologies: Java, REST APIs, PostgreSQL, JUnit, Git. I completed Tool-Call Agent Prototype. Connected a language model to local course tools and logged the model's actions and tool observations in a bounded loop. Technologies: Python, structured tool calls, prompt design, JSON. An activity or achievement I want to include is Helped organise a fictional student software showcase; this activity is synthetic and is not a verified UTS record. I am looking for a Graduate Software Engineer role.",
+  "scripted_follow_up_answers": [],
+  "reference_source": "data/student_profiles.jsonl",
+  "expected_follow_up_count": 0
+}

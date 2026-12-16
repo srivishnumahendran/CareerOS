@@ -1,0 +1,38 @@
+{
+  "test": "cross_user_isolation",
+  "status": "PASS",
+  "user_a": {
+    "profile_id": "student_profile_02",
+    "user_name": "Liam Patel",
+    "profile_hash": "067de87bef7dcb72b1af52e36db26ac7ccfb2d3e4f87e63d8d1a173b7c605ac6",
+    "sample_targets": [
+      "graduate_ai_engineer",
+      "agentic_ai_engineer"
+    ],
+    "sample_files": [
+      "Liam_Patel_graduate_ai_engineer_CV.pdf",
+      "Liam_Patel_agentic_ai_engineer_CV.pdf"
+    ]
+  },
+  "user_b": {
+    "profile_id": "student_profile_05",
+    "user_name": "Ethan Nguyen",
+    "profile_hash": "5b1d7657249d9122ede6e839ae824b08529b5bfbaca92368502bc29e23b13e9f",
+    "sample_targets": [
+      "agentic_ai_engineer"
+    ],
+    "sample_files": [
+      "Ethan_Nguyen_agentic_ai_engineer_CV.pdf"
+    ]
+  },
+  "checks": {
+    "different_profile_ids": true,
+    "different_profile_hashes": true,
+    "no_cross_user_contact_leakage": true,
+    "no_cross_user_project_leakage": true,
+    "no_cross_user_experience_leakage": true,
+    "user_a_profile_unchanged_by_second_target": true,
+    "user_a_profile_unchanged_by_user_b_creation": true
+  },
+  "conclusion": "User-specific confirmed profile facts remain isolated across candidates and target-job changes."
+}

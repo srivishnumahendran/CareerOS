@@ -1,0 +1,1 @@
+{"document_id": "valid_job_extra", "title": "AI Engineer", "location": "Sydney", "job_type": "Full time", "salary": null, "benefits": [], "description": "Valid description with extra key", "unexpected_field": "unsolicited_value"}

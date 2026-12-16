@@ -1,0 +1,8 @@
+{
+  "profile_id": "student_profile_06_cv",
+  "name": "Aria Gomez",
+  "initial_introduction": "My name is Aria Gomez and my email is aria.gomez@example.com. I am second year studying Master of Artificial Intelligence at University of Technology Sydney. My skills are Python, PyTorch, OpenCV, Git. I have no professional work experience to add. I completed Image Classification Study. Built an image classification pipeline with PyTorch and OpenCV evaluating convolutional neural networks on benchmark visual datasets. Technologies: Python, PyTorch, OpenCV, Git. I completed Explainability Study. Implemented visual saliency and explainability analysis using Grad-CAM to highlight model focus regions in visual classification tasks. Technologies: Python, PyTorch, Grad-CAM, OpenCV. I have no achievements to add. I am looking for a Computer Vision Engineer role.",
+  "scripted_follow_up_answers": [],
+  "reference_source": "data/student_profiles.jsonl",
+  "expected_follow_up_count": 0
+}

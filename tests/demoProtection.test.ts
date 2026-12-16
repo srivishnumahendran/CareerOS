@@ -1,0 +1,193 @@
+import test, { after, before } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import express from "express";
+import type { AddressInfo } from "node:net";
+
+// Isolated, deterministic environment: no key, persisted AI counter in a temp dir.
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "careeros-guard-"));
+process.env.AI_USAGE_FILE = path.join(tmp, "ai-usage.json");
+process.env.GEMINI_API_KEY = ""; // empty, so dotenv cannot load a real key from a local .env
+
+const { apiRouter } = await import("../src/server/index.ts");
+const { sweepInactive, sessionLimits, resetSessionGuard } = await import("../src/server/sessionGuard.ts");
+const { guardAiCall, AiGuardError, publicErrorMessage, resetAiGuardForTests, aiUsageStats } = await import("../src/server/aiGuard.ts");
+const { requestContext } = await import("../src/server/requestContext.ts");
+
+let base = "";
+let server: import("node:http").Server;
+
+before(async () => {
+  const app = express();
+  app.set("trust proxy", "loopback");
+  app.use(express.json({ limit: "12mb" }));
+  app.use("/api", apiRouter);
+  app.get("/whoami", (req, res) => res.json({ ip: req.ip }));
+  server = app.listen(0, "127.0.0.1");
+  await new Promise((r) => server.once("listening", r));
+  base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+});
+after(() => server.close());
+
+/** A minimal cookie-keeping client, i.e. one browser. */
+function browser() {
+  let cookie = "";
+  return async (method: string, url: string, body?: unknown) => {
+    const res = await fetch(base + url, {
+      method,
+      headers: { "Content-Type": "application/json", ...(cookie ? { Cookie: cookie } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    const set = res.headers.get("set-cookie");
+    if (set) cookie = set.split(";")[0];
+    return { status: res.status, body: await res.json().catch(() => null), setCookie: set };
+  };
+}
+
+test("Demo protection: the session cookie is HttpOnly and scoped to the API", async () => {
+  const a = browser();
+  const r = await a("POST", "/api/profile/start");
+  assert.equal(r.status, 200);
+  assert.match(r.setCookie || "", /careeros_sid=[A-Za-z0-9_-]{43}/);
+  assert.match(r.setCookie || "", /HttpOnly/i);
+  assert.match(r.setCookie || "", /Path=\/api/i);
+  assert.match(r.setCookie || "", /SameSite=Lax/i);
+});
+
+test("Demo protection: another browser cannot read or change a candidate by using its ID", async () => {
+  const owner = browser();
+  const intruder = browser();
+  const { body } = await owner("POST", "/api/profile/start");
+  const id = body.user_id as string;
+  await intruder("POST", "/api/profile/start"); // intruder has its own valid session
+
+  assert.equal((await owner("GET", `/api/profile/${id}`)).status, 200);
+  const attempts = [
+    await intruder("GET", `/api/profile/${id}`),
+    await intruder("GET", `/api/profile/${id}/confirmed`),
+    await intruder("GET", `/api/agent/${id}/state`),
+    await intruder("POST", `/api/profile/${id}/correction`, { action: "add_fact", section: "skills", data: { name: "Hacking" } }),
+    await intruder("POST", "/api/profile/extract-introduction", { user_id: id, introduction: "My skills are Python." }),
+    await intruder("GET", `/api/career/evidence/${id}`),
+    await intruder("POST", "/api/career/evidence/approve", { userId: id, recordId: "x", selectedSkills: [], achievement: "x" }),
+    await intruder("POST", "/api/cv/generate", { userId: id, documentId: "graduate_ai_engineer" }),
+    await intruder("POST", "/api/cv/pdf", { cv: { user_id: id } }),
+    await intruder("POST", `/api/jobs/retrieve/${id}`),
+  ];
+  for (const r of attempts) {
+    assert.equal(r.status, 410);
+    assert.equal(r.body.code, "SESSION_EXPIRED");
+  }
+  // The intruder's correction attempt did not change the owner's draft.
+  const draft = (await owner("GET", `/api/profile/${id}`)).body.draft;
+  assert.equal(draft.skills.items.length, 0);
+});
+
+test("Demo protection: unknown, expired and foreign IDs get the same message (no existence oracle)", async () => {
+  const a = browser();
+  await a("POST", "/api/profile/start");
+  const unknown = await a("GET", "/api/profile/user_00000000-0000-4000-8000-000000000000");
+  assert.equal(unknown.status, 410);
+  assert.match(unknown.body.error, /temporary session has ended/);
+});
+
+test("Demo protection: inactive sessions are deleted and the owner gets a recovery message", async () => {
+  const a = browser();
+  const { body } = await a("POST", "/api/profile/start");
+  assert.equal((await a("GET", `/api/profile/${body.user_id}`)).status, 200);
+  const removed = sweepInactive(Date.now() + sessionLimits.ttlMs + 1000);
+  assert.ok(removed >= 1);
+  const after = await a("GET", `/api/profile/${body.user_id}`);
+  assert.equal(after.status, 410);
+  assert.match(after.body.error, /start a new profile/i);
+  resetSessionGuard();
+});
+
+test("AI guard: the operator kill switch stops calls before they reach the provider", async () => {
+  resetAiGuardForTests();
+  process.env.AI_ENABLED = "false";
+  let called = 0;
+  await assert.rejects(guardAiCall(async () => { called++; return "x"; }), (e: unknown) => e instanceof AiGuardError && (e as InstanceType<typeof AiGuardError>).code === "AI_DISABLED");
+  assert.equal(called, 0);
+  delete process.env.AI_ENABLED;
+});
+
+test("AI guard: the daily aggregate limit is enforced and survives a restart", async () => {
+  resetAiGuardForTests();
+  fs.rmSync(process.env.AI_USAGE_FILE!, { force: true });
+  process.env.AI_DAILY_REQUEST_LIMIT = "2";
+  await guardAiCall(async () => 1);
+  await guardAiCall(async () => 2);
+  await assert.rejects(guardAiCall(async () => 3), /today's AI usage limit/);
+  resetAiGuardForTests(); // simulate a process restart: in-memory state is gone
+  assert.equal(aiUsageStats().requestsToday, 2);
+  await assert.rejects(guardAiCall(async () => 4), /today's AI usage limit/);
+  delete process.env.AI_DAILY_REQUEST_LIMIT;
+  fs.rmSync(process.env.AI_USAGE_FILE!, { force: true });
+  resetAiGuardForTests();
+});
+
+test("AI guard: per-browser hourly limit applies inside a request context", async () => {
+  resetAiGuardForTests();
+  process.env.AI_SESSION_HOURLY_LIMIT = "1";
+  await requestContext.run({ sid: "s1", ip: "203.0.113.1" }, async () => {
+    await guardAiCall(async () => 1);
+    await assert.rejects(guardAiCall(async () => 2), /hourly limit/);
+  });
+  await requestContext.run({ sid: "s2", ip: "203.0.113.2" }, () => guardAiCall(async () => 3));
+  delete process.env.AI_SESSION_HOURLY_LIMIT;
+  resetAiGuardForTests();
+});
+
+test("AI guard: concurrency is bounded and excess callers get a busy message", async () => {
+  resetAiGuardForTests();
+  process.env.AI_MAX_CONCURRENT = "1";
+  process.env.AI_MAX_QUEUE = "0";
+  let release!: () => void;
+  const first = guardAiCall(() => new Promise<string>((r) => { release = () => r("done"); }));
+  await assert.rejects(guardAiCall(async () => "second"), /busy/);
+  release();
+  assert.equal(await first, "done");
+  delete process.env.AI_MAX_CONCURRENT;
+  delete process.env.AI_MAX_QUEUE;
+  resetAiGuardForTests();
+});
+
+test("AI guard: slow provider calls time out with a plain message", async () => {
+  resetAiGuardForTests();
+  process.env.AI_TIMEOUT_MS = "1000";
+  await assert.rejects(guardAiCall(() => new Promise((r) => setTimeout(r, 1500))), /took too long/);
+  delete process.env.AI_TIMEOUT_MS;
+  resetAiGuardForTests();
+});
+
+test("Errors: raw provider errors, model names and keys are never shown to users", () => {
+  const provider = Object.assign(new Error('{"error":{"code":404,"message":"models/gemini-x is not found for API version v1beta","status":"NOT_FOUND"}}'), { status: 404 });
+  assert.equal(publicErrorMessage(provider), "The AI service could not complete this request. Please try again later.");
+  const key = new Error("API key not valid. Please pass a valid API key. AQ.secret-value");
+  assert.doesNotMatch(publicErrorMessage(key), /AQ\.|secret/);
+  const missing = new Error("GEMINI_API_KEY environment variable is missing or unconfigured.");
+  assert.equal(publicErrorMessage(missing), "AI features are not configured on this server.");
+  // App-authored validation messages still reach the user.
+  assert.equal(publicErrorMessage(new Error("Invalid PNG file.")), "Invalid PNG file.");
+});
+
+test("Career tools without a key return a plain message, not a provider dump", async () => {
+  const a = browser();
+  const { body } = await a("POST", "/api/profile/start");
+  const png = Buffer.concat([Buffer.from("89504e470d0a1a0a", "hex"), Buffer.alloc(32)]).toString("base64");
+  const r = await a("POST", "/api/career/evidence/analyze", { userId: body.user_id, file: { filename: "a.png", mimeType: "image/png", data: png } });
+  assert.equal(r.status, 502);
+  assert.equal(r.body.error, "AI features are not configured on this server.");
+  const bad = await a("POST", "/api/career/evidence/analyze", { userId: body.user_id, file: { filename: "a.png" } });
+  assert.equal(bad.status, 400);
+  assert.doesNotMatch(bad.body.error, /invalid_type|"path"|received undefined/);
+});
+
+test("Proxy handling: a client cannot spoof its IP through X-Forwarded-For", async () => {
+  // Behind Caddy, the proxy appends the real client address; earlier entries are client-controlled.
+  const res = await fetch(`${base}/whoami`, { headers: { "X-Forwarded-For": "9.9.9.9, 198.51.100.7" } });
+  assert.equal((await res.json()).ip, "198.51.100.7");
+});

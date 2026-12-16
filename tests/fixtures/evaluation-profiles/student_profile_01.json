@@ -1,0 +1,8 @@
+{
+  "profile_id": "student_profile_01",
+  "name": "Maya Chen",
+  "initial_introduction": "My name is Maya Chen and my email is maya.chen@example.com. I am third year studying Bachelor of Computing Science at University of Technology Sydney. My skills are Python, Java, SQL, REST APIs, Git, GitHub, pytest, Jupyter Notebook. I have experience as Customer Service Assistant at Fictional retail store. Handled customer questions, worked with a small team during busy periods and followed written procedures. I completed Team Course Planner. Built a small web API that stores course information and helps students check timetable clashes. Contributed to the Python service layer, SQL queries, REST endpoint design, input validation and unit tests. Technologies: Python, Flask, SQLite, REST APIs, pytest, Git. I completed AI Coursework Prototype. Created a small tool-call agent prototype that selects local course tools and records each tool result before producing a response. Technologies: Python, prompt design, tool calling, JSON, Jupyter Notebook. An activity or achievement I want to include is Presented the Team Course Planner in a group demonstration. I am looking for a Software Engineering Intern role.",
+  "scripted_follow_up_answers": [],
+  "reference_source": "data/student_profiles.jsonl",
+  "expected_follow_up_count": 0
+}

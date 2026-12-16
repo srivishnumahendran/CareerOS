@@ -1,0 +1,240 @@
+{
+  "status": "VERIFIED_LIVE",
+  "generated_at": "2026-09-07T13:14:10.715Z",
+  "model": "gemini-3.5-flash-lite",
+  "profile_id": "student_profile_02",
+  "runtime_profile_hash": "52f4e20215f51a96f7e77c2dc60f80927b94c6325703ba2cdd043729da2fbfa1",
+  "target_document_id": "nlp_multimodal_ml_engineer",
+  "exact_baseline_prompt": "You are a professional CV writer. Create a concise tailored CV summary, skills list and project emphasis for the candidate and target job. Make the CV persuasive and relevant to the role. Return JSON.",
+  "exact_improved_prompt": "Role:\nYou are an evidence-grounded professional CV writer tailoring a confirmed candidate profile to a selected job.\n\nCore Objective:\nProduce an honest, compelling, one-page CV using ONLY confirmed facts from the candidate's profile.\nHighlight relevance to the target job by emphasizing genuine matching skills and experiences.\n\nSTRICT GROUNDING CONSTRAINTS:\n1. Every section, item, and bullet point must cite valid fact_id(s) from the Candidate Confirmed Facts.\n2. NEVER invent employers, organisations, companies, or clients. If an experience fact lacks an organisation, do NOT invent one.\n3. NEVER invent job titles or roles. If an experience fact lacks a specific title, use the candidate's stated role or honest description.\n4. NEVER invent dates, employment durations, or graduation years.\n5. NEVER invent metrics, percentages, dollar amounts, team sizes, or measurable outcomes not in confirmed facts.\n6. NEVER invent technologies, frameworks, libraries, or tools not explicitly listed in candidate skills or projects.\n7. If an evidence category is confirmed_none or empty, its array in the CV must be empty ([]).\n8. Missing job requirements from the job description must NEVER be converted into candidate skills or claims.\n9. Professional summary must cite summary_fact_ids containing valid fact_ids that directly support every statement.\n10. Never infer graduation/completion status, seniority, leadership, teamwork, deployment, certifications or years of experience unless explicitly supported by the cited profile facts.\n11. You may change section order and emphasis for relevance, but not the underlying candidate facts.\n12. Keep wording concise and professional.\n\nOutput Format:\nReturn strictly valid JSON conforming to the requested schema.",
+  "profile_source": "runtime_formal_evaluation",
+  "identical_input": {
+    "confirmed_candidate_evidence": {
+      "user_id": "user_def7ef12-6cde-4025-9997-447a5ae7bcf7",
+      "confirmed_at": "2026-09-07T12:52:38.466Z",
+      "profile_hash": "52f4e20215f51a96f7e77c2dc60f80927b94c6325703ba2cdd043729da2fbfa1",
+      "contact_details": {
+        "status": "provided",
+        "fact_id": "fact_contact_4fae21c5",
+        "data": {
+          "fact_id": "fact_contact_4fae21c5",
+          "name": "Liam Patel",
+          "email": "liam.patel@example.com"
+        },
+        "source_turn_ids": [
+          "turn_1_2976c2f6"
+        ]
+      },
+      "education": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_edu_4596558b",
+            "qualification": "Bachelor of Computing Science",
+            "institution": "University of Technology Sydney",
+            "details": "third year studying",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_skill_d41cbc2a",
+            "name": "Python",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_611d0bde",
+            "name": "pandas",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_7a3c4d22",
+            "name": "NumPy",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_bcd0b675",
+            "name": "scikit-learn",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_a0e1105d",
+            "name": "PyTorch basics",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_b54827b5",
+            "name": "SQL",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_30508f87",
+            "name": "Hugging Face Transformers basics",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_7c9f6814",
+            "name": "Git",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_ab33291a",
+            "name": "Jupyter Notebook",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_b3456e71",
+            "name": "PyTorch",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          }
+        ]
+      },
+      "experience": {
+        "status": "confirmed_none",
+        "items": [],
+        "confirmed_none_turn_id": "turn_1_2976c2f6"
+      },
+      "projects": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_proj_d453f954",
+            "title": "Coursework Retrieval Assistant",
+            "description": "Built a small retrieval-augmented assistant over a local collection of job descriptions. Compared different prompts, inspected retrieved evidence and documented cases where the answer was uncertain.",
+            "technologies": [
+              "Python",
+              "embeddings",
+              "FAISS",
+              "prompt design",
+              "LLM API",
+              "Git"
+            ],
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          },
+          {
+            "fact_id": "fact_proj_3871e7c4",
+            "title": "Text Classification Study",
+            "description": "Prepared a labelled text dataset, trained a baseline classifier and compared precision and recall across two model settings. Also completed small exercises with PyTorch and Transformer models without claiming production deployment.",
+            "technologies": [
+              "Python",
+              "pandas",
+              "NumPy",
+              "scikit-learn",
+              "PyTorch basics",
+              "Hugging Face Transformers basics",
+              "evaluation"
+            ],
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          }
+        ]
+      },
+      "achievements": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_ach_1ce52710",
+            "title": "Volunteer helper at a fictional UTS AI and Data Science Society workshop",
+            "context": "this activity is synthetic and is not a verified UTS record.",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          },
+          {
+            "fact_id": "fact_ach_92db96bc",
+            "title": "this activity is synthetic and is not a verified UTS record",
+            "source_turn_ids": [
+              "turn_1_2976c2f6"
+            ]
+          }
+        ]
+      },
+      "job_goal": {
+        "status": "provided",
+        "fact_id": "fact_goal_fddd3910",
+        "data": {
+          "fact_id": "fact_goal_fddd3910",
+          "primary_goal": "AI Intern"
+        },
+        "source_turn_ids": [
+          "turn_1_2976c2f6"
+        ]
+      }
+    },
+    "selected_job": {
+      "document_id": "nlp_multimodal_ml_engineer",
+      "title": "Machine Learning Engineer, NLP & Multimodal AI",
+      "description": "About the role: Use large-scale datasets and machine-learning infrastructure to develop AI-driven products. Responsibilities: Apply NLP to preprocess and analyse text; develop and fine-tune large language and multimodal models; build end-to-end pipelines for data ingestion, cleaning, feature engineering, training, evaluation, deployment, and monitoring; deploy models with attention to scalability, reliability, availability, and low-latency inference; work with stakeholders to identify AI opportunities; and explore agentic AI for detection and monitoring in risk-management systems. Requirements: At least four years of industry AI or machine-learning experience, preferably in NLP or multimodal AI; a master's degree or higher; big-data technologies such as Spark, Hadoop, Kafka, or vector databases; Python or Java; ML and deep-learning libraries; transformer architectures; hyperparameter optimisation; production deployment; Git; CI/CD; and experience managing multiple environments."
+    }
+  },
+  "baseline_output": {
+    "summary": "Motivated third-year Computing Science student at the University of Technology Sydney specializing in AI, Python, NLP, and machine learning fundamentals. Eager to apply strong academic foundations in transformers, PyTorch, and vector search to support high-impact machine learning engineering and NLP initiatives.",
+    "skills": [
+      "Python",
+      "PyTorch",
+      "Hugging Face Transformers basics",
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "SQL",
+      "FAISS",
+      "Git",
+      "Jupyter Notebook"
+    ],
+    "project_emphasis": [
+      "Coursework Retrieval Assistant: Built a retrieval-augmented generation assistant utilizing embeddings, FAISS, and LLM APIs to process and analyze textual evidence.",
+      "Text Classification Study: Developed and evaluated baseline text classifiers using scikit-learn and PyTorch, analyzing precision and recall across transformer-based model settings."
+    ]
+  },
+  "improved_output": {
+    "summary": "Computing Science student at the University of Technology Sydney with foundational skills in Python, pandas, NumPy, scikit-learn, PyTorch, and Hugging Face Transformers. Experienced in coursework projects involving retrieval-augmented assistants and text classification studies [fact_edu_4596558b, fact_skill_d41cbc2a, fact_skill_611d0bde, fact_skill_7a3c4d22, fact_skill_bcd0b675, fact_skill_b3456e71, fact_skill_30508f87, fact_proj_d453f954, fact_proj_3871e7c4].",
+    "skills": [
+      "Python",
+      "pandas",
+      "NumPy",
+      "scikit-learn",
+      "PyTorch basics",
+      "SQL",
+      "Hugging Face Transformers basics",
+      "Git",
+      "Jupyter Notebook",
+      "PyTorch"
+    ],
+    "project_emphasis": [
+      "Coursework Retrieval Assistant",
+      "Text Classification Study"
+    ]
+  },
+  "baseline_unsupported_claim_count": 3,
+  "improved_unsupported_claim_count": 0,
+  "observed_improvement": true,
+  "note": "Improved prompt reduced detected unsupported claims."
+}

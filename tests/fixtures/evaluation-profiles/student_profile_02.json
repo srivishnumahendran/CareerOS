@@ -1,0 +1,8 @@
+{
+  "profile_id": "student_profile_02",
+  "name": "Liam Patel",
+  "initial_introduction": "My name is Liam Patel and my email is liam.patel@example.com. I am third year studying Bachelor of Computing Science at University of Technology Sydney. My skills are Python, pandas, NumPy, scikit-learn, PyTorch basics, SQL, Hugging Face Transformers basics, Git, Jupyter Notebook. I have no professional work experience to add. I completed Coursework Retrieval Assistant. Built a small retrieval-augmented assistant over a local collection of job descriptions. Compared different prompts, inspected retrieved evidence and documented cases where the answer was uncertain. Technologies: Python, embeddings, FAISS, prompt design, LLM API, Git. I completed Text Classification Study. Prepared a labelled text dataset, trained a baseline classifier and compared precision and recall across two model settings. Also completed small exercises with PyTorch and Transformer models without claiming production deployment. Technologies: Python, pandas, NumPy, scikit-learn, PyTorch basics, Hugging Face Transformers basics, evaluation. An activity or achievement I want to include is Volunteer helper at a fictional UTS AI and Data Science Society workshop; this activity is synthetic and is not a verified UTS record. I am looking for a AI Intern role.",
+  "scripted_follow_up_answers": [],
+  "reference_source": "data/student_profiles.jsonl",
+  "expected_follow_up_count": 0
+}

@@ -1,0 +1,10 @@
+{
+  "profile_id": "student_profile_04",
+  "name": "Noah Ibrahim",
+  "initial_introduction": "My name is Noah Ibrahim and my email is noah.ibrahim@example.com. I am third year studying Bachelor of Computing Science at University of Technology Sydney. My skills are Python, Linux, SQL, network troubleshooting, Git, REST API testing, Wireshark basics, Docker basics, technical documentation. I have experience as IT Support Assistant at Fictional community organisation. Recorded support requests, helped users with account and device issues and escalated problems that required administrator access. I completed Network Monitoring Exercise. Captured and inspected local network traffic in a controlled lab, documented common protocol fields and explained simple monitoring checks. Technologies: Linux, Wireshark basics, networking, technical reporting. I completed Reliable Course Service. Added input validation, error logging and REST API tests to a small course information service. Ran the service in a local Docker container and worked with teammates to review changes before merging them. Technologies: Python, Flask, SQLite, REST API testing, Docker basics, pytest, Git. An activity I want to include is Participated in a fictional beginner cybersecurity capture-the-flag workshop; this activity is synthetic and is not a verified UTS record.",
+  "scripted_follow_up_answers": [
+    "I am looking for a Cybersecurity Intern role."
+  ],
+  "reference_source": "data/student_profiles.jsonl",
+  "expected_follow_up_count": ">=1"
+}

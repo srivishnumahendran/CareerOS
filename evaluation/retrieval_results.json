@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-09-07T14:01:11.248Z",
+  "main_metric": "expected_primary_document_id appears anywhere in actual_top_3",
+  "profiles": [
+    {
+      "profile_id": "student_profile_01",
+      "name": "Maya Chen",
+      "retrieval_backend": "gemini_embedding",
+      "expected_primary_document_id": "graduate_ai_engineer",
+      "actual_top_3": [
+        "agentic_ai_engineer",
+        "rag_agent_engineer",
+        "recommendation_systems_ml_engineer"
+      ],
+      "similarity_scores": [
+        0.733,
+        0.7218,
+        0.7172
+      ],
+      "expected_primary_rank": null,
+      "expected_primary_in_top_3": false,
+      "top_3_overlap": 1
+    },
+    {
+      "profile_id": "student_profile_02",
+      "name": "Liam Patel",
+      "retrieval_backend": "gemini_embedding",
+      "expected_primary_document_id": "nlp_multimodal_ml_engineer",
+      "actual_top_3": [
+        "rag_agent_engineer",
+        "agentic_ai_engineer",
+        "graduate_ai_engineer"
+      ],
+      "similarity_scores": [
+        0.7313,
+        0.7247,
+        0.7182
+      ],
+      "expected_primary_rank": null,
+      "expected_primary_in_top_3": false,
+      "top_3_overlap": 2
+    },
+    {
+      "profile_id": "student_profile_03",
+      "name": "Sofia Williams",
+      "retrieval_backend": "gemini_embedding",
+      "expected_primary_document_id": "recommendation_systems_ml_engineer",
+      "actual_top_3": [
+        "recommendation_systems_ml_engineer",
+        "rag_agent_engineer",
+        "healthcare_ml_engineer"
+      ],
+      "similarity_scores": [
+        0.7058,
+        0.7033,
+        0.7032
+      ],
+      "expected_primary_rank": 1,
+      "expected_primary_in_top_3": true,
+      "top_3_overlap": 1
+    },
+    {
+      "profile_id": "student_profile_04",
+      "name": "Noah Ibrahim",
+      "retrieval_backend": "gemini_embedding",
+      "expected_primary_document_id": "healthcare_ml_engineer",
+      "actual_top_3": [
+        "healthcare_ml_engineer",
+        "agentic_ai_engineer",
+        "rag_agent_engineer"
+      ],
+      "similarity_scores": [
+        0.6954,
+        0.6939,
+        0.6835
+      ],
+      "expected_primary_rank": 1,
+      "expected_primary_in_top_3": true,
+      "top_3_overlap": 2
+    },
+    {
+      "profile_id": "student_profile_05",
+      "name": "Ethan Nguyen",
+      "retrieval_backend": "gemini_embedding",
+      "expected_primary_document_id": "agentic_ai_engineer",
+      "actual_top_3": [
+        "agentic_ai_engineer",
+        "rag_agent_engineer",
+        "graduate_ai_engineer"
+      ],
+      "similarity_scores": [
+        0.7351,
+        0.7271,
+        0.7163
+      ],
+      "expected_primary_rank": 1,
+      "expected_primary_in_top_3": true,
+      "top_3_overlap": 2
+    }
+  ],
+  "five_profile_hits": 3,
+  "five_profile_total": 5
+}

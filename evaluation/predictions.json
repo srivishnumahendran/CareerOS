@@ -1,0 +1,73 @@
+{
+  "description": "Pre-retrieval Manual Expectations for Evaluation Student Profiles",
+  "note": "These expectations were restored from the external pre-implementation planning record and were not changed based on retrieval outcomes. They do NOT contain similarity scores or observed post-retrieval values.",
+  "created_at": "2026-09-07T00:00:00.000Z",
+  "profiles": [
+    {
+      "document_id": "student_profile_01",
+      "student_name": "Maya Chen",
+      "expected_primary_document_id": "graduate_ai_engineer",
+      "plausible_top_3": [
+        "graduate_ai_engineer",
+        "trust_safety_ml_engineer",
+        "agentic_ai_engineer"
+      ],
+      "reason": "Computing Science background, Python, software/API work and introductory AI-agent evidence make the early-career Graduate AI Engineer role a plausible strongest fit."
+    },
+    {
+      "document_id": "student_profile_02",
+      "student_name": "Liam Patel",
+      "expected_primary_document_id": "nlp_multimodal_ml_engineer",
+      "plausible_top_3": [
+        "nlp_multimodal_ml_engineer",
+        "rag_agent_engineer",
+        "graduate_ai_engineer"
+      ],
+      "reason": "Direct NLP, Transformers, embeddings, retrieval, FAISS and Python evidence provides the strongest semantic alignment with NLP/LLM roles despite experience gaps."
+    },
+    {
+      "document_id": "student_profile_03",
+      "student_name": "Sofia Williams",
+      "expected_primary_document_id": "recommendation_systems_ml_engineer",
+      "plausible_top_3": [
+        "recommendation_systems_ml_engineer",
+        "graduate_ai_engineer",
+        "agentic_ai_data_scientist"
+      ],
+      "reason": "Python, SQL, data cleaning, dashboard/search analysis, embeddings and evaluation align with recommendation/search and data-heavy ML work."
+    },
+    {
+      "document_id": "student_profile_04",
+      "student_name": "Noah Ibrahim",
+      "expected_primary_document_id": "healthcare_ml_engineer",
+      "plausible_top_3": [
+        "healthcare_ml_engineer",
+        "agentic_ai_engineer",
+        "graduate_ai_engineer"
+      ],
+      "reason": "Python, SQL, Linux, API testing, Docker, logging and software-testing evidence overlaps with production ML engineering, while healthcare and deeper ML requirements remain gaps."
+    },
+    {
+      "document_id": "student_profile_05",
+      "student_name": "Ethan Nguyen",
+      "expected_primary_document_id": "agentic_ai_engineer",
+      "plausible_top_3": [
+        "agentic_ai_engineer",
+        "graduate_ai_engineer",
+        "agentic_ai_data_scientist"
+      ],
+      "reason": "Backend development, Python, REST APIs, Docker, CI/testing and a tool-call agent prototype align with agentic-AI application engineering."
+    },
+    {
+      "document_id": "student_profile_06_cv",
+      "student_name": "Aria Gomez",
+      "expected_primary_document_id": "computer_vision_engineer",
+      "plausible_top_3": [
+        "computer_vision_engineer",
+        "trust_safety_ml_engineer",
+        "graduate_ai_engineer"
+      ],
+      "reason": "Master of Artificial Intelligence student with coursework, Python, PyTorch, OpenCV, Image Classification Study and Explainability Study with Grad-CAM align with computer vision engineering."
+    }
+  ]
+}

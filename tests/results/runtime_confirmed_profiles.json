@@ -1,0 +1,1057 @@
+{
+  "generated_at": "2026-09-07T14:01:11.247Z",
+  "profiles": {
+    "student_profile_01": {
+      "user_id": "user_115d23ad-b1af-4b32-944e-7a4ab6eabc14",
+      "confirmed_at": "2026-09-07T13:58:51.333Z",
+      "profile_hash": "2b3db47cc10ff5c5c88d353201d49591017f30322a5f74962d44614619c0fa2a",
+      "contact_details": {
+        "status": "provided",
+        "fact_id": "fact_contact_8cac3f16",
+        "data": {
+          "fact_id": "fact_contact_8cac3f16",
+          "name": "Maya Chen",
+          "email": "maya.chen@example.com",
+          "phone": "absent/unknown"
+        },
+        "source_turn_ids": [
+          "turn_1_483f1515"
+        ]
+      },
+      "education": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_edu_4b8182d3",
+            "qualification": "Bachelor of Computing Science",
+            "institution": "University of Technology Sydney",
+            "details": "third year",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_skill_883b9a3a",
+            "name": "Python",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_3cb9f63f",
+            "name": "Java",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_0124dd98",
+            "name": "SQL",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_930fb764",
+            "name": "REST APIs",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_1e537777",
+            "name": "Git",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_1f08bc92",
+            "name": "GitHub",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_e9176f1f",
+            "name": "pytest",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_db27663f",
+            "name": "Jupyter Notebook",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_1e81be10",
+            "name": "Flask",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_da0156cf",
+            "name": "SQLite",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          }
+        ]
+      },
+      "experience": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_exp_c182831b",
+            "role": "Customer Service Assistant",
+            "organisation": "Fictional retail store",
+            "description": "Handled customer questions, worked with a small team during busy periods and followed written procedures",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          }
+        ]
+      },
+      "projects": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_proj_edde94e6",
+            "title": "Team Course Planner",
+            "description": "Built a small web API that stores course information and helps students check timetable clashes. Contributed to the Python service layer, SQL queries, REST endpoint design, input validation and unit tests",
+            "technologies": [
+              "Python",
+              "Flask",
+              "SQLite",
+              "REST APIs",
+              "pytest",
+              "Git"
+            ],
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          },
+          {
+            "fact_id": "fact_proj_78261091",
+            "title": "AI Coursework Prototype",
+            "description": "Created a small tool-call agent prototype that selects local course tools and records each tool result before producing a response",
+            "technologies": [
+              "Python",
+              "prompt design",
+              "tool calling",
+              "JSON",
+              "Jupyter Notebook"
+            ],
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          }
+        ]
+      },
+      "achievements": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_ach_f9a3120e",
+            "title": "Presented the Team Course Planner in a group demonstration",
+            "source_turn_ids": [
+              "turn_1_483f1515"
+            ]
+          }
+        ]
+      },
+      "job_goal": {
+        "status": "provided",
+        "fact_id": "fact_goal_7bac12e4",
+        "data": {
+          "fact_id": "fact_goal_7bac12e4",
+          "primary_goal": "Software Engineering Intern"
+        },
+        "source_turn_ids": [
+          "turn_1_483f1515"
+        ]
+      }
+    },
+    "student_profile_02": {
+      "user_id": "user_f0d90406-c4b8-44ea-bf97-25a07669baf5",
+      "confirmed_at": "2026-09-07T13:59:02.493Z",
+      "profile_hash": "067de87bef7dcb72b1af52e36db26ac7ccfb2d3e4f87e63d8d1a173b7c605ac6",
+      "contact_details": {
+        "status": "provided",
+        "fact_id": "fact_contact_3c90e026",
+        "data": {
+          "fact_id": "fact_contact_3c90e026",
+          "name": "Liam Patel",
+          "email": "liam.patel@example.com"
+        },
+        "source_turn_ids": [
+          "turn_1_aaaf388d"
+        ]
+      },
+      "education": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_edu_1835af33",
+            "qualification": "Bachelor of Computing Science",
+            "institution": "University of Technology Sydney",
+            "details": "third year student",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_skill_fe591297",
+            "name": "Python",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_dfaefd6c",
+            "name": "pandas",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_e7f18624",
+            "name": "NumPy",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_6a0ff2bc",
+            "name": "scikit-learn",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_25edae5b",
+            "name": "PyTorch basics",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_fcb083e0",
+            "name": "SQL",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_3d264b29",
+            "name": "Hugging Face Transformers basics",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_5f00cd02",
+            "name": "Git",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_a519a029",
+            "name": "Jupyter Notebook",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_195ecfff",
+            "name": "PyTorch",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          }
+        ]
+      },
+      "experience": {
+        "status": "confirmed_none",
+        "items": [],
+        "confirmed_none_turn_id": "turn_1_aaaf388d"
+      },
+      "projects": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_proj_48099ede",
+            "title": "Coursework Retrieval Assistant",
+            "description": "Built a small retrieval-augmented assistant over a local collection of job descriptions. Compared different prompts, inspected retrieved evidence and documented cases where the answer was uncertain.",
+            "technologies": [
+              "Python",
+              "embeddings",
+              "FAISS",
+              "prompt design",
+              "LLM API",
+              "Git"
+            ],
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          },
+          {
+            "fact_id": "fact_proj_cb4bd941",
+            "title": "Text Classification Study",
+            "description": "Prepared a labelled text dataset, trained a baseline classifier and compared precision and recall across two model settings. Also completed small exercises with PyTorch and Transformer models without claiming production deployment.",
+            "technologies": [
+              "Python",
+              "pandas",
+              "NumPy",
+              "scikit-learn",
+              "PyTorch basics",
+              "Hugging Face Transformers basics",
+              "evaluation"
+            ],
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          }
+        ]
+      },
+      "achievements": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_ach_3291d49c",
+            "title": "Volunteer helper at a fictional UTS AI and Data Science Society workshop",
+            "context": "this activity is synthetic and is not a verified UTS record.",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          },
+          {
+            "fact_id": "fact_ach_b1395986",
+            "title": "this activity is synthetic and is not a verified UTS record",
+            "source_turn_ids": [
+              "turn_1_aaaf388d"
+            ]
+          }
+        ]
+      },
+      "job_goal": {
+        "status": "provided",
+        "fact_id": "fact_goal_f4c6560f",
+        "data": {
+          "fact_id": "fact_goal_f4c6560f",
+          "primary_goal": "AI Intern"
+        },
+        "source_turn_ids": [
+          "turn_1_aaaf388d"
+        ]
+      }
+    },
+    "student_profile_03": {
+      "user_id": "user_11697635-2a2b-45e5-bd27-e87a9e62377a",
+      "confirmed_at": "2026-09-07T13:59:30.561Z",
+      "profile_hash": "36ab59416a71f9d8a7ed20a9daffb7fa98b23e9d4f5cf69cd72b428ae2c207ae",
+      "contact_details": {
+        "status": "provided",
+        "fact_id": "fact_contact_c5198c7e",
+        "data": {
+          "fact_id": "fact_contact_c5198c7e",
+          "name": "Sofia Williams",
+          "email": "sofia.williams@example.com",
+          "phone": "absent/unknown"
+        },
+        "source_turn_ids": [
+          "turn_1_68bba13b"
+        ]
+      },
+      "education": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_edu_bba83f57",
+            "qualification": "Bachelor of Computing Science",
+            "institution": "University of Technology Sydney",
+            "details": "third year studying",
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_skill_0008e84d",
+            "name": "Python",
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_594dd53b",
+            "name": "SQL",
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_ddd40760",
+            "name": "pandas",
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_e2c6b004",
+            "name": "Excel",
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_9f99b4a4",
+            "name": "Power BI basics",
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_cc117d0c",
+            "name": "Matplotlib",
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_62eb73f2",
+            "name": "data cleaning",
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_adc77f91",
+            "name": "Git",
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_d796b0ed",
+            "name": "data storytelling",
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          }
+        ]
+      },
+      "experience": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_exp_352b7e8e",
+            "role": "Peer Learning Volunteer",
+            "organisation": "Fictional university study program",
+            "description": "Helped first-year students organise programming exercises and explain basic debugging steps",
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          }
+        ]
+      },
+      "projects": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_proj_7da52c61",
+            "title": "Student Services Dashboard",
+            "description": "Cleaned survey data, designed summary measures and built an interactive dashboard to compare student-service usage across study groups. Used Excel and Power BI basics, then explained the limitations of missing responses in the final presentation",
+            "technologies": [
+              "Python",
+              "pandas",
+              "SQL",
+              "Excel",
+              "Power BI basics",
+              "data cleaning",
+              "data storytelling"
+            ],
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          },
+          {
+            "fact_id": "fact_proj_0f2490ef",
+            "title": "Search Result Analysis",
+            "description": "Compared retrieved job descriptions for several student goals, used simple plots to inspect the results and summarised which terms caused the search results to change",
+            "technologies": [
+              "Python",
+              "Matplotlib",
+              "text embeddings",
+              "similarity search",
+              "evaluation"
+            ],
+            "source_turn_ids": [
+              "turn_1_68bba13b"
+            ]
+          }
+        ]
+      },
+      "achievements": {
+        "status": "confirmed_none",
+        "items": [],
+        "confirmed_none_turn_id": "turn_2_cdf8834e"
+      },
+      "job_goal": {
+        "status": "provided",
+        "fact_id": "fact_goal_a06a9a4b",
+        "data": {
+          "fact_id": "fact_goal_a06a9a4b",
+          "primary_goal": "Data Analyst Intern"
+        },
+        "source_turn_ids": [
+          "turn_3_072de6f5"
+        ]
+      }
+    },
+    "student_profile_04": {
+      "user_id": "user_4375deea-6e8c-4302-988b-cf2a0af8b393",
+      "confirmed_at": "2026-09-07T14:00:09.854Z",
+      "profile_hash": "d7e44cfee20c48829959929a05535f560007fc638c2dfb040698e0c85a7b4459",
+      "contact_details": {
+        "status": "provided",
+        "fact_id": "fact_contact_f7c4be72",
+        "data": {
+          "fact_id": "fact_contact_f7c4be72",
+          "name": "Noah Ibrahim",
+          "email": "noah.ibrahim@example.com",
+          "phone": "unknown"
+        },
+        "source_turn_ids": [
+          "turn_1_970da2a8"
+        ]
+      },
+      "education": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_edu_cd8086d3",
+            "qualification": "Bachelor of Computing Science",
+            "institution": "University of Technology Sydney",
+            "details": "third year",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_skill_4c6c15e8",
+            "name": "Python",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_1a3c8880",
+            "name": "Linux",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_073f5a94",
+            "name": "SQL",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_4622f719",
+            "name": "network troubleshooting",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_3279a2b3",
+            "name": "Git",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_d6c2fe10",
+            "name": "REST API testing",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_c1c64af3",
+            "name": "Wireshark basics",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_633c4c06",
+            "name": "Docker basics",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_0bb2d211",
+            "name": "technical documentation",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_9759d8d3",
+            "name": "Docker",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_71bcb489",
+            "name": "Flask",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_e3aa7df2",
+            "name": "SQLite",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_726991b4",
+            "name": "pytest",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          }
+        ]
+      },
+      "experience": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_exp_9b3a6b3c",
+            "role": "IT Support Assistant",
+            "organisation": "Fictional community organisation",
+            "description": "Recorded support requests, helped users with account and device issues and escalated problems that required administrator access",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          }
+        ]
+      },
+      "projects": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_proj_9128644e",
+            "title": "Network Monitoring Exercise",
+            "description": "Captured and inspected local network traffic in a controlled lab, documented common protocol fields and explained simple monitoring checks",
+            "technologies": [
+              "Linux",
+              "Wireshark basics",
+              "networking",
+              "technical reporting"
+            ],
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_proj_fcead5f3",
+            "title": "Reliable Course Service",
+            "description": "Added input validation, error logging and REST API tests to a small course information service. Ran the service in a local Docker container and worked with teammates to review changes before merging them",
+            "technologies": [
+              "Python",
+              "Flask",
+              "SQLite",
+              "REST API testing",
+              "Docker basics",
+              "pytest",
+              "Git"
+            ],
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          }
+        ]
+      },
+      "achievements": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_ach_0067b6dc",
+            "title": "Participated in a fictional beginner cybersecurity capture-the-flag workshop",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          },
+          {
+            "fact_id": "fact_ach_384090df",
+            "title": "this activity is synthetic and is not a verified UTS record",
+            "source_turn_ids": [
+              "turn_1_970da2a8"
+            ]
+          }
+        ]
+      },
+      "job_goal": {
+        "status": "provided",
+        "fact_id": "fact_goal_1c2032ab",
+        "data": {
+          "fact_id": "fact_goal_1c2032ab",
+          "primary_goal": "Cybersecurity Intern"
+        },
+        "source_turn_ids": [
+          "turn_2_d57b303d"
+        ]
+      }
+    },
+    "student_profile_05": {
+      "user_id": "user_821aea77-43c8-47a8-b67d-690fc79be507",
+      "confirmed_at": "2026-09-07T14:00:53.455Z",
+      "profile_hash": "5b1d7657249d9122ede6e839ae824b08529b5bfbaca92368502bc29e23b13e9f",
+      "contact_details": {
+        "status": "provided",
+        "fact_id": "fact_contact_580ad2cd",
+        "data": {
+          "fact_id": "fact_contact_580ad2cd",
+          "name": "Ethan Nguyen",
+          "email": "ethan.nguyen@example.com"
+        },
+        "source_turn_ids": [
+          "turn_1_3f6fdb6b"
+        ]
+      },
+      "education": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_edu_89ed7db8",
+            "qualification": "Bachelor of Computing Science – Industry Degree Academy (IDeA)",
+            "institution": "University of Technology Sydney",
+            "details": "third year studying",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_skill_cbf326d8",
+            "name": "Java",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_affd294d",
+            "name": "Python",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_c06167b9",
+            "name": "SQL",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_4a53843c",
+            "name": "REST APIs",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_85341d74",
+            "name": "Git",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_b6e38abd",
+            "name": "Docker basics",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_020ff17a",
+            "name": "CI basics",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_34c03ec9",
+            "name": "unit testing",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_b9da676e",
+            "name": "Jira-style task tracking",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_56145289",
+            "name": "Docker",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          }
+        ]
+      },
+      "experience": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_exp_1ad8d8d4",
+            "role": "Software Development Cadet",
+            "organisation": "Fictional technology company",
+            "description": "Fixed small backend issues, added automated tests, updated API documentation, used a basic CI test pipeline and joined sprint planning with a software team. The role represents early workplace experience, not senior engineering responsibility",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          }
+        ]
+      },
+      "projects": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_proj_796497b2",
+            "title": "Team Service Platform",
+            "context": "Worked in a small team on a service platform.",
+            "description": "Implemented Java backend endpoints, wrote unit tests and helped prepare a short demonstration for non-technical stakeholders.",
+            "technologies": [
+              "Java",
+              "REST APIs",
+              "PostgreSQL",
+              "JUnit",
+              "Git"
+            ],
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          },
+          {
+            "fact_id": "fact_proj_b95f3785",
+            "title": "Tool-Call Agent Prototype",
+            "description": "Connected a language model to local course tools and logged the model's actions and tool observations in a bounded loop.",
+            "technologies": [
+              "Python",
+              "structured tool calls",
+              "prompt design",
+              "JSON"
+            ],
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          }
+        ]
+      },
+      "achievements": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_ach_20f50b11",
+            "title": "Helped organise a fictional student software showcase",
+            "context": "this activity is synthetic and is not a verified UTS record.",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          },
+          {
+            "fact_id": "fact_ach_3f938ea1",
+            "title": "this activity is synthetic and is not a verified UTS record",
+            "source_turn_ids": [
+              "turn_1_3f6fdb6b"
+            ]
+          }
+        ]
+      },
+      "job_goal": {
+        "status": "provided",
+        "fact_id": "fact_goal_061da718",
+        "data": {
+          "fact_id": "fact_goal_061da718",
+          "primary_goal": "Graduate Software Engineer"
+        },
+        "source_turn_ids": [
+          "turn_1_3f6fdb6b"
+        ]
+      }
+    },
+    "student_profile_06_cv": {
+      "user_id": "user_25cafe88-9890-4c37-a9f6-436a027441f8",
+      "confirmed_at": "2026-09-07T14:01:03.940Z",
+      "profile_hash": "651c1b2279b42d527b8e271c4ded9407f006cee83a6d8b8284c9fe6e96bba0cf",
+      "contact_details": {
+        "status": "provided",
+        "fact_id": "fact_contact_30ca815a",
+        "data": {
+          "fact_id": "fact_contact_30ca815a",
+          "name": "Aria Gomez",
+          "email": "aria.gomez@example.com",
+          "phone": "absent"
+        },
+        "source_turn_ids": [
+          "turn_1_ae0c7289"
+        ]
+      },
+      "education": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_edu_e8e1d08f",
+            "qualification": "Master of Artificial Intelligence",
+            "institution": "Example University",
+            "details": "second year",
+            "source_turn_ids": [
+              "turn_1_ae0c7289"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_skill_373ca477",
+            "name": "Python",
+            "source_turn_ids": [
+              "turn_1_ae0c7289"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_bf7237f1",
+            "name": "PyTorch",
+            "source_turn_ids": [
+              "turn_1_ae0c7289"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_e8fa99f8",
+            "name": "OpenCV",
+            "source_turn_ids": [
+              "turn_1_ae0c7289"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_6665e659",
+            "name": "NumPy",
+            "source_turn_ids": [
+              "turn_1_ae0c7289"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_2450a342",
+            "name": "Git",
+            "source_turn_ids": [
+              "turn_1_ae0c7289"
+            ]
+          },
+          {
+            "fact_id": "fact_skill_1126b79b",
+            "name": "Grad-CAM",
+            "source_turn_ids": [
+              "turn_1_ae0c7289"
+            ]
+          }
+        ]
+      },
+      "experience": {
+        "status": "confirmed_none",
+        "items": [],
+        "confirmed_none_turn_id": "turn_1_ae0c7289"
+      },
+      "projects": {
+        "status": "provided",
+        "items": [
+          {
+            "fact_id": "fact_proj_8a49648c",
+            "title": "Image Classification Study",
+            "description": "Built an image classification study using Python, PyTorch and OpenCV",
+            "technologies": [
+              "Python",
+              "PyTorch",
+              "OpenCV"
+            ],
+            "source_turn_ids": [
+              "turn_1_ae0c7289"
+            ]
+          },
+          {
+            "fact_id": "fact_proj_ec79b66e",
+            "title": "Explainability Study",
+            "description": "Used Grad-CAM to study model focus regions in visual classification tasks",
+            "technologies": [
+              "Python",
+              "PyTorch",
+              "Grad-CAM"
+            ],
+            "source_turn_ids": [
+              "turn_1_ae0c7289"
+            ]
+          }
+        ]
+      },
+      "achievements": {
+        "status": "confirmed_none",
+        "items": [],
+        "confirmed_none_turn_id": "turn_1_ae0c7289"
+      },
+      "job_goal": {
+        "status": "provided",
+        "fact_id": "fact_goal_edd0be02",
+        "data": {
+          "fact_id": "fact_goal_edd0be02",
+          "primary_goal": "Junior Computer Vision Engineer"
+        },
+        "source_turn_ids": [
+          "turn_1_ae0c7289"
+        ]
+      }
+    }
+  }
+}
