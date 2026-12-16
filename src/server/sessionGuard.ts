@@ -1,6 +1,7 @@
 import crypto from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
 import { requestContext } from "./requestContext.ts";
+import { BASE_PATH } from "./basePath.ts";
 import { getUserSession, deleteUserSession, countUserSessions } from "../services/profileService.ts";
 import { deleteAgentState } from "../services/agentService.ts";
 import { deleteEvidence } from "../services/careerToolsService.ts";
@@ -60,7 +61,7 @@ export function browserSessionMiddleware(req: Request, res: Response, next: Next
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
-      path: "/api",
+      path: `${BASE_PATH}/api`,
     });
   }
   (req as Request & { sid: string }).sid = sid;

@@ -1,0 +1,46 @@
+# CareerOS co-hosted on the TraceLens Lightsail instance, served at https://<ip>/careeros/ by TraceLens's Caddy.
+# A SEPARATE Compose project (/opt/careeros) with its own image, settings and secrets. It publishes no port:
+# it joins TraceLens's existing network so that Caddy can reach it as careeros:3000.
+#   .env     (600): CAREEROS_TAG                       (Compose interpolation only)
+#   app.env  (600): GEMINI_API_KEY and limits           (app container only)
+name: careeros
+
+services:
+  careeros:
+    image: careeros:${CAREEROS_TAG:?set CAREEROS_TAG in .env}   # built with BASE_PATH=/careeros
+    restart: unless-stopped
+    # One process, one replica: sessions live in this process's memory. Never scale this service.
+    env_file:
+      - app.env
+    environment:
+      # Only TraceLens's Caddy (a private-network peer, which overwrites client X-Forwarded-For) reaches this port.
+      TRUST_PROXY: "uniquelocal"
+      GEMINI_MULTIMODAL_MODEL: "gemini-3.5-flash-lite"
+    networks:
+      tracelens_default:
+        aliases: [careeros]
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    volumes:
+      - careeros_state:/var/lib/careeros   # daily AI request counter only; no candidate data
+    # If memory ever runs short on the shared host, the kernel kills CareerOS before TraceLens.
+    oom_score_adj: 500
+    deploy:
+      resources:
+        limits:
+          # Measured peak 210 MiB (16 concurrent 7 MB uploads + 20 extractions). Hard cap below the
+          # host's measured spare memory at TraceLens's own worst case (820 MiB available).
+          memory: 320m
+          cpus: "0.75"
+          pids: 200
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+networks:
+  tracelens_default:
+    external: true
+
+volumes:
+  careeros_state:

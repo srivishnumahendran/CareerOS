@@ -5,6 +5,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // BASE_PATH (e.g. /careeros) serves the build below a path on a shared host; default is the site root.
+    base: process.env.BASE_PATH ? `${process.env.BASE_PATH.replace(/\/+$/, '')}/` : '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

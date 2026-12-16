@@ -201,3 +201,34 @@ test("TRUST_PROXY parsing: 'false' and unset trust nobody, names pass through, '
   assert.equal(parseTrustProxy("loopback, uniquelocal"), "loopback, uniquelocal");
   assert.throws(() => parseTrustProxy("true"), /X-Forwarded-For/);
 });
+
+test("Shared-host base path: validated prefix, API URLs prefixed in the browser, others untouched", async () => {
+  const { normaliseBasePath } = await import("../src/server/basePath.ts");
+  const { withBasePath } = await import("../src/lib/apiPath.ts");
+  assert.equal(normaliseBasePath(undefined), "");
+  assert.equal(normaliseBasePath("/careeros/"), "/careeros");
+  assert.throws(() => normaliseBasePath("careeros"));
+  assert.throws(() => normaliseBasePath("/a/b"));
+  assert.equal(withBasePath("/api/profile/start", "/careeros/"), "/careeros/api/profile/start");
+  assert.equal(withBasePath("/api/profile/start", "/"), "/api/profile/start");
+  assert.equal(withBasePath("https://example.com/api/x", "/careeros/"), "https://example.com/api/x");
+  assert.equal(withBasePath("/assets/a.js", "/careeros/"), "/assets/a.js");
+});
+
+test("Upload gate: only a bounded number of large bodies are read at once; small requests pass", async () => {
+  const { uploadGate, uploadsInFlight } = await import("../src/server/uploadGate.ts");
+  const { EventEmitter } = await import("node:events");
+  const mkRes = () => { const r: any = new EventEmitter(); r.headers = {}; r.statusCode = 200; r.body = undefined;
+    r.setHeader = (k: string, v: string) => { r.headers[k] = v; }; r.status = (c: number) => { r.statusCode = c; return r; }; r.json = (b: unknown) => { r.body = b; return r; }; return r; };
+  const big = { headers: { "content-length": String(7 * 1024 * 1024) } } as any;
+  const held: any[] = []; let passed = 0;
+  for (let i = 0; i < 6; i++) { const res = mkRes(); uploadGate(big, res, () => { passed += 1; }); held.push(res); }
+  assert.equal(passed, 4);
+  assert.equal(held.filter((r) => r.statusCode === 429).length, 2);
+  assert.equal(held[5].headers["Retry-After"], "10");
+  let small = 0; uploadGate({ headers: { "content-length": "500" } } as any, mkRes(), () => { small += 1; });
+  assert.equal(small, 1, "small JSON requests are never gated");
+  held.slice(0, 4).forEach((r) => r.emit("finish"));
+  held.slice(0, 4).forEach((r) => r.emit("close"));
+  assert.equal(uploadsInFlight(), 0, "slots are released exactly once");
+});

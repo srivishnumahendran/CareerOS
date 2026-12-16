@@ -6,6 +6,8 @@ import { apiRouter } from "./src/server/index.ts";
 import { getServerConfig } from "./src/server/config.ts";
 import { startSessionSweeper } from "./src/server/sessionGuard.ts";
 import { parseTrustProxy } from "./src/server/trustProxy.ts";
+import { BASE_PATH } from "./src/server/basePath.ts";
+import { uploadGate } from "./src/server/uploadGate.ts";
 
 dotenv.config();
 
@@ -29,13 +31,15 @@ async function startServer() {
   });
 
   // Upload limit: one file of up to 7 MB, base64-encoded inside JSON.
+  // At most MAX_CONCURRENT_UPLOADS (4) bodies over 1 MB are read at once; extras get 429 before reading.
+  app.use(uploadGate);
   app.use(express.json({ limit: "12mb" }));
   startSessionSweeper();
 
   // Mount API routes first
-  app.use("/api", apiRouter);
+  app.use(`${BASE_PATH}/api`, apiRouter);
   // Body-parser failures (oversized or malformed JSON) get a clear JSON message, never a stack trace.
-  app.use("/api", (err: { type?: string; status?: number }, _req: express.Request, res: express.Response, next: express.NextFunction) => {
+  app.use(`${BASE_PATH}/api`, (err: { type?: string; status?: number }, _req: express.Request, res: express.Response, next: express.NextFunction) => {
     if (!err) return next();
     if (err.type === "entity.too.large") {
       res.status(413).json({ error: "That file is too large. Please upload a file under 7 MB." });
@@ -53,14 +57,26 @@ async function startServer() {
     app.use(vite.middlewares);
   } else {
     const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath, { index: false, maxAge: "1h" }));
-    app.get("*", (_req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
-    });
+    const sendApp = (_req: express.Request, res: express.Response) => res.sendFile(path.join(distPath, "index.html"));
+    if (BASE_PATH) {
+      // Served below a path on a shared host: only BASE_PATH/... belongs to this app.
+      // Exactly BASE_PATH (no trailing slash) -> BASE_PATH/. Express routing is not strict, so compare the raw path.
+      app.use((req, res, next) => {
+        const [pathname, query] = req.originalUrl.split("?");
+        if (pathname === BASE_PATH) return res.redirect(301, `${BASE_PATH}/${query ? `?${query}` : ""}`);
+        next();
+      });
+      app.use(BASE_PATH, express.static(distPath, { index: false, maxAge: "1h", redirect: false }));
+      app.get(`${BASE_PATH}/*`, sendApp);
+      app.use((_req, res) => res.status(404).type("text/plain").send("Not found"));
+    } else {
+      app.use(express.static(distPath, { index: false, maxAge: "1h" }));
+      app.get("*", sendApp);
+    }
   }
 
   app.listen(PORT, HOST, () => {
-    console.log(`[Server] Evidence-Based AI CV Builder running on http://${HOST}:${PORT} (build ${process.env.BUILD_ID || "local"})`);
+    console.log(`[Server] Evidence-Based AI CV Builder running on http://${HOST}:${PORT}${BASE_PATH}/ (build ${process.env.BUILD_ID || "local"})`);
   });
 }
 
