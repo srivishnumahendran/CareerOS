@@ -5,6 +5,7 @@ import { createServer as createViteServer } from "vite";
 import { apiRouter } from "./src/server/index.ts";
 import { getServerConfig } from "./src/server/config.ts";
 import { startSessionSweeper } from "./src/server/sessionGuard.ts";
+import { parseTrustProxy } from "./src/server/trustProxy.ts";
 
 dotenv.config();
 
@@ -18,7 +19,7 @@ async function startServer() {
 
   // Only trust X-Forwarded-For from the configured proxy (e.g. "loopback" for Caddy on the
   // same host). Untrusted clients cannot spoof their IP to bypass per-IP rate limits.
-  app.set("trust proxy", process.env.TRUST_PROXY || false);
+  app.set("trust proxy", parseTrustProxy(process.env.TRUST_PROXY));
   app.disable("x-powered-by");
   app.use((_req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
@@ -67,3 +68,4 @@ startServer().catch((error) => {
   console.error("[Server] Fatal error starting server:", error);
   process.exit(1);
 });
+

@@ -1,0 +1,64 @@
+# CareerOS on its own Lightsail instance: Caddy (HTTPS, body limit) -> CareerOS (React build + Express API).
+# Same pattern as TraceLens. The instance never builds: it runs the exact image verified by scripts/verify_docker.sh.
+#   .env      (mode 600): CAREEROS_TAG, CAREEROS_SITE_ADDRESS, optional CAREEROS_HEARTBEAT_URL. Read by Compose and the watchdog.
+#   app.env   (mode 600): GEMINI_API_KEY and AI limits. Passed only to the app container.
+name: careeros
+
+services:
+  careeros:
+    image: careeros:${CAREEROS_TAG:?set CAREEROS_TAG in .env}
+    restart: unless-stopped
+    # One process, one replica: sessions live in this process's memory. Never scale this service.
+    expose:
+      - "3000"                     # reachable only by Caddy on the Compose network
+    env_file:
+      - app.env
+    environment:
+      # Trust X-Forwarded-For only from private-network peers. Safe because port 3000 is not
+      # published: Caddy, which overwrites any client-sent X-Forwarded-For, is the only peer.
+      TRUST_PROXY: "uniquelocal"
+      GEMINI_MULTIMODAL_MODEL: "gemini-3.5-flash-lite"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    volumes:
+      - careeros_state:/var/lib/careeros   # daily AI request counter only; no candidate data
+    deploy:
+      resources:
+        limits:
+          # Measured in Docker on the Mac: ~190 MiB during a live workflow; peak 210 MiB with
+          # 16 concurrent 7 MB uploads + 20 extractions (VERIFICATION_STATUS.md).
+          memory: 512m
+          pids: 200
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on:
+      careeros:
+        condition: service_healthy
+    ports:
+      - "80:80"      # HTTP-01 challenges + redirect to HTTPS
+      - "443:443"    # HTTPS (TCP only)
+    environment:
+      CAREEROS_SITE_ADDRESS: ${CAREEROS_SITE_ADDRESS:?set CAREEROS_SITE_ADDRESS in .env}
+      CAREEROS_ACME_CA: ${CAREEROS_ACME_CA:-https://acme-v02.api.letsencrypt.org/directory}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data           # certificates + ACME account; keep across restarts/re-deploys
+      - caddy_config:/config
+    deploy:
+      resources:
+        limits:
+          memory: 128m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  careeros_state:
+  caddy_data:
+  caddy_config:

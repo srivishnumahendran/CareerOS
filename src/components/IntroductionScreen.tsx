@@ -145,7 +145,7 @@ export const IntroductionScreen: React.FC<IntroductionScreenProps> = ({
         {/* Action Controls */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
           <div className="text-xs text-slate-500">
-            Your introduction is kept in this temporary session and sent to Google's Gemini API to extract facts.
+            Your introduction is kept in this temporary session and sent to Google's Gemini API to extract facts. Google's terms for the API tier govern its retention and use, so please use synthetic or non-sensitive details.
           </div>
 
           <div className="flex items-center gap-3">

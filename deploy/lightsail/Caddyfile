@@ -1,0 +1,53 @@
+# CareerOS reverse proxy with publicly trusted HTTPS on the instance's static IPv4 address.
+# Same approach as TraceLens (verified there): Caddy's default for an IP is its internal CA, so the
+# issuer is set explicitly to Let's Encrypt, which issues IP certificates only under the
+# "shortlived" profile (~6 days). Caddy renews automatically; certificates persist in caddy_data.
+{
+	admin off
+	# Browsers send no SNI for an IP-literal URL, and behind Lightsail NAT + Docker port forwarding
+	# Caddy only sees its container-internal address: without this every handshake fails.
+	default_sni {$CAREEROS_SITE_ADDRESS}
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 2m
+			write 3m
+			idle 2m
+		}
+		protocols h1 h2
+	}
+}
+
+{$CAREEROS_SITE_ADDRESS} {
+	tls {
+		issuer acme {
+			dir {$CAREEROS_ACME_CA}
+			profile shortlived
+		}
+	}
+
+	# The app accepts JSON up to 12 MB (one 7 MB file, base64-encoded) and answers 413 above that.
+	request_body {
+		max_size 13MB
+	}
+
+	encode zstd gzip
+
+	reverse_proxy careeros:3000
+
+	header {
+		# Microphone is allowed for this origin only: Interview Practice can record an answer.
+		Permissions-Policy "camera=(), microphone=(self), geolocation=(), interest-cohort=()"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		-Server
+	}
+
+	# Access log without cookies (the session cookie is a bearer credential).
+	log {
+		format filter {
+			request>headers>Cookie delete
+		}
+	}
+}

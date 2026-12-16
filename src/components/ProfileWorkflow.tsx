@@ -212,7 +212,7 @@ export const ProfileWorkflow: React.FC = () => {
 
       <div className="bg-slate-50 border-b border-slate-200 px-4 sm:px-6 py-2 text-[11px] leading-snug text-slate-600" role="note">
         <strong>Temporary demo.</strong> Your profile is kept only in this server's memory. It is deleted after 2 hours of inactivity or whenever the server restarts, and it cannot be recovered. There are no accounts or saved profiles, so download anything you want to keep.
-        {" "}Text and files you submit for AI features are sent to Google's Gemini API for processing. Use synthetic or non-sensitive details if you are only trying the demo.
+        {" "}Text and files you submit for AI features are sent to Google's Gemini API for processing. Google's terms decide how long it keeps them and, on some API tiers, allow it to use them to improve its products. Use synthetic or non-sensitive details.
       </div>
       {sessionEnded && (
         <div role="alert" className="bg-amber-50 border-b border-amber-300 px-4 sm:px-6 py-3 text-sm text-amber-900 flex flex-col sm:flex-row sm:items-center gap-2 justify-between">

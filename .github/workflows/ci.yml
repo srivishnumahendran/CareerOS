@@ -23,3 +23,12 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  docker:
+    # Builds the production image to catch Dockerfile breakage. Nothing is pushed; no secrets.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --build-arg CAREEROS_REVISION=${{ github.sha }} -t careeros:ci .
+      - run: docker image inspect careeros:ci --format '{{json .Config.Env}}' | grep -v GEMINI_API_KEY

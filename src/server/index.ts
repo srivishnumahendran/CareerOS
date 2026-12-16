@@ -208,7 +208,7 @@ apiRouter.get("/health", (_req, res) => {
 apiRouter.get("/ready", (_req, res) => {
   try {
     const jobs = getAllJobs();
-    res.json({ ready: jobs.length > 0, jobs: jobs.length, build: process.env.BUILD_ID || "local" });
+    res.status(jobs.length > 0 ? 200 : 503).json({ ready: jobs.length > 0, jobs: jobs.length, build: process.env.BUILD_ID || "local" });
   } catch {
     res.status(503).json({ ready: false });
   }

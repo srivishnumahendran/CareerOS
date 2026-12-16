@@ -191,3 +191,13 @@ test("Proxy handling: a client cannot spoof its IP through X-Forwarded-For", asy
   const res = await fetch(`${base}/whoami`, { headers: { "X-Forwarded-For": "9.9.9.9, 198.51.100.7" } });
   assert.equal((await res.json()).ip, "198.51.100.7");
 });
+
+test("TRUST_PROXY parsing: 'false' and unset trust nobody, names pass through, 'true' is refused", async () => {
+  const { parseTrustProxy } = await import("../src/server/trustProxy.ts");
+  assert.equal(parseTrustProxy(undefined), false);
+  assert.equal(parseTrustProxy("false"), false);
+  assert.equal(parseTrustProxy(" "), false);
+  assert.equal(parseTrustProxy("1"), 1);
+  assert.equal(parseTrustProxy("loopback, uniquelocal"), "loopback, uniquelocal");
+  assert.throws(() => parseTrustProxy("true"), /X-Forwarded-For/);
+});

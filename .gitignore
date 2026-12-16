@@ -14,3 +14,6 @@ coverage/
 # Never commit keys or server certificates
 *.pem
 *.key
+
+# Local release archives and verification evidence (scripts/verify_docker.sh)
+outputs/

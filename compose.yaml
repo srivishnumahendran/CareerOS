@@ -1,0 +1,33 @@
+# Local production-like stack (no Caddy): docker compose up -d, then open http://127.0.0.1:3000/
+# Reads GEMINI_API_KEY and limits from .env (never copied into the image). The AWS stack is deploy/lightsail/compose.yaml.
+name: careeros
+services:
+  careeros:
+    build:
+      context: .
+      args:
+        CAREEROS_REVISION: "${CAREEROS_REVISION:-unknown}"
+    image: careeros:local
+    platform: linux/amd64
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Overrides .env: gemini-3.8-flash was too slow/unavailable in live checks (VERIFICATION_STATUS.md).
+      GEMINI_MULTIMODAL_MODEL: "gemini-3.5-flash-lite"
+      TRUST_PROXY: "false"
+      AI_ENABLED: "${AI_ENABLED:-true}"
+    ports:
+      - "127.0.0.1:3000:3000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    volumes:
+      - careeros_state:/var/lib/careeros
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 512m
+volumes:
+  careeros_state:
