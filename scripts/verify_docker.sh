@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build and verify the CareerOS production image, then save it as a release archive.
-#   bash scripts/verify_docker.sh
+#   bash scripts/verify_docker.sh                    # served at the site root
+#   BASE_PATH=/careeros bash scripts/verify_docker.sh  # served below /careeros (shared TraceLens host)
 # The checks use a throwaway container with AI DISABLED, no .env and a dummy key value, so they cost nothing and need no real key.
 # Output: outputs/release/careeros-<tag>.tar.gz (+ .sha256, .json). deploy/lightsail/ship-image.sh ships exactly that.
 set -euo pipefail
@@ -12,14 +13,15 @@ REV=$(git rev-parse HEAD)
 if [ -n "$(git status --porcelain -- "${IMAGE_INPUTS[@]}")" ]; then
   echo "Uncommitted changes in image inputs. Commit first: a release must map to one commit." >&2; exit 1
 fi
-TAG=${REV:0:12}
+BP=${BASE_PATH:-}
+TAG=${REV:0:12}${BP:+-${BP#/}}
 REL=outputs/release; mkdir -p "$REL"
-PROJECT=careeros-verify; PORT=3901; BASE=http://127.0.0.1:$PORT
+PROJECT=careeros-verify; PORT=3901; BASE=http://127.0.0.1:$PORT$BP
 fail() { echo "FAIL: $*" >&2; docker compose -p $PROJECT down -v >/dev/null 2>&1 || true; exit 1; }
 ok() { echo "PASS: $*"; }
 
 echo "== Build careeros:$TAG from $REV"
-docker build --platform linux/amd64 --build-arg CAREEROS_REVISION="$REV" -t "careeros:$TAG" . >/dev/null
+docker build --platform linux/amd64 --build-arg CAREEROS_REVISION="$REV" --build-arg BASE_PATH="$BP" -t "careeros:$TAG" . >/dev/null
 IMAGE_ID=$(docker image inspect "careeros:$TAG" --format '{{.Id}}')
 echo "image $IMAGE_ID ($(docker image inspect "careeros:$TAG" --format '{{.Size}}' | awk '{printf "%.0f MB", $1/1e6}'))"
 docker image inspect "careeros:$TAG" --format '{{json .Config.Env}}' | grep -q GEMINI_API_KEY && fail "image environment contains GEMINI_API_KEY"
@@ -46,6 +48,12 @@ ok "health reports build $REV"
 [ "$(docker exec "$CID" id -u)" != 0 ] || fail "runs as root"; ok "runs as non-root uid $(docker exec "$CID" id -u)"
 docker exec "$CID" sh -c 'touch /app/probe' 2>/dev/null && fail "application files are writable"; ok "application files read-only"
 [ "$(curl -s -o /dev/null -w '%{http_code}' $BASE/some/deep/route)" = 200 ] || fail "SPA deep route"; ok "direct navigation serves the app"
+if [ -n "$BP" ]; then
+  grep -q "src=\"$BP/assets/" <(curl -sf $BASE/) || fail "assets not under $BP"; ok "assets are under $BP/"
+  [ "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://127.0.0.1:$PORT$BP)" = "301 http://127.0.0.1:$PORT$BP/" ] || fail "$BP does not redirect to $BP/"; ok "$BP redirects to $BP/"
+  [ "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:$PORT/api/ready)" = 404 ] || fail "app answers outside $BP"; ok "nothing is served outside $BP"
+  curl -s -D - -o /dev/null -H 'content-type: application/json' -d '{}' $BASE/api/profile/start | grep -qi "set-cookie: careeros_sid=.*Path=$BP/api" || fail "cookie path"; ok "session cookie is scoped to $BP/api"
+fi
 
 jar=$(mktemp); jar2=$(mktemp)
 uid=$(curl -sf -c "$jar" -H 'content-type: application/json' -d '{}' $BASE/api/profile/start | sed -E 's/.*"user_id":"([^"]+)".*/\1/')
@@ -67,5 +75,5 @@ docker compose -p $PROJECT down -v >/dev/null
 echo "== Save release archive"
 docker save "careeros:$TAG" | gzip -1 > "$REL/careeros-$TAG.tar.gz"
 (cd "$REL" && shasum -a 256 "careeros-$TAG.tar.gz" > "careeros-$TAG.tar.gz.sha256")
-printf '{"tag":"%s","revision":"%s","image_id":"%s","verified_at":"%s"}\n' "$TAG" "$REV" "$IMAGE_ID" "$(date -u +%FT%TZ)" > "$REL/careeros-$TAG.json"
+printf '{"tag":"%s","revision":"%s","image_id":"%s","base_path":"%s","verified_at":"%s"}\n' "$TAG" "$REV" "$IMAGE_ID" "$BP" "$(date -u +%FT%TZ)" > "$REL/careeros-$TAG.json"
 echo "Release careeros:$TAG  image $IMAGE_ID  sha256 $(cut -d' ' -f1 "$REL/careeros-$TAG.tar.gz.sha256")"
