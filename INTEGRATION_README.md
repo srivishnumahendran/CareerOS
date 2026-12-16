@@ -23,6 +23,8 @@ This integrated branch includes the detailed CV PDF layout and evidence section 
 
 ## What has been checked
 
+> **Historical (written before dependencies could be installed).** Current, actually-run results are in `VERIFICATION_STATUS.md`. Deployment is described in `docs/DEPLOYMENT.md`.
+
 - Confirmed which filenames exist in each submitted ZIP and compared the two versions of the Visual Profile UI.
 - Checked the TypeScript and TSX source for syntax parsing errors and checked relative import targets (including TS files imported using `.js` paths).
 - Checked the UI-to-server route names for the added feature.

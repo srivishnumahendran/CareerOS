@@ -1,5 +1,7 @@
 # Local Verification
 
+> **Historical (Assessment 1).** This document records the original assessment procedure and result. The current, re-run results for the integrated version are in `VERIFICATION_STATUS.md`.
+
 This document records the final local verification procedure and the final verified result.
 
 ## Prerequisites

@@ -1,6 +1,112 @@
 # Verification status
 
-## Completed in the authoring environment
+The current results are first. Older sections are kept below for the record, labelled historical. Every result here comes from an actual run; none is copied from earlier documents.
+
+## Milestone 2: hardening, live AI, browser and deployment readiness (16 December 2026)
+
+Environment: macOS, Node v24.20.0, npm 11.19.0. Repository commit `0da2308` and later.
+
+### Deterministic checks (run again after the final changes)
+
+- `npm run typecheck`: PASS.
+- `npm test`: PASS, **170/170**.
+  - The suite now forces `GEMINI_API_KEY=""` through `tests/setup/offline-env.ts`. Before this change it silently made about 19 paid Gemini calls whenever `.env` existed; it now makes none.
+  - `LIVE_AI_TESTS=1` opts back in.
+- `npm run build`: PASS (Vite chunk-size warning only).
+- A **clean clone with no `.env`** ran `npm ci`, typecheck, the tests (170/170) and the build: PASS. The CI workflow (`.github/workflows/ci.yml`) runs the same steps without secrets.
+
+### Dependency audit
+
+`npm audit` reported 9 advisories. They were fixed with a non-forced `npm audit fix` plus `npm update express`. The ranges in `package.json` did not change; only the lockfile did. `npm audit` now reports **0 known vulnerabilities**.
+
+| Package | Fixed version | Type | Reachability before the fix |
+|---|---|---|---|
+| proxy-addr (critical) | 2.0.8 | runtime (Express) | Reachable once `trust proxy` is enabled, which production now does |
+| body-parser, qs | 1.20.9, 6.16.3 | runtime | Every JSON request; reachable |
+| zod | 4.6.7 | runtime | Request validation; reachable |
+| express | 4.22.3 | runtime | Reachable |
+| ws | 8.23.2 | runtime (via @google/genai Live API) | Not used by this app |
+| dompurify | 3.5.1 | browser (via jspdf) | Only jspdf `html()` uses it; this app does not call it |
+| vite | 6.4.6 | dev server | The dev server bound to 0.0.0.0, so it was exposed on the local network during `npm run dev` |
+| semver, source-map-js | 6.3.2, 1.3.0 | build time | Not reachable at runtime |
+
+A clean audit only means there are no **known** advisories. It does not mean the app is secure. Remaining risks:
+- The in-memory demo can be restarted, which ends every session.
+- The AI limits are request counts, not money.
+- Uploaded files are processed by a third-party AI provider.
+
+### Live Gemini checks (synthetic data, bounded: about 25 API requests plus about 17 browser requests)
+
+Models were confirmed with the list-models API:
+- `gemini-3.5-flash-lite` for generation and multimodal work.
+- `gemini-embedding-2` for embeddings.
+- `gemini-3.8-flash` was rejected for multimodal use: one reply took 167 seconds and it repeatedly returned 503 UNAVAILABLE.
+
+The table shows whether each check passed using a model response, as opposed to a fallback.
+
+| Feature | Result |
+|---|---|
+| Profile extraction | Model response PASS in the first run. In the second run the provider returned 503 and the **deterministic fallback** was used (not counted as a live pass) |
+| Agent follow-up questions and confirmation | PASS: 4 model-chosen steps and 3 controller steps |
+| Job retrieval embeddings | PASS: the `gemini_embedding` backend was used |
+| Job analysis | PASS: AI request made |
+| Tailored CV wording | PASS: AI wording accepted (`cv-ai-…`), deterministic grounding audit valid |
+| AI Visual Profile design | PASS: `source=model` |
+| Project Evidence, image and PDF | PASS: accurate observations. Nothing entered the profile before approval; approved text appeared in the exported CV |
+| Evidence captions at PDF export | PASS: produced by the model |
+| Interview Practice, audio (17 s synthetic recording made with macOS `say`) | PASS: accurate transcript and feedback |
+| CV Review | PASS: scored 4/3/1 with reasons |
+
+Error paths checked:
+
+| Condition | What happened |
+|---|---|
+| Invalid model | The user saw the plain message; the log showed `404 NOT_FOUND` |
+| Kill switch | 503 with no provider call |
+| Provider 503 and timeouts | Plain messages |
+| Missing key | Covered by tests |
+
+### Real browser (Chrome through Playwright, desktop 1366×900 and mobile 390×844)
+
+The full flow passed in each of these runs:
+- Live AI, desktop.
+- AI switched off, desktop.
+- AI switched off, mobile (23/23 steps).
+
+The flow covered:
+- introduction, review correction and evidence before confirmation;
+- the agent, confirmation and job matching;
+- tailoring, a truthful edit ("no unsupported wording found"), and an unsupported edit (warning, then "Go back and fix" or "Keep my wording and export");
+- Visual Profile, with three styles, AI design and PDF download;
+- the three Career Tools, with AI-off and error messages;
+- navigation back and forth keeping CV edits, and a new candidate showing no previous data.
+
+Downloaded PDFs were inspected. They contain no validation messages, provenance IDs or "verified" wording.
+
+### Defects found and fixed in this milestone
+
+- The Gemini 3.8 multimodal model was too slow and often unavailable.
+- The project parser produced a garbled title that spanned several sentences.
+- An email address was stored as the phone number.
+- The reply "That is everything." was stored as the candidate's name.
+- PDF headings overclaimed "Verified Evidence".
+- CV edits were lost after visiting Visual Profile or Career Tools.
+- The summary read "Completed interned as …", and the lowercase headline and role appeared in the Visual Profile PDF.
+- The edit pencils were invisible on touch screens.
+- The header and review screens overflowed horizontally on phones.
+
+Details are in `docs/BUILD_CHANGE_LOG.md`.
+
+### Known limitations (not fixed)
+
+- The goal sentence "Seeking <goal>." reads awkwardly for some goals. It is coupled to the grounding audit's exemption for its own generated sentence, so it was left unchanged.
+- Live outputs vary with model load. A fallback result is labelled as a fallback, not as a live pass.
+
+### Production
+
+**Not yet deployed.** Deployment is waiting for approval of the new Lightsail instance (see `docs/DEPLOYMENT.md`). This section will record the URL, build and production checks.
+
+## Historical: authoring environment (superseded by the sections above)
 
 - The latest uploaded Assignment 1 source was extracted without modifying its original data, samples or existing test suite.
 - All new TypeScript and TSX files were checked with the TypeScript parser, with no syntax diagnostics.
@@ -8,7 +114,7 @@
 - The new routes use the original candidate session, confirmed profile, CV schema and PDF export functions.
 - New deterministic tests are included in `tests/careerTools.test.ts` for file format checks, user scoping and approval restrictions.
 
-## Not independently verified here
+## Historical: not verified in the authoring environment (now verified, see above)
 
 This environment could not reach the npm registry, so npm dependencies could not be installed. As a result, a complete `npm run typecheck`, `npm test`, `npm run build` and browser end-to-end run could not be completed in this environment. A live Gemini API key was not provided, so real image, PDF and audio inference responses were not tested.
 
@@ -16,7 +122,7 @@ The project is intended to run after `npm ci` and configuration of `.env`, but n
 
 See `README_CAREEROS.md` for the exact commands and `evaluation/a3/EVALUATION_PLAN.md` for the live evaluation cases.
 
-## Local verification of the integrated version — 16 December 2026
+## Historical: milestone 1 local verification, 16 December 2026 (no API key)
 
 Run on macOS (Node v24.20.0, npm 11.19.0) against this exact integrated folder. Results below are from this run, not copied from earlier documents.
 

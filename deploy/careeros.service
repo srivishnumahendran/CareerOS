@@ -1,0 +1,34 @@
+# /etc/systemd/system/careeros.service — installed by deploy/server-setup.sh
+[Unit]
+Description=CareerOS CV Builder (temporary-session public demo)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=careeros
+Group=careeros
+WorkingDirectory=/opt/careeros/current
+# Secrets (GEMINI_API_KEY, limits) live only here: root-owned, mode 600, never in Git.
+EnvironmentFile=/etc/careeros/careeros.env
+# Written by deploy.sh / rollback.sh so /api/health reports the running build.
+EnvironmentFile=-/etc/careeros/build.env
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3000
+# Only Caddy on loopback is trusted to set X-Forwarded-For.
+Environment=TRUST_PROXY=loopback
+# Daily AI request counter survives restarts here.
+Environment=AI_USAGE_FILE=/var/lib/careeros/ai-usage.json
+ExecStart=/usr/local/bin/node --max-old-space-size=448 dist/server.cjs
+Restart=on-failure
+RestartSec=3
+StateDirectory=careeros
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/careeros
+MemoryMax=640M
+
+[Install]
+WantedBy=multi-user.target

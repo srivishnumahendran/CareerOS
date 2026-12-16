@@ -52,7 +52,7 @@ scripts/              controlled extraction and formal evaluation runners
 
 ## Requirements
 
-- Node.js 20+ (Node 22 recommended)
+- Node.js 20+ (Node 24 is used in CI and production)
 - npm 10+
 - Gemini API key for live extraction, model-selected Actions, embeddings, AI CV phrasing and semantic claim validation
 
@@ -104,7 +104,7 @@ Open the local URL printed by the server (default `http://localhost:3000`).
 
 ## Testing
 
-Deterministic tests do not require live network calls:
+Deterministic tests make no live network calls. `tests/setup/offline-env.ts` blanks `GEMINI_API_KEY` even when `.env` exists, unless you set `LIVE_AI_TESTS=1`. The GitHub Actions workflow runs typecheck, tests and build with no secrets.
 
 ```bash
 npm test
@@ -152,13 +152,17 @@ Internal fact IDs and provenance are intentionally excluded from candidate-facin
 
 - Candidate text is sent only to the server-side Gemini calls required for the active operation.
 - API keys are server-side environment secrets.
-- In-memory user sessions are separate by generated user ID; no cloud persistence or account system is required for this assessment.
+- Sessions exist only in server memory. Each one is tied to the browser that created it by an HttpOnly cookie, so another browser cannot open it by changing the user ID.
+- Sessions are deleted after 2 hours without activity or when the server restarts. There are no accounts, no database and no durable profiles.
+- Text and files used by AI features are sent to Google's Gemini API. How Google retains that data depends on Google's terms for the API key's tier; this project makes no promise about it.
+- Uploads are processed in memory and not written to disk. Logs contain no candidate content.
+- The public demo limits AI calls (kill switch, daily, hourly and concurrency limits, and timeouts). These limits count requests; they are not a monetary cap. See `docs/DEPLOYMENT.md`.
 - Job requirements are never promoted to candidate facts.
 - The project uses synthetic evaluation profiles. Real users should review all extracted and generated content before use.
 
 ## Known limitations
 
-- In-memory state resets when the server restarts.
+- In-memory state resets when the server restarts. The demo must run as a single instance.
 - Live outputs can vary with the configured Gemini model and quota availability.
 - Live semantic audit outputs can vary with model availability; these audits are evaluation/testing evidence rather than a PDF-export gate.
 - Semantic similarity can retrieve reasonable but unexpected roles; evaluation records misses rather than rewriting predictions.
