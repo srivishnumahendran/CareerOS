@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build and verify the CareerOS production image, then save it as a release archive.
 #   bash scripts/verify_docker.sh
-# The checks use a throwaway container with AI DISABLED and no .env, so they cost nothing and need no key.
+# The checks use a throwaway container with AI DISABLED, no .env and a dummy key value, so they cost nothing and need no real key.
 # Output: outputs/release/careeros-<tag>.tar.gz (+ .sha256, .json). deploy/lightsail/ship-image.sh ships exactly that.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -32,7 +32,7 @@ services:
   careeros:
     image: careeros:$TAG
     ports: ["127.0.0.1:$PORT:3000"]
-    environment: { AI_ENABLED: "false", GEMINI_API_KEY: "", TRUST_PROXY: "false" }
+    environment: { AI_ENABLED: "false", GEMINI_API_KEY: "dummy-not-a-real-key", TRUST_PROXY: "false" }  # kill switch rejects before any provider call
     read_only: true
     tmpfs: ["/tmp:size=64m"]
 YAML
