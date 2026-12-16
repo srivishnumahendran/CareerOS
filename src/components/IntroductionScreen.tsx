@@ -1,5 +1,6 @@
 import React from "react";
-import { Sparkles, AlertCircle, RefreshCw, FileText, ArrowRight } from "lucide-react";
+import { Sparkles, AlertCircle, RefreshCw, FileText, ArrowRight, Clock } from "lucide-react";
+import { describeRetryTime, type ProfileLimit } from "../lib/profileLimit.ts";
 
 interface IntroductionScreenProps {
   introductionText: string;
@@ -10,6 +11,9 @@ interface IntroductionScreenProps {
   onRetry: () => void;
   canProceedToReview?: boolean;
   onProceedToReview?: () => void;
+  /** Set while this network's new-profile allowance is used up and no profile exists yet. */
+  profileLimit?: ProfileLimit | null;
+  now?: number;
 }
 
 export const IntroductionScreen: React.FC<IntroductionScreenProps> = ({
@@ -21,7 +25,10 @@ export const IntroductionScreen: React.FC<IntroductionScreenProps> = ({
   onRetry,
   canProceedToReview = false,
   onProceedToReview,
+  profileLimit = null,
+  now = Date.now(),
 }) => {
+  const blocked = Boolean(profileLimit);
   const exampleSyntheticIntroductions = [
     {
       label: "Synthetic Student (Complete)",
@@ -76,8 +83,27 @@ export const IntroductionScreen: React.FC<IntroductionScreenProps> = ({
           are looking for. Missing information can be completed later.
         </p>
 
+        {/* New-profile allowance notice: not an extraction failure, and retrying won't help yet */}
+        {profileLimit && (
+          <div
+            id="profile-limit-notice"
+            role="status"
+            className="mb-6 p-4 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 flex items-start gap-3 text-sm"
+          >
+            <Clock className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div className="flex-1">
+              <p className="font-semibold mb-1">New-profile limit reached for this network</p>
+              <p className="text-amber-800 text-xs leading-relaxed">
+                To prevent abuse, the demo limits how many new profiles one network can start per hour. Nothing went wrong
+                with your introduction, which is kept below. You can extract it at{" "}
+                <strong>{describeRetryTime(profileLimit.until, now)}</strong>; the button turns back on automatically.
+              </p>
+            </div>
+          </div>
+        )}
+
         {/* Error Notification with Retry */}
-        {error && (
+        {error && !profileLimit && (
           <div
             id="extraction-error-banner"
             className="mb-6 p-4 rounded-lg bg-rose-50 border border-rose-200 text-rose-900 flex items-start gap-3 text-sm"
@@ -162,7 +188,8 @@ export const IntroductionScreen: React.FC<IntroductionScreenProps> = ({
 
             <button
               id="extract-profile-button"
-              disabled={isLoading || introductionText.trim().length === 0}
+              disabled={isLoading || blocked || introductionText.trim().length === 0}
+              title={blocked ? "Available again when the new-profile limit resets (see the notice above)." : undefined}
               onClick={onExtract}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow-xs transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >

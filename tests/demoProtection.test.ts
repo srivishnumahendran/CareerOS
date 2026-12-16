@@ -232,3 +232,113 @@ test("Upload gate: only a bounded number of large bodies are read at once; small
   held.slice(0, 4).forEach((r) => r.emit("close"));
   assert.equal(uploadsInFlight(), 0, "slots are released exactly once");
 });
+
+// ---- New-profile allowance: reuse instead of re-creating, and a clear, timed refusal -------
+
+test("Profile allowance: reloads and repeat clicks reuse this browser's blank profile", async () => {
+  resetSessionGuard();
+  const saved = sessionLimits.newSessionsPerIpPerHour;
+  sessionLimits.newSessionsPerIpPerHour = 2;
+  try {
+    const a = browser();
+    const first = await a("POST", "/api/profile/start");
+    // Page reloads, React effect re-runs and double-clicks: same profile, no new admissions.
+    const again = await Promise.all([a("POST", "/api/profile/start"), a("POST", "/api/profile/start")]);
+    for (const r of again) assert.equal(r.body.user_id, first.body.user_id);
+    // Reads (background refreshes) do not count as use.
+    await a("GET", `/api/profile/${first.body.user_id}`);
+    assert.equal((await a("POST", "/api/profile/start")).body.user_id, first.body.user_id);
+    // Only one admission was used, so another browser on the same network still gets one.
+    assert.equal((await browser()("POST", "/api/profile/start")).status, 200);
+  } finally {
+    sessionLimits.newSessionsPerIpPerHour = saved;
+    resetSessionGuard();
+  }
+});
+
+test("Profile allowance: a profile that has been written to is not reused", async () => {
+  resetSessionGuard();
+  const a = browser();
+  const first = (await a("POST", "/api/profile/start")).body.user_id;
+  const w = await a("POST", `/api/profile/${first}/correction`, { action: "add_fact", section: "skills", data: { name: "Python" } });
+  assert.equal(w.status, 200);
+  const second = (await a("POST", "/api/profile/start")).body.user_id;
+  assert.notEqual(second, first);
+  resetSessionGuard();
+});
+
+test("Profile allowance: the limit is a distinct, timed refusal and still protects against new profiles", async () => {
+  resetSessionGuard();
+  const saved = sessionLimits.newSessionsPerIpPerHour;
+  sessionLimits.newSessionsPerIpPerHour = 3;
+  try {
+    for (let i = 0; i < 3; i++) assert.equal((await browser()("POST", "/api/profile/start")).status, 200);
+    const fresh = browser();
+    const refused = await fetch(base + "/api/profile/start", { method: "POST" });
+    const body = await refused.json();
+    assert.equal(refused.status, 429);
+    assert.equal(body.code, "PROFILE_LIMIT");
+    assert.ok(body.retryAfterSeconds > 3500 && body.retryAfterSeconds <= 3600, String(body.retryAfterSeconds));
+    assert.equal(refused.headers.get("retry-after"), String(body.retryAfterSeconds));
+    assert.match(body.error, /3 new profiles in the last hour/);
+    assert.match(body.error, /about 60 minutes/);
+    // Extraction that would need a new profile is refused the same way, before any AI call.
+    const ex = await fresh("POST", "/api/profile/extract-introduction", { introduction: "My skills are Python." });
+    assert.equal(ex.status, 429);
+    assert.equal(ex.body.code, "PROFILE_LIMIT");
+  } finally {
+    sessionLimits.newSessionsPerIpPerHour = saved;
+    resetSessionGuard();
+  }
+});
+
+test("Profile allowance: a browser holding a blank profile can still extract while the network is limited", async () => {
+  resetSessionGuard();
+  const saved = sessionLimits.newSessionsPerIpPerHour;
+  sessionLimits.newSessionsPerIpPerHour = 1;
+  try {
+    const a = browser();
+    const id = (await a("POST", "/api/profile/start")).body.user_id;
+    assert.equal((await browser()("POST", "/api/profile/start")).body.code, "PROFILE_LIMIT");
+    // No user_id sent (as after a reload before the client learnt its ID): the blank profile is reused.
+    const ex = await a("POST", "/api/profile/extract-introduction", { introduction: "My skills are Python." });
+    assert.notEqual(ex.status, 429);
+    assert.equal((await a("GET", `/api/profile/${id}`)).body.turns.length, 1);
+  } finally {
+    sessionLimits.newSessionsPerIpPerHour = saved;
+    resetSessionGuard();
+  }
+});
+
+test("Profile allowance: retry time is when the oldest admission in the window turns an hour old", async () => {
+  resetSessionGuard();
+  const { admitNewSession } = await import("../src/server/sessionGuard.ts");
+  const saved = sessionLimits.newSessionsPerIpPerHour;
+  sessionLimits.newSessionsPerIpPerHour = 2;
+  try {
+    const req = { ip: "203.0.113.9" } as import("express").Request;
+    const t0 = 1_000_000_000_000;
+    assert.ok(admitNewSession(req, t0).ok);
+    assert.ok(admitNewSession(req, t0 + 10 * 60_000).ok);
+    const r = admitNewSession(req, t0 + 20 * 60_000);
+    assert.equal(r.code, "PROFILE_LIMIT");
+    assert.equal(r.retryAfterSeconds, 40 * 60);
+    assert.ok(admitNewSession(req, t0 + 60 * 60_000).ok, "slot frees exactly an hour after the oldest");
+    assert.equal(admitNewSession({ ip: "198.51.100.4" } as import("express").Request, t0 + 20 * 60_000).ok, true, "other networks are unaffected");
+  } finally {
+    sessionLimits.newSessionsPerIpPerHour = saved;
+    resetSessionGuard();
+  }
+});
+
+test("Profile allowance (client): limit responses are recognised and other errors are not", async () => {
+  const { profileLimitFrom, describeRetryTime } = await import("../src/lib/profileLimit.ts");
+  const now = 1_000_000_000_000;
+  const l = profileLimitFrom(429, { code: "PROFILE_LIMIT", error: "limit", retryAfterSeconds: 600 }, "600", now);
+  assert.equal(l?.until, now + 600_000);
+  assert.equal(profileLimitFrom(429, { code: "PROFILE_LIMIT" }, "120", now)?.until, now + 120_000);
+  assert.equal(profileLimitFrom(429, { error: "Too many requests" }, null, now), null, "AI or API rate limits are not this");
+  assert.equal(profileLimitFrom(502, { code: "PROFILE_LIMIT" }, null, now), null);
+  assert.match(describeRetryTime(now + 12 * 60_000 - 5, now, "en-GB"), /in about 12 minutes\)$/);
+  assert.match(describeRetryTime(now + 30_000, now, "en-GB"), /in about 1 minute\)$/);
+});

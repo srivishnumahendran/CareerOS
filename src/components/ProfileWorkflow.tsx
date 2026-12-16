@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { Sparkles, UserPlus, RefreshCw, CheckCircle, ArrowRight, ShieldCheck, AlertCircle } from "lucide-react";
 import { StepIndicator, type WorkflowStep } from "./StepIndicator.tsx";
 import { IntroductionScreen } from "./IntroductionScreen.tsx";
@@ -12,6 +12,7 @@ import { VisualProfileScreen } from "./VisualProfileScreen.tsx";
 import { Image as ImageIcon } from "lucide-react";
 import type { ProfileDraft, ProfileCompletenessReport, UserTurn, ConfirmedProfile } from "../types/profile.ts";
 import type { GeneratedCVDocument } from "../types/cv.ts";
+import { profileLimitFrom, type ProfileLimit } from "../lib/profileLimit.ts";
 
 export const ProfileWorkflow: React.FC = () => {
   const [userId, setUserId] = useState<string | null>(null);
@@ -34,6 +35,23 @@ export const ProfileWorkflow: React.FC = () => {
   const [isAcceptingReview, setIsAcceptingReview] = useState(false);
   const [acceptSuccessMessage, setAcceptSuccessMessage] = useState<string | null>(null);
   const [sessionEnded, setSessionEnded] = useState(false);
+  // New-profile allowance for this network (HTTP 429 PROFILE_LIMIT). While set, creating a
+  // profile is disabled until `until`; the typed introduction is kept.
+  const [profileLimit, setProfileLimit] = useState<ProfileLimit | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  const startInFlight = useRef(false);
+  const extractInFlight = useRef(false);
+
+  useEffect(() => {
+    if (!profileLimit) return;
+    const timer = setInterval(() => {
+      const t = Date.now();
+      setNow(t);
+      if (t >= profileLimit.until) setProfileLimit(null);
+    }, 15_000);
+    return () => clearInterval(timer);
+  }, [profileLimit]);
+  const limitActive = Boolean(profileLimit && now < profileLimit.until);
 
   useEffect(() => {
     const onExpired = () => setSessionEnded(true);
@@ -42,7 +60,11 @@ export const ProfileWorkflow: React.FC = () => {
   }, []);
 
   // Initialize a fresh user session
+  // The server reuses this browser's blank profile, so reloads and repeat clicks do not
+  // consume the network's new-profile allowance; the ref also drops overlapping clicks.
   const startNewUser = useCallback(async () => {
+    if (startInFlight.current) return;
+    startInFlight.current = true;
     try {
       setExtractionError(null);
       setAcceptSuccessMessage(null);
@@ -53,8 +75,18 @@ export const ProfileWorkflow: React.FC = () => {
       setCvForReview(null);
       setSessionEnded(false);
       const res = await fetch("/api/profile/start", { method: "POST" });
-      if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Failed to initialize user session");
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        const limit = profileLimitFrom(res.status, body, res.headers.get("Retry-After"));
+        if (limit) {
+          setNow(Date.now());
+          setProfileLimit(limit);
+          return;
+        }
+        throw new Error(body.error || "Failed to initialize user session");
+      }
       const data = await res.json();
+      setProfileLimit(null);
       setUserId(data.user_id);
       setDraft(data.draft);
       setReport(data.report);
@@ -64,6 +96,8 @@ export const ProfileWorkflow: React.FC = () => {
       setCurrentStep("introduction");
     } catch (err) {
       setExtractionError((err as Error).message);
+    } finally {
+      startInFlight.current = false;
     }
   }, []);
 
@@ -99,7 +133,10 @@ export const ProfileWorkflow: React.FC = () => {
 
   // Handle Gemini profile extraction
   const handleExtractProfile = async () => {
-    if (!introductionText.trim()) return;
+    if (!introductionText.trim() || extractInFlight.current) return;
+    // Without a profile, extraction must create one: don't send a request bound to be refused.
+    if (!userId && limitActive) return;
+    extractInFlight.current = true;
     setIsExtracting(true);
     setExtractionError(null);
     setAcceptSuccessMessage(null);
@@ -114,11 +151,18 @@ export const ProfileWorkflow: React.FC = () => {
         }),
       });
 
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
+        const limit = profileLimitFrom(res.status, data, res.headers.get("Retry-After"));
+        if (limit) {
+          setNow(Date.now());
+          setProfileLimit(limit);
+          return;
+        }
         throw new Error(data.error || "Gemini extraction failed");
       }
 
+      setProfileLimit(null);
       setUserId(data.user_id);
       setDraft(data.draft);
       setReport(data.report);
@@ -133,6 +177,7 @@ export const ProfileWorkflow: React.FC = () => {
     } catch (err) {
       setExtractionError((err as Error).message);
     } finally {
+      extractInFlight.current = false;
       setIsExtracting(false);
     }
   };
@@ -201,7 +246,9 @@ export const ProfileWorkflow: React.FC = () => {
             <button
               id="start-new-user-button"
               onClick={startNewUser}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+              disabled={limitActive}
+              title={limitActive ? "The new-profile limit for this network has been reached; see the notice below." : undefined}
+              className="disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
             >
               <UserPlus className="w-3.5 h-3.5 text-blue-600" />
               <span>Start New Candidate</span>
@@ -275,6 +322,8 @@ export const ProfileWorkflow: React.FC = () => {
             isLoading={isExtracting}
             error={extractionError}
             onRetry={handleExtractProfile}
+            profileLimit={!userId && limitActive ? profileLimit : null}
+            now={now}
             canProceedToReview={Boolean(draft && turns.length > 0)}
             onProceedToReview={() => setCurrentStep("review")}
           />

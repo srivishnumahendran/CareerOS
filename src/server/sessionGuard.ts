@@ -37,6 +37,9 @@ interface BrowserSession { userIds: Set<string>; lastSeen: number }
 const browsers = new Map<string, BrowserSession>();
 const candidateLastSeen = new Map<string, number>();
 const newSessionLog = new Map<string, number[]>();
+/** Candidates that have received a write request after creation (so are no longer blank). */
+const usedCandidates = new Set<string>();
+const HOUR_MS = 3_600_000;
 
 
 function parseCookie(header: string | undefined, name: string): string | undefined {
@@ -78,8 +81,12 @@ function touch(userId: string) {
   candidateLastSeen.set(userId, Date.now());
 }
 
-/** Records that the requesting browser owns a newly created candidate session. */
-export function claimCandidate(req: Request, userId: string) {
+/**
+ * Records that the requesting browser owns a candidate session. Pass fresh=true only when the
+ * candidate was just created; any other non-GET request naming it marks it as used.
+ */
+export function claimCandidate(req: Request, userId: string, fresh = false) {
+  if (!fresh && req.method !== "GET") usedCandidates.add(userId);
   const sid = sidOf(req);
   const browser = browsers.get(sid) || { userIds: new Set<string>(), lastSeen: Date.now() };
   browser.userIds.add(userId);
@@ -112,18 +119,54 @@ export function requireCandidateOwnership(req: Request, res: Response, next: Nex
   next();
 }
 
-/** Bounds memory: per-IP creation rate and a global cap on live sessions. */
-export function admitNewSession(req: Request): { ok: boolean; status: number; error: string } {
-  const now = Date.now();
+/**
+ * A blank candidate this browser already owns (created, never written to). Page reloads,
+ * double-clicks and "start new" on an untouched profile reuse it instead of counting against
+ * the per-network creation allowance.
+ */
+export function reusableCandidate(req: Request): string | undefined {
+  const browser = browsers.get(sidOf(req));
+  if (!browser) return undefined;
+  for (const id of browser.userIds) {
+    if (usedCandidates.has(id)) continue;
+    const s = getUserSession(id);
+    if (s && s.turns.length === 0 && !s.is_locked && !s.confirmed_profile && !s.initial_profile_review_accepted) {
+      touch(id);
+      return id;
+    }
+  }
+  return undefined;
+}
+
+export interface Admission {
+  ok: boolean;
+  status: number;
+  error: string;
+  code?: "PROFILE_LIMIT" | "DEMO_AT_CAPACITY";
+  /** Seconds until this network may start another profile (PROFILE_LIMIT only). */
+  retryAfterSeconds?: number;
+}
+
+/** Bounds memory: per-IP creation rate (rolling hour) and a global cap on live sessions. */
+export function admitNewSession(req: Request, now = Date.now()): Admission {
   const ip = req.ip || "unknown";
-  const recent = (newSessionLog.get(ip) || []).filter((t) => now - t < 3_600_000);
+  const recent = (newSessionLog.get(ip) || []).filter((t) => now - t < HOUR_MS);
   if (recent.length >= sessionLimits.newSessionsPerIpPerHour) {
-    return { ok: false, status: 429, error: "Too many new profiles from this network in the last hour. Please try again later." };
+    // The slot frees when the oldest creation in the window is an hour old.
+    const freeAt = recent[recent.length - sessionLimits.newSessionsPerIpPerHour] + HOUR_MS;
+    const retryAfterSeconds = Math.max(1, Math.ceil((freeAt - now) / 1000));
+    return {
+      ok: false,
+      status: 429,
+      code: "PROFILE_LIMIT",
+      retryAfterSeconds,
+      error: `This network has started ${sessionLimits.newSessionsPerIpPerHour} new profiles in the last hour, which is the demo's limit. Another can be started in about ${Math.ceil(retryAfterSeconds / 60)} minute${retryAfterSeconds > 60 ? "s" : ""}.`,
+    };
   }
   if (countUserSessions() >= sessionLimits.maxSessions) {
-    sweepInactive();
+    sweepInactive(now);
     if (countUserSessions() >= sessionLimits.maxSessions) {
-      return { ok: false, status: 503, error: "The demo is at capacity right now. Please try again in a little while." };
+      return { ok: false, status: 503, code: "DEMO_AT_CAPACITY", error: "The demo is at capacity right now. Please try again in a little while." };
     }
   }
   recent.push(now);
@@ -131,11 +174,18 @@ export function admitNewSession(req: Request): { ok: boolean; status: number; er
   return { ok: true, status: 200, error: "" };
 }
 
+/** Sends a refused admission with a machine-readable code and, when known, Retry-After. */
+export function sendAdmissionRefusal(res: Response, a: Admission) {
+  if (a.retryAfterSeconds) res.setHeader("Retry-After", String(a.retryAfterSeconds));
+  res.status(a.status).json({ error: a.error, code: a.code, retryAfterSeconds: a.retryAfterSeconds });
+}
+
 export function deleteCandidate(userId: string) {
   deleteUserSession(userId);
   deleteAgentState(userId);
   deleteEvidence(userId);
   candidateLastSeen.delete(userId);
+  usedCandidates.delete(userId);
 }
 
 /** Deletes candidates inactive for longer than the TTL, and forgets empty browser sessions. */
@@ -152,7 +202,7 @@ export function sweepInactive(now = Date.now()): number {
     if (!browser.userIds.size && now - browser.lastSeen > sessionLimits.ttlMs) browsers.delete(sid);
   }
   for (const [ip, times] of newSessionLog) {
-    const kept = times.filter((t) => now - t < 3_600_000);
+    const kept = times.filter((t) => now - t < HOUR_MS);
     if (kept.length) newSessionLog.set(ip, kept); else newSessionLog.delete(ip);
   }
   return removed;
@@ -174,4 +224,5 @@ export function resetSessionGuard() {
   browsers.clear();
   candidateLastSeen.clear();
   newSessionLog.clear();
+  usedCandidates.clear();
 }

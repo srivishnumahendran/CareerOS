@@ -50,6 +50,8 @@ import { z } from "zod";
 import { aiUsageStats, errorStatus, publicErrorMessage } from "./aiGuard.ts";
 import {
   admitNewSession,
+  reusableCandidate,
+  sendAdmissionRefusal,
   browserSessionMiddleware,
   claimCandidate,
   ownsCandidate,
@@ -244,13 +246,18 @@ apiRouter.get("/jobs/:documentId", (req, res) => {
  */
 apiRouter.post("/profile/start", (req, res) => {
   try {
-    const admitted = admitNewSession(req);
-    if (!admitted.ok) {
-      res.status(admitted.status).json({ error: admitted.error });
-      return;
+    // Reloads and repeat clicks reuse this browser's blank profile rather than creating more.
+    const reuseId = reusableCandidate(req);
+    let session = reuseId ? getUserSession(reuseId) : undefined;
+    if (!session) {
+      const admitted = admitNewSession(req);
+      if (!admitted.ok) {
+        sendAdmissionRefusal(res, admitted);
+        return;
+      }
+      session = createUserSession();
+      claimCandidate(req, session.user_id, true);
     }
-    const session = createUserSession();
-    claimCandidate(req, session.user_id);
     const report = calculateProfileCompleteness(session.draft);
     res.json({
       user_id: session.user_id,
@@ -277,18 +284,22 @@ apiRouter.post("/profile/extract-introduction", async (req, res) => {
       return;
     }
 
-    if (!user_id) {
-      const admitted = admitNewSession(req);
-      if (!admitted.ok) {
-        res.status(admitted.status).json({ error: admitted.error });
-        return;
-      }
-    }
     if (introduction.length > 6000) {
       res.status(400).json({ error: "Please keep the introduction under 6,000 characters." });
       return;
     }
-    const result = await processIntroductionExtraction(introduction.trim(), user_id);
+    let targetId: string | undefined = user_id;
+    if (!targetId) {
+      targetId = reusableCandidate(req);
+      if (!targetId) {
+        const admitted = admitNewSession(req);
+        if (!admitted.ok) {
+          sendAdmissionRefusal(res, admitted);
+          return;
+        }
+      }
+    }
+    const result = await processIntroductionExtraction(introduction.trim(), targetId);
     claimCandidate(req, result.userId);
     res.json({
       user_id: result.userId,

@@ -102,6 +102,8 @@ A full live workflow used **32 requests**, so `AI_DAILY_REQUEST_LIMIT=100` allow
 | Retries | The guard never retries. Captions and AI design retry at most 3 times, and never after a limit or kill-switch rejection | n/a |
 | New sessions per IP per hour | `NEW_SESSIONS_PER_IP_PER_HOUR=30` | No |
 
+A browser's blank, unused profile is reused on reload, so only real new profiles count against the allowance. A refused request gets HTTP 429 with `code: PROFILE_LIMIT`, `retryAfterSeconds` and `Retry-After`. **Production testing:** keep profile starts from your own network to a handful. Run spoof or limit tests from the instance itself (`curl --connect-to …:443:127.0.0.1:443`), which uses a different source address, so they can't lock out your own browser.
+
 **Client addresses:** Caddy overwrites client-supplied `X-Forwarded-For`, and CareerOS trusts forwarded addresses only from private-network peers. Its port is reachable only on TraceLens's Docker network.
 
 **Emergency stop:** `cd /opt/careeros && sed -i 's/^AI_ENABLED=.*/AI_ENABLED=false/' app.env && docker compose up -d`. This recreates CareerOS only, and ends its sessions.
