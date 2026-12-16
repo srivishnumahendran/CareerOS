@@ -151,6 +151,7 @@ The checks cover:
 | Live URL | https://16.178.65.23/careeros/ (Let's Encrypt IP certificate, normal validation) |
 | Deployed image | `careeros:a4af7822963c-careeros`, image ID `sha256:99e8f3354550fb74404ee08a615e00ff81f6706c3a42f7509d6c1550e49e3576`, built from commit `a4af7822963c326ffd8e6b2a560a93a9568e4a90` |
 | Deployed at | 2026-12-16 08:54:57 UTC; route applied at 08:56 UTC |
+| Current image | `careeros:d2c1848d4812-careeros`, image ID `sha256:04cef7e59d464b9e9353ed6b971634ce2d76dd8703dcda91cdeb1db9c9421a13`, from commit `d2c1848`, deployed 09:27 UTC (new-profile allowance fix, below) |
 | TraceLens repository | PR #4 merged into `main` as `777d445` after all 4 CI jobs passed. Production Caddyfile SHA-256 `e56e8af4…` matches `main`; the original is kept as `/opt/tracelens/Caddyfile.before-careeros` (`509bf9d3…`) |
 
 **Interruption to TraceLens.** The planned Caddy restart caused 3 failed probes out of 239 at 10 per second, spanning about 0.4 s. The TraceLens app container was not restarted.
@@ -167,7 +168,8 @@ The checks cover:
 - **PDFs:** one page each, selectable text in a sensible order. They contain no IDs, hashes, "verified" wording or warning text; the approved evidence is included; and the only unsupported sentence is the one deliberately kept through "Keep my wording".
 - **Microphone:**
   - Policy: production allows the microphone for CareerOS, and TraceLens's denial still works.
-  - Recording: in this automated Chrome, microphone requests never resolved, even against a local container with no policy, so live recording could not be automated here. It needs a manual check.
+  - Recording, automated: in the automated Chrome, microphone requests never resolved, even against a local container with no policy, so live recording could not be checked automatically.
+  - Recording, **owner-confirmed (manual, 16 Dec 2026)**: the owner tested the live microphone workflow on the production site and reported that it works. This is the owner's own manual evidence, not an automated check, and no recording or transcript from that test was collected here.
   - Audio evaluation by file upload passed live.
 - **Session protection:**
   - Another browser's read, write and evidence requests all got 410, as did a request with no cookie.
@@ -187,6 +189,10 @@ The checks cover:
   - The daily AI count (18) survived the deployment.
   - Locally in Chrome at 390 px: a limited browser sees the amber notice with its retry time, the typed text is kept, and both buttons are disabled.
 - **Resources after deployment:** about 1.1 GB of host RAM available; CareerOS 49 MiB (peak 66 MiB, limit 320); TraceLens 286 MiB (unchanged); disk 14%; no unexpected restarts; both watchdogs OK.
+
+### Completion status
+
+**Complete** (16 December 2026). Every agreed check has passed: automated checks, the live workflow in a real browser, PDF export, session protection, limits, resources and monitoring. The only exception is live microphone recording, which could not be automated; the owner's manual test confirms it works. No further features, deployments or budget alerts are planned under this milestone.
 
 ## Historical: authoring environment (superseded by the sections above)
 
