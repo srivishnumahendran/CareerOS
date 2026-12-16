@@ -178,6 +178,14 @@ The checks cover:
   - With the limit temporarily set to the current count + 1, one request was allowed and the next got 429 ("today's AI usage limit … tomorrow (UTC)") with no provider call.
   - A stored counter dated the previous UTC day loads as 0.
   - Afterwards the real count (18) and the limit of 100 were restored.
+- **New-profile allowance (fix deployed 09:27 UTC, build `d2c1848`):**
+  - Cause of the owner's block: the spoof test above made 32 profile starts from the owner's network at about 09:08 UTC, using up the 30-per-hour allowance. In addition, every page load started a new profile.
+  - Keying is per client: while the owner's network was refused, a request from another source address (the instance) was admitted.
+  - After deployment, two starts with one cookie returned the same profile, and only one was counted.
+  - CareerOS returned 200 with `microphone=(self)`. TraceLens's home page and API health returned 200, and its container was not restarted.
+  - The watchdog is still in /etc/cron.d.
+  - The daily AI count (18) survived the deployment.
+  - Locally in Chrome at 390 px: a limited browser sees the amber notice with its retry time, the typed text is kept, and both buttons are disabled.
 - **Resources after deployment:** about 1.1 GB of host RAM available; CareerOS 49 MiB (peak 66 MiB, limit 320); TraceLens 286 MiB (unchanged); disk 14%; no unexpected restarts; both watchdogs OK.
 
 ## Historical: authoring environment (superseded by the sections above)
