@@ -6,7 +6,7 @@ It is a **temporary-session demo**: there are no accounts and no database, and n
 
 | Item | Value |
 |---|---|
-| Live demo | `https://16.178.65.23/careeros/` (live once deployed; see `VERIFICATION_STATUS.md`) |
+| Live demo | https://16.178.65.23/careeros/ (deployed 2026-12-16; see `VERIFICATION_STATUS.md`) |
 | TraceLens (unchanged) | `https://16.178.65.23/` |
 | GitHub | https://github.com/srivishnumahendran/careeros (private) |
 | Instance | `tracelens-1`, ap-southeast-2 (Sydney), `small_3_2` (2 GB RAM, 2 vCPU burstable, 60 GB disk), already paid for by TraceLens |
@@ -129,9 +129,7 @@ A full live workflow used **32 requests**, so `AI_DAILY_REQUEST_LIMIT=100` allow
    - It refuses unless TraceLens's Caddyfile has the exact expected hash, and stops if TraceLens isn't healthy before the change.
    - It keeps `Caddyfile.before-careeros`, validates the patched file with TraceLens's own Caddy image, and holds TraceLens's watchdog with `.maintenance`.
    - It restarts Caddy (a gap of about 1 s), then checks TraceLens and CareerOS over real HTTPS. **If TraceLens fails, it restores the backup automatically.**
-5. Keep TraceLens's repository in step:
-   - Apply `deploy/shared-tracelens/tracelens-repo-Caddyfile.patch` to the TraceLens repository (`git apply`).
-   - Otherwise TraceLens's next `ship-image.sh` copies its unpatched Caddyfile over the live one, which removes `/careeros` (TraceLens itself is unaffected).
+5. TraceLens's repository holds the same Caddyfile (PR #4, merged as `777d445`), so TraceLens's `ship-image.sh` keeps `/careeros`.
 
 **Operating notes:**
 - Before `docker compose down` in `/opt/tracelens`, stop CareerOS first (`cd /opt/careeros && docker compose stop`), because it is attached to TraceLens's network. `docker compose up -d` and TraceLens's `ship-image.sh` are unaffected.

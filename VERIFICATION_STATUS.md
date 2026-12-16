@@ -144,9 +144,41 @@ The checks cover:
 - The `main` branch holds this work. The branch `assessment-1-ai-studio-export` preserves the history of the earlier public repository `evidence-based-ai-cv-builder`, which was left unchanged.
 - The CI workflow (typecheck, tests, build and Docker build, with no secrets) passed on the pushed commits. Each run's result is on the repository's Actions page.
 
-### Production
+### Production (16 December 2026, co-hosted on the TraceLens instance)
 
-**Not yet deployed.** The co-hosting assessment is complete. Production changes are waiting for a GO decision; see `docs/DEPLOYMENT.md`.
+| Item | Value |
+|---|---|
+| Live URL | https://16.178.65.23/careeros/ (Let's Encrypt IP certificate, normal validation) |
+| Deployed image | `careeros:a4af7822963c-careeros`, image ID `sha256:99e8f3354550fb74404ee08a615e00ff81f6706c3a42f7509d6c1550e49e3576`, built from commit `a4af7822963c326ffd8e6b2a560a93a9568e4a90` |
+| Deployed at | 2026-12-16 08:54:57 UTC; route applied at 08:56 UTC |
+| TraceLens repository | PR #4 merged into `main` as `777d445` after all 4 CI jobs passed. Production Caddyfile SHA-256 `e56e8af4…` matches `main`; the original is kept as `/opt/tracelens/Caddyfile.before-careeros` (`509bf9d3…`) |
+
+**Interruption to TraceLens.** The planned Caddy restart caused 3 failed probes out of 239 at 10 per second, spanning about 0.4 s. The TraceLens app container was not restarted.
+
+**TraceLens checks**, bounded and over public HTTPS:
+- before and after the change: page, readiness and asset all 200, and the certificate verified;
+- one analysis each time: HTTP 200 in 3.1 s before and 1.05 s after;
+- status and headers for 7 URLs were **byte-identical** before and after;
+- its watchdog reported OK and heartbeats were sent.
+
+**CareerOS checks:**
+- **HTTPS and routing:** `/careeros` gives a 308 redirect to `/careeros/`; the page, assets, direct navigation and health checks work; CareerOS's own CSP and `microphone=(self)` are in place; the cookie is `Path=/careeros/api; HttpOnly; Secure; SameSite=Lax`.
+- **Live workflow in a real browser** (desktop, synthetic data): 23/23 steps with 15 Gemini requests. This covered extraction, evidence analysis with approval, tailoring, the edit warning, Visual Profile AI design, CV Review (readability 4/5), Interview Practice audio (an accurate transcript), and PDF export.
+- **PDFs:** one page each, selectable text in a sensible order. They contain no IDs, hashes, "verified" wording or warning text; the approved evidence is included; and the only unsupported sentence is the one deliberately kept through "Keep my wording".
+- **Microphone:**
+  - Policy: production allows the microphone for CareerOS, and TraceLens's denial still works.
+  - Recording: in this automated Chrome, microphone requests never resolved, even against a local container with no policy, so live recording could not be automated here. It needs a manual check.
+  - Audio evaluation by file upload passed live.
+- **Session protection:**
+  - Another browser's read, write and evidence requests all got 410, as did a request with no cookie.
+  - An unknown ID gets the same message, so the response reveals nothing.
+  - Spoofed `X-Forwarded-For` did not bypass the per-IP limit of 30 new sessions an hour.
+- **Restart:** an open browser showed the "Start a new profile" banner and sessions were cleared, while the daily AI counter survived the restart.
+- **Daily limit:**
+  - With the limit temporarily set to the current count + 1, one request was allowed and the next got 429 ("today's AI usage limit … tomorrow (UTC)") with no provider call.
+  - A stored counter dated the previous UTC day loads as 0.
+  - Afterwards the real count (18) and the limit of 100 were restored.
+- **Resources after deployment:** about 1.1 GB of host RAM available; CareerOS 49 MiB (peak 66 MiB, limit 320); TraceLens 286 MiB (unchanged); disk 14%; no unexpected restarts; both watchdogs OK.
 
 ## Historical: authoring environment (superseded by the sections above)
 
