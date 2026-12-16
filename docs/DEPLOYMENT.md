@@ -1,157 +1,176 @@
 # Deployment, operation and rollback
 
-CareerOS runs as a public demo on its **own** Amazon Lightsail instance, using the same pattern as TraceLens:
-- Docker Compose runs two containers: Caddy and CareerOS.
-- Caddy serves HTTPS with a Let's Encrypt certificate for the static IP address, so no domain is needed.
-- The CareerOS image serves the built React app and the Express API together.
+CareerOS is deployed **beside TraceLens on TraceLens's existing Lightsail instance**. It is served at `https://<tracelens-ip>/careeros/` by TraceLens's Caddy, so no new server and no domain are needed.
 
-It is a **temporary-session demo**: there are no accounts and no database, and the server keeps no profiles permanently. Nothing here touches the TraceLens instance (`tracelens-1`) or its configuration.
-
-## Current deployment
+It is a **temporary-session demo**: there are no accounts and no database, and nothing is kept permanently.
 
 | Item | Value |
 |---|---|
-| Live demo | `https://<static-ip>/` (recorded in `VERIFICATION_STATUS.md` after deployment) |
-| GitHub | Private repository `careeros` (URL recorded in `README.md`) |
-| Region / instance | ap-southeast-2 (Sydney), `careeros-1`, Ubuntu 24.04 LTS, bundle `micro_3_2` (1 GB RAM, 2 vCPU burstable, 40 GB disk, 1 TB transfer, public IPv4) |
-| Running build | `GET /api/health` → `build` (full commit SHA). `/opt/careeros/releases.log` records each release and the one before it |
+| Live demo | `https://16.178.65.23/careeros/` (live once deployed; see `VERIFICATION_STATUS.md`) |
+| TraceLens (unchanged) | `https://16.178.65.23/` |
+| GitHub | https://github.com/srivishnumahendran/careeros (private) |
+| Instance | `tracelens-1`, ap-southeast-2 (Sydney), `small_3_2` (2 GB RAM, 2 vCPU burstable, 60 GB disk), already paid for by TraceLens |
+| CareerOS files on the instance | `/opt/careeros`: a separate Compose project with its own `.env`, `app.env`, image, volume and cron job |
+| Running build | `GET /careeros/api/health` → `build` (full commit SHA). `/opt/careeros/releases.log` records each release and the one before it |
 
-### Why a separate instance
+## Assessment for co-hosting (16 December 2026, read-only on production)
 
-Measured on 16 December 2026, read-only, on TraceLens's 2 GB `small_3_2` instance:
-- 1.15 GB available at idle.
-- The TraceLens app container is limited to 1.5 GB, and its documented peak is 1.15 GB.
-- TraceLens's Caddy owns ports 80 and 443 on the only IP address.
+### Memory
 
-Co-hosting would mean editing TraceLens's routing and sharing its memory headroom at peak. A separate US$7 instance avoids both.
+No swap is counted.
 
-### Measured CareerOS footprint (Docker on the Mac, `linux/amd64`)
+| Quantity | MiB | Source |
+|---|---|---|
+| Instance RAM | 1,906 | `/proc/meminfo` |
+| Available now (TraceLens idle) | 1,159 | `/proc/meminfo` |
+| OS, Docker and system overhead (excluding containers) | ≈ 377 | RAM − available − container usage |
+| TraceLens app: real peak since 10 December | 598 | its cgroup `memory.peak` |
+| TraceLens app: worst case its own limits allow (4 concurrent 19 MP uploads, in-flight cap 2) | 969 peak; host had **820 available** | TraceLens runbook, production measurement |
+| TraceLens Caddy, shared | 28 peak | cgroup |
+| CareerOS: live workflow (32 Gemini requests) | 90 peak | cgroup, rehearsal |
+| CareerOS: 24 concurrent 7 MB uploads, with the upload gate | 151–153 peak | cgroup, rehearsal (297 MiB before the gate) |
+| CareerOS hard limit | 320 | Compose |
 
-| Situation | Memory |
+- At TraceLens's worst allowed case plus CareerOS's worst measured case, about **667 MiB stays available**.
+- Even with CareerOS at its hard limit, 500 MiB stays available.
+- TraceLens's own limit (1,536 MiB) is not changed. If memory ever ran short, CareerOS has `oom_score_adj: 500`, so the kernel stops CareerOS before TraceLens.
+
+### Other resources
+
+- **CPU:** CareerOS mostly waits on Gemini and is capped at 0.75 CPU. In rehearsal it used 6.5 CPU-seconds over 4.5 minutes, including the upload burst. TraceLens averaged 2% CPU over 7 days (hourly maximum 27%), with full burst credit.
+- **Disk:** 50 GB free. The CareerOS image is 619 MB, and two are kept for rollback.
+  - Uploads are never written to disk: they are decoded in memory, the root filesystem is read-only, and `/tmp` is a 32 MB tmpfs.
+  - Container logs are capped at 3 × 10 MB.
+
+### Limits on the shared host (`/opt/careeros/app.env`)
+
+| Setting | Value |
 |---|---|
-| Live workflow (about 15 Gemini requests) | About 190 MiB |
-| 16 concurrent 7 MB uploads plus 20 extractions | Peak 210 MiB (cgroup `memory.peak`) |
+| `MAX_CONCURRENT_UPLOADS` | 4: request bodies over 1 MB are read four at a time; others get 429 with "try again in a few seconds" |
+| `AI_MAX_CONCURRENT` | 2 |
+| `MAX_ACTIVE_SESSIONS` | 150 |
+| Container | 320 MiB memory, 0.75 CPU, 200 processes |
 
-The container limit is 512 MiB, and the container was never killed for memory or restarted. On a 1 GB instance, Ubuntu, Docker, Caddy (about 15 MiB) and CareerOS leave reasonable headroom, and there is a 2 GB swap file as a safety net.
+### Routing
+
+TraceLens's Caddy owns ports 80 and 443 and has a single site block. CareerOS joins TraceLens's existing Docker network (`tracelens_default`) as `careeros:3000`, and **publishes no port**.
+
+The one shared change, made by `deploy/shared-tracelens/patch_tracelens_caddyfile.py`, has two parts:
+1. **A `/careeros` route.** `/careeros` gets a 308 redirect to `/careeros/`, and `/careeros/*` is proxied to CareerOS with CareerOS's own headers. These allow inline styles and the microphone (for Interview Practice); TraceLens forbids both.
+2. **A path matcher on TraceLens's site-wide `header` block.** It is added (`@tracelens_paths not path /careeros /careeros/*`) so that block no longer applies under `/careeros`. That block contains `-Server`, which makes Caddy apply it when the response is written, so it cannot be overridden from inside a route.
+
+The CareerOS image is built with `BASE_PATH=/careeros`:
+- assets are under `/careeros/assets/` and API calls go to `/careeros/api/...`;
+- the session cookie has `Path=/careeros/api`;
+- direct navigation to any `/careeros/...` URL serves the app;
+- the image serves nothing outside `/careeros`.
+
+### Local rehearsal results
+
+The rehearsal used TraceLens's production image and production Compose file, plus the patched Caddyfile. The only difference from production was a local certificate instead of Let's Encrypt.
+
+- **TraceLens:** status and headers for 9 URLs plus a POST were **byte-identical** with and without the patch.
+- **CareerOS at `/careeros/`:** the redirect, assets, direct navigation, API, cookie path and its own CSP all worked.
+- **Browser flows:**
+  - desktop, AI off: 23/23 steps;
+  - mobile 390 px: 23/23 steps;
+  - desktop with live Gemini: 23/23 steps, 32 requests.
+  - There were no CSP violations.
+- **Rollback rehearsal:** restoring the original Caddyfile made `/careeros/` return TraceLens's 404 while TraceLens stayed up.
+- **Caddy restart:** 3 of 100 probes failed, a gap of about 0.3–1 s. A restart is needed because TraceLens's Caddy runs with `admin off`, so it cannot reload.
 
 ## Cost
 
-AWS prices are in US dollars. AWS adds 10% GST for Australian accounts; this assumption matches TraceLens's US$12 plan costing about A$20–21. Conversions use about A$1.53 per US$1.
+There is **no new hosting cost**: the instance is TraceLens's existing US$12/month plan (about A$20–21 including GST).
 
-| Item | Monthly |
-|---|---|
-| Lightsail `micro_3_2` (includes public IPv4 and 1 TB transfer) | US$7.00 + GST ≈ **A$11.80** |
-| Static IP (free while attached), snapshots (none) | A$0 |
-| TraceLens (existing) | ≈ A$20–21 |
-| **Hosting total** | **≈ A$32–33** |
+Gemini is billed separately by Google per token. Prices from Google's pricing page, December 2026:
+- `gemini-3.5-flash-lite`: US$0.30 per million input tokens and US$2.50 per million output tokens;
+- `gemini-embedding-2`: US$0.20 per million input tokens.
 
-**Gemini (billed separately by Google):**
-- Prices from Google's pricing page, December 2026:
-  - `gemini-3.5-flash-lite`: US$0.30 per million input tokens and US$2.50 per million output tokens.
-  - `gemini-embedding-2`: US$0.20 per million text tokens.
-  - Both models also have a free tier, on which Google may use submitted content to improve its products.
-- With `AI_DAILY_REQUEST_LIMIT=100`, the estimated worst case is about US$0.50 a day (about A$25 a month), and only if the limit is reached every day. This assumes about US$0.005 per request, an estimate rather than a measurement. A complete candidate workflow uses about 15–25 requests.
-- **The request limit is not a monetary cap.** Google bills per token. Any budget alert must be set in Google Cloud Billing or AI Studio for the key's project.
+Both models also have a free tier, on which Google may use submitted content to improve its products. The UI says this.
+
+A full live workflow used **32 requests**, so `AI_DAILY_REQUEST_LIMIT=100` allows about 3 complete workflows a day. The request limits are **not a monetary cap**. Any budget alert must be set in Google Cloud Billing or AI Studio.
 
 ## AI usage controls
 
-Every Gemini request, including embeddings and retries, passes through `src/server/aiGuard.ts`. Settings are in `/opt/careeros/app.env`.
-
-| Control | Setting (production value) | Survives restart? |
+| Control | Setting | Survives restart? |
 |---|---|---|
-| Kill switch | `AI_ENABLED=false`; the deterministic features keep working | Yes |
+| Kill switch | `AI_ENABLED=false` | Yes |
 | Daily limit for the whole demo | `AI_DAILY_REQUEST_LIMIT=100` | Yes: stored in the `careeros_state` volume |
-| Per-browser hourly limit | `AI_SESSION_HOURLY_LIMIT=40` | No (in memory) |
-| Per-IP hourly limit | `AI_IP_HOURLY_LIMIT=80` | No (in memory) |
-| Concurrent calls / queue | `AI_MAX_CONCURRENT=3`, queue of 6 waiting at most 20 s | n/a |
-| Timeout per call | `AI_TIMEOUT_MS=45000` | n/a |
+| Per-browser / per-IP hourly limits | `AI_SESSION_HOURLY_LIMIT=40`, `AI_IP_HOURLY_LIMIT=80` | No (in memory) |
+| Concurrency / timeout | `AI_MAX_CONCURRENT=2`, `AI_TIMEOUT_MS=45000` | n/a |
 | Retries | The guard never retries. Captions and AI design retry at most 3 times, and never after a limit or kill-switch rejection | n/a |
 | New sessions per IP per hour | `NEW_SESSIONS_PER_IP_PER_HOUR=30` | No |
 
-**Client addresses:** Caddy overwrites any client-supplied `X-Forwarded-For`. The app's port is not published, and the app trusts forwarded addresses only from private-network peers (`TRUST_PROXY=uniquelocal`), which means only Caddy. A test with a spoofed header confirms this.
+**Client addresses:** Caddy overwrites client-supplied `X-Forwarded-For`, and CareerOS trusts forwarded addresses only from private-network peers. Its port is reachable only on TraceLens's Docker network.
 
-**Emergency stop:** on the instance, run:
-
-```bash
-cd /opt/careeros
-sed -i 's/^AI_ENABLED=.*/AI_ENABLED=false/' app.env
-docker compose up -d careeros
-```
-
-This recreates the container, which ends active sessions. Revoking the key in Google AI Studio also stops all spending through that key.
+**Emergency stop:** `cd /opt/careeros && sed -i 's/^AI_ENABLED=.*/AI_ENABLED=false/' app.env && docker compose up -d`. This recreates CareerOS only, and ends its sessions.
 
 ## Sessions, data retention and restarts
 
-What the server keeps:
-- Profiles, CVs, agent state and approved evidence text exist **only in the memory of the single app process**. Compose runs exactly one CareerOS container; do not scale it.
-- Each browser has a random HttpOnly, Secure, SameSite=Lax cookie. A candidate ID only works from the browser that created it. Any other browser gets the same `410 SESSION_EXPIRED`, so changing an ID reveals nothing.
+- **Where data lives:** profiles, CVs and approved evidence text exist only in the memory of the single CareerOS process. Do not scale it.
+- **Who can see it:** each browser gets an HttpOnly, Secure, SameSite=Lax cookie scoped to `/careeros/api`. Any other browser gets the same `410 SESSION_EXPIRED` for an ID it didn't create.
+- **When it is deleted:** after 120 minutes of inactivity, when CareerOS restarts or is redeployed, when the host reboots, or when the 150-session cap is reached. The UI says so and offers "Start a new profile".
+- **Uploads:** at most 7 MB, decoded in memory for one request, and never stored.
+- **Logs:** they never contain candidate content.
+- **Gemini:** content sent to Gemini is retained and used according to Google's terms for the key's tier.
+- **Same origin as TraceLens:** both apps share the same origin. The CareerOS cookie is HttpOnly and path-scoped, and neither app stores candidate data in browser storage.
 
-When data is deleted:
-- After 120 minutes without activity, after a container restart, redeploy or reboot, or when the 300-session cap is reached.
-- The UI says this on every screen and shows "Start a new profile" after an expiry.
+## Deploying (from the repository root on the Mac)
 
-Uploads and logs:
-- Uploads are at most 7 MB. They are decoded in memory for one request and never written to disk; the root filesystem is read-only.
-- Container logs are capped at 3 × 10 MB per container. They record failures with the model, HTTP status and duration, never candidate text, files or cookies; Caddy's access log removes cookies.
+1. Build and verify: `BASE_PATH=/careeros bash scripts/verify_docker.sh`. This runs 15 container checks with AI off and writes `outputs/release/careeros-<sha12>-careeros.tar.gz`.
+2. Ship: `bash deploy/shared-tracelens/ship-image.sh 16.178.65.23`.
+   - It checks that TraceLens's network exists and that more than 3 GB of disk is free.
+   - It copies the archive and checks the SHA-256 and image ID on both ends.
+   - It starts `/opt/careeros` and installs the CareerOS-only watchdog.
+   - If the release doesn't become healthy, it returns to the previous release. On the first release it stops CareerOS instead.
+3. Set the key (first time only): `bash deploy/lightsail/set-gemini-key.sh 16.178.65.23 ~/.ssh/tracelens-lightsail`. The key is read from the local `.env` and sent through SSH standard input, never printed.
+4. Add the route (first time only): `bash deploy/shared-tracelens/apply-route.sh 16.178.65.23`.
+   - It refuses unless TraceLens's Caddyfile has the exact expected hash, and stops if TraceLens isn't healthy before the change.
+   - It keeps `Caddyfile.before-careeros`, validates the patched file with TraceLens's own Caddy image, and holds TraceLens's watchdog with `.maintenance`.
+   - It restarts Caddy (a gap of about 1 s), then checks TraceLens and CareerOS over real HTTPS. **If TraceLens fails, it restores the backup automatically.**
+5. Keep TraceLens's repository in step:
+   - Apply `deploy/shared-tracelens/tracelens-repo-Caddyfile.patch` to the TraceLens repository (`git apply`).
+   - Otherwise TraceLens's next `ship-image.sh` copies its unpatched Caddyfile over the live one, which removes `/careeros` (TraceLens itself is unaffected).
 
-What goes to Google:
-- Text and files used by AI features go to Google's Gemini API.
-- How Google retains and uses them depends on the key's tier. On the free tier Google may use them to improve its products. The UI says this.
-
-## First-time setup
-
-These steps are run from the repository root on the Mac, with the scoped `tracelens-operator` AWS profile, never root.
-
-1. Provision the instance:
-   - `bash deploy/lightsail/provision.sh` shows the plan only.
-   - `bash deploy/lightsail/provision.sh --apply` creates `careeros-1`, `careeros-ip` and key pair `careeros-admin`. The private key stays at `~/.ssh/careeros-lightsail`.
-   - The firewall opens 80 and 443 publicly, and 22 only from your IP address and Lightsail browser SSH.
-   - The launch script `setup-instance.sh` installs Docker Engine and Compose from Docker's repository, plus a 2 GB swap file.
-2. Wait for setup to finish: `ssh -i ~/.ssh/careeros-lightsail ubuntu@<ip> 'cloud-init status --wait && docker compose version'`.
-3. Build and verify a release: `bash scripts/verify_docker.sh`.
-   - It builds the image from a committed tree.
-   - It checks it with AI disabled: non-root user, read-only files, direct navigation, cross-browser 410, kill switch, 413 on oversized requests, and no candidate content in logs.
-   - It writes `outputs/release/careeros-<tag>.tar.gz` (git-ignored).
-4. Ship the release: `bash deploy/lightsail/ship-image.sh <ip>`.
-   - It copies the archive, checks the SHA-256 and the image ID on both ends, and installs the configuration files.
-   - It installs the watchdog cron job and starts Compose.
-   - If the new image doesn't become healthy, it restarts the previous image.
-5. Set the key: `bash deploy/lightsail/set-gemini-key.sh <ip>`.
-   - It copies `GEMINI_API_KEY` from your local `.env` into `/opt/careeros/app.env` (mode 600) through SSH standard input. The key is never printed or put on a command line.
-6. Optional alerting: create a Healthchecks.io check, then run `ssh -t -i ~/.ssh/careeros-lightsail ubuntu@<ip> /opt/careeros/heartbeat.sh set` (it prompts for the URL with input hidden). Test it with `… heartbeat.sh test-fail`.
-
-The instance needs nothing from your Mac after this: Docker restarts both containers on reboot (`restart: unless-stopped`).
-
-## Updating
-
-Commit your changes, then run `bash scripts/verify_docker.sh` and `bash deploy/lightsail/ship-image.sh <ip>`. The previous image stays loaded for rollback, and older CareerOS images are removed.
+**Operating notes:**
+- Before `docker compose down` in `/opt/tracelens`, stop CareerOS first (`cd /opt/careeros && docker compose stop`), because it is attached to TraceLens's network. `docker compose up -d` and TraceLens's `ship-image.sh` are unaffected.
+- After an instance reboot, Docker restarts all containers (`restart: unless-stopped`). The site does not depend on the Mac.
 
 ## Rollback
 
-| Goal | How |
+| Goal | Command |
 |---|---|
-| Return to the previous release | `ssh -i ~/.ssh/careeros-lightsail ubuntu@<ip> /opt/careeros/rollback-remote.sh` |
-| Return to a named loaded tag | `… rollback-remote.sh <tag>`; list tags with `docker images careeros` |
-| Disable a broken release | `cd /opt/careeros && docker compose stop careeros` (Caddy then returns 502) |
-| Disable everything | `cd /opt/careeros && docker compose down` (keeps the certificate volume; never add `-v`) |
-| Remove all hosting cost | Delete instance `careeros-1`, release static IP `careeros-ip`, delete key pair `careeros-admin`. Never touch `tracelens-*` resources |
+| Previous CareerOS release | `ssh -i ~/.ssh/tracelens-lightsail ubuntu@16.178.65.23 /opt/careeros/rollback-app.sh` |
+| Named CareerOS release | `… rollback-app.sh <tag>`; list tags with `docker images careeros` |
+| Disable CareerOS, keep the route (`/careeros/` returns 502) | `… 'cd /opt/careeros && docker compose stop'` |
+| Remove the route: TraceLens's original Caddyfile, Caddy restart, TraceLens verified | `bash deploy/shared-tracelens/rollback-route.sh 16.178.65.23` |
+| Remove the route and stop CareerOS | `bash deploy/shared-tracelens/rollback-route.sh 16.178.65.23 --stop-careeros` |
+| Remove CareerOS entirely | Remove the route as above, then `cd /opt/careeros && docker compose down -v && docker rmi $(docker images careeros -q)`. TraceLens is untouched |
 
 ## Health checks and maintenance
 
 | What | How |
 |---|---|
-| Liveness, build, AI counters, sessions | `curl https://<ip>/api/health` |
-| Readiness | `curl https://<ip>/api/ready` (503 when not ready) |
-| Watchdog, every 5 minutes | `journalctl -t careeros-healthwatch --since today` |
-| Logs | `cd /opt/careeros && docker compose logs --tail 100 careeros` (or `caddy`) |
+| Health, build, AI counters, sessions | `curl https://16.178.65.23/careeros/api/health` |
+| Readiness | `curl https://16.178.65.23/careeros/api/ready` (503 when not ready) |
+| CareerOS watchdog, every 5 minutes | `journalctl -t careeros-healthwatch --since today` |
+| Logs | `cd /opt/careeros && docker compose logs --tail 100` |
 
-The watchdog is the same design as TraceLens's:
-- It checks the app container's health and public HTTPS with full certificate verification, warns when the certificate has under 48 hours left, and checks disk use.
-- It restarts a stopped container at most 3 times in 6 hours.
-- It pings the optional Healthchecks.io URL.
+The CareerOS watchdog checks only CareerOS:
+- its container health, and `/careeros/api/ready` over HTTPS with full certificate validation;
+- it restarts the container at most 3 times in 6 hours;
+- it never touches Caddy or TraceLens;
+- it pings `CAREEROS_HEARTBEAT_URL` in `/opt/careeros/.env` if one is set, using a separate Healthchecks.io check.
 
-Routine maintenance:
-- Ubuntu security updates install automatically.
-- Run `npm audit` monthly, then commit, verify and ship.
-- Check the Google billing page for actual Gemini spend.
-- Restarts end all sessions, so restart outside expected demo times.
+TraceLens's own watchdog still owns the certificate and the edge.
+
+**Monthly maintenance:**
+- run `npm audit`, then commit, verify and ship;
+- check actual Gemini spend in Google's billing page.
+
+Restarts end CareerOS sessions, so restart outside expected demo times.
+
+## Alternative, not used: separate instance
+
+`deploy/lightsail/` contains a tested configuration for running CareerOS on its own US$7/month instance with its own Caddy. It was **not provisioned**; co-hosting was chosen instead.

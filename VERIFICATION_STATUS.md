@@ -102,9 +102,51 @@ Details are in `docs/BUILD_CHANGE_LOG.md`.
 - The goal sentence "Seeking <goal>." reads awkwardly for some goals. It is coupled to the grounding audit's exemption for its own generated sentence, so it was left unchanged.
 - Live outputs vary with model load. A fallback result is labelled as a fallback, not as a live pass.
 
+### Docker image and shared-host rehearsal (16 December 2026)
+
+**Release checks.** `scripts/verify_docker.sh` builds from a committed tree and checks the container with AI off:
+- root build: 11/11 checks;
+- `BASE_PATH=/careeros` build: 15/15 checks.
+
+The checks cover:
+- no key in the image, a non-root user and read-only application files;
+- direct navigation, and assets and cookie scoped to `/careeros`;
+- a cross-browser 410, the kill switch returning 503, a 413 for oversized requests, and no candidate content in logs.
+
+**Image built as on the server, without the shared route.** A live browser run passed 23/23 steps with about 15 Gemini requests.
+
+**Shared-host rehearsal.** It used TraceLens's production image and Compose file, plus the patched Caddyfile with a local certificate instead of Let's Encrypt (details in `docs/DEPLOYMENT.md`).
+- TraceLens responses were byte-identical with and without the patch.
+- CareerOS browser flows at `/careeros/` passed:
+  - desktop, AI off: 23/23 steps;
+  - mobile: 23/23 steps;
+  - desktop, live: 23/23 steps with 32 Gemini requests. Google returned 503 twice; the user saw a plain message and a retry succeeded.
+- There were no CSP violations.
+- Rolling back the route left TraceLens serving normally.
+
+**Measurements (cgroup peaks):**
+
+| Scenario | CareerOS memory peak |
+|---|---|
+| Live workflow | 90 MiB |
+| 16 concurrent 7 MB uploads, before the upload gate | 297 MiB |
+| 24 concurrent 7 MB uploads, with the gate | 151–153 MiB; extras received 429 and there were no 502s |
+
+**Defects found and fixed:**
+- `TRUST_PROXY=false` crashed startup.
+- `/careeros/` redirected to itself.
+- TraceLens's deferred site-wide headers would have blocked the microphone and inline styles under `/careeros`.
+- Upload bursts nearly reached the container memory limit.
+
+### GitHub
+
+- Repository: https://github.com/srivishnumahendran/careeros (**private**).
+- The `main` branch holds this work. The branch `assessment-1-ai-studio-export` preserves the history of the earlier public repository `evidence-based-ai-cv-builder`, which was left unchanged.
+- The CI workflow (typecheck, tests, build and Docker build, with no secrets) passed on the pushed commits. Each run's result is on the repository's Actions page.
+
 ### Production
 
-**Not yet deployed.** Deployment is waiting for approval of the new Lightsail instance (see `docs/DEPLOYMENT.md`). This section will record the URL, build and production checks.
+**Not yet deployed.** The co-hosting assessment is complete. Production changes are waiting for a GO decision; see `docs/DEPLOYMENT.md`.
 
 ## Historical: authoring environment (superseded by the sections above)
 

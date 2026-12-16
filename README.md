@@ -1,5 +1,9 @@
 # CareerOS: Multimodal CV Builder
 
+**Live demo:** https://16.178.65.23/careeros/ (temporary-session demo; use synthetic details) · **Source:** https://github.com/srivishnumahendran/careeros (private)
+
+Team project: see `INTEGRATION_README.md` for teammate contributions and attribution. No licence has been chosen; all rights are reserved by the authors until one is added.
+
 A locally runnable full-stack CV Builder, now with **Project Evidence**, **Interview Practice**, and **CV Review**. For full setup and testing instructions, see [README_CAREEROS.md](README_CAREEROS.md). The original confirmed-profile, retrieval, CV generation and PDF workflow are retained.
 
 ## Assessment mapping

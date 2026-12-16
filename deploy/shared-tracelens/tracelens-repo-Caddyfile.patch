@@ -1,0 +1,34 @@
+--- a/deploy/lightsail/Caddyfile	2026-12-16 19:49:02
++++ b/deploy/lightsail/Caddyfile	2026-12-16 19:49:02
+@@ -41,9 +41,30 @@
+ 
+ 	encode zstd gzip
+ 
++
++	# ---- CareerOS: separate Compose project in /opt/careeros, served at /careeros/ ----
++	# To detach: restore Caddyfile.before-careeros and restart Caddy (see CareerOS docs/DEPLOYMENT.md).
++	redir /careeros /careeros/ 308
++	handle /careeros/* {
++		# CareerOS's own policy: it needs inline styles (React/motion) and the microphone
++		# (Interview Practice recording), both of which TraceLens's policy forbids.
++		header {
++			Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
++			Permissions-Policy "camera=(), microphone=(self), geolocation=(), interest-cohort=()"
++			X-Content-Type-Options nosniff
++			Referrer-Policy no-referrer
++			X-Frame-Options DENY
++			-Server
++		}
++		reverse_proxy careeros:3000
++	}
++	# ---- end CareerOS ----
++
+ 	reverse_proxy tracelens:8502
+ 
+-	header {
++	# CareerOS is served under /careeros with its own headers (see the CareerOS block below).
++	@tracelens_paths not path /careeros /careeros/*
++	header @tracelens_paths {
+ 		# Same-origin only. The one inline script (theme set before first paint, frontend/index.html)
+ 		# is allowed by hash; tests/test_server.py fails if the script and this hash drift apart.
+ 		# Evidence images are data: URLs and previews are blob: URLs.
