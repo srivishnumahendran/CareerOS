@@ -1,6 +1,6 @@
 # CareerOS: Multimodal CV Builder
 
-**Live demo:** https://16.178.65.23/careeros/ (temporary-session demo; use synthetic details) · **Source:** https://github.com/srivishnumahendran/careeros (private)
+**Live demo:** https://16.178.65.23/careeros/ (temporary-session demo; use synthetic details) · **Source:** https://github.com/srivishnumahendran/CareerOS
 
 Team project: see `INTEGRATION_README.md` for teammate contributions and attribution. No licence has been chosen; all rights are reserved by the authors until one is added.
 

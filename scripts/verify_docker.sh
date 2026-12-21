@@ -48,6 +48,8 @@ ok "health reports build $REV"
 [ "$(docker exec "$CID" id -u)" != 0 ] || fail "runs as root"; ok "runs as non-root uid $(docker exec "$CID" id -u)"
 docker exec "$CID" sh -c 'touch /app/probe' 2>/dev/null && fail "application files are writable"; ok "application files read-only"
 [ "$(curl -s -o /dev/null -w '%{http_code}' $BASE/some/deep/route)" = 200 ] || fail "SPA deep route"; ok "direct navigation serves the app"
+icon=$(curl -sf $BASE/ | sed -nE 's/.*<link rel="icon"[^>]*href="([^"]+)".*/\1/p')
+[[ "$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "http://127.0.0.1:$PORT$icon")" == "200 image/svg+xml"* ]] || fail "favicon ($icon)"; ok "favicon served at $icon"
 if [ -n "$BP" ]; then
   grep -q "src=\"$BP/assets/" <(curl -sf $BASE/) || fail "assets not under $BP"; ok "assets are under $BP/"
   [ "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' http://127.0.0.1:$PORT$BP)" = "301 http://127.0.0.1:$PORT$BP/" ] || fail "$BP does not redirect to $BP/"; ok "$BP redirects to $BP/"
