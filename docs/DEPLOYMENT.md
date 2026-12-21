@@ -8,7 +8,7 @@ It is a **temporary-session demo**: there are no accounts and no database, and n
 |---|---|
 | Live demo | https://16.178.65.23/careeros/ (deployed 2026-12-16; see `VERIFICATION_STATUS.md`) |
 | TraceLens | https://16.178.65.23/tracelens/ (`/` redirects there temporarily) |
-| GitHub | https://github.com/srivishnumahendran/careeros (private) |
+| GitHub | https://github.com/srivishnumahendran/CareerOS |
 | Instance | `tracelens-1`, ap-southeast-2 (Sydney), `small_3_2` (2 GB RAM, 2 vCPU burstable, 60 GB disk), already paid for by TraceLens |
 | CareerOS files on the instance | `/opt/careeros`: a separate Compose project with its own `.env`, `app.env`, image, volume and cron job |
 | Running build | `GET /careeros/api/health` → `build` (full commit SHA). `/opt/careeros/releases.log` records each release and the one before it |
