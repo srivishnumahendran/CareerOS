@@ -7,7 +7,7 @@ It is a **temporary-session demo**: there are no accounts and no database, and n
 | Item | Value |
 |---|---|
 | Live demo | https://16.178.65.23/careeros/ (deployed 2026-12-16; see `VERIFICATION_STATUS.md`) |
-| TraceLens (unchanged) | `https://16.178.65.23/` |
+| TraceLens | https://16.178.65.23/tracelens/ (`/` redirects there temporarily) |
 | GitHub | https://github.com/srivishnumahendran/careeros (private) |
 | Instance | `tracelens-1`, ap-southeast-2 (Sydney), `small_3_2` (2 GB RAM, 2 vCPU burstable, 60 GB disk), already paid for by TraceLens |
 | CareerOS files on the instance | `/opt/careeros`: a separate Compose project with its own `.env`, `app.env`, image, volume and cron job |
@@ -55,9 +55,9 @@ No swap is counted.
 
 TraceLens's Caddy owns ports 80 and 443 and has a single site block. CareerOS joins TraceLens's existing Docker network (`tracelens_default`) as `careeros:3000`, and **publishes no port**.
 
-The one shared change, made by `deploy/shared-tracelens/patch_tracelens_caddyfile.py`, has two parts:
-1. **A `/careeros` route.** `/careeros` gets a 308 redirect to `/careeros/`, and `/careeros/*` is proxied to CareerOS with CareerOS's own headers. These allow inline styles and the microphone (for Interview Practice); TraceLens forbids both.
-2. **A path matcher on TraceLens's site-wide `header` block.** It is added (`@tracelens_paths not path /careeros /careeros/*`) so that block no longer applies under `/careeros`. That block contains `-Server`, which makes Caddy apply it when the response is written, so it cannot be overridden from inside a route.
+Each app on the server has its own path. The proxy configuration, including CareerOS's route, is in the **TraceLens repository**: `deploy/lightsail/Caddyfile`, with instructions in `deploy/lightsail/RUNBOOK.md`. CareerOS's part is one block:
+- `/careeros` gets a 308 redirect to `/careeros/`;
+- `/careeros/*` is proxied to CareerOS with its own headers. These allow inline styles and the microphone (for Interview Practice); TraceLens's headers forbid both and apply only to TraceLens's routes.
 
 The CareerOS image is built with `BASE_PATH=/careeros`:
 - assets are under `/careeros/assets/` and API calls go to `/careeros/api/...`;
@@ -65,7 +65,7 @@ The CareerOS image is built with `BASE_PATH=/careeros`:
 - direct navigation to any `/careeros/...` URL serves the app;
 - the image serves nothing outside `/careeros`.
 
-### Local rehearsal results
+### Local rehearsal results (16 December 2026, original layout with TraceLens at `/`)
 
 The rehearsal used TraceLens's production image and production Compose file, plus the patched Caddyfile. The only difference from production was a local certificate instead of Let's Encrypt.
 
@@ -127,11 +127,14 @@ A browser's blank, unused profile is reused on reload, so only real new profiles
    - It starts `/opt/careeros` and installs the CareerOS-only watchdog.
    - If the release doesn't become healthy, it returns to the previous release. On the first release it stops CareerOS instead.
 3. Set the key (first time only): `bash deploy/lightsail/set-gemini-key.sh 16.178.65.23 ~/.ssh/tracelens-lightsail`. The key is read from the local `.env` and sent through SSH standard input, never printed.
-4. Add the route (first time only): `bash deploy/shared-tracelens/apply-route.sh 16.178.65.23`.
-   - It refuses unless TraceLens's Caddyfile has the exact expected hash, and stops if TraceLens isn't healthy before the change.
-   - It keeps `Caddyfile.before-careeros`, validates the patched file with TraceLens's own Caddy image, and holds TraceLens's watchdog with `.maintenance`.
-   - It restarts Caddy (a gap of about 1 s), then checks TraceLens and CareerOS over real HTTPS. **If TraceLens fails, it restores the backup automatically.**
-5. TraceLens's repository holds the same Caddyfile (PR #4, merged as `777d445`), so TraceLens's `ship-image.sh` keeps `/careeros`.
+4. The route already exists, so a release does not touch the proxy. To change or re-create it, edit the CareerOS block in the TraceLens repository's `deploy/lightsail/Caddyfile`, then run there:
+
+   ```bash
+   bash scripts/verify_routing.sh <tracelens-tag> careeros:<careeros-tag>   # rehearse locally
+   bash deploy/lightsail/apply-config.sh 16.178.65.23
+   ```
+
+   `apply-config.sh` validates the file, backs up the current one, restarts Caddy (a gap of about 1 s), checks both apps over real HTTPS, and restores the backup if a check fails.
 
 **Operating notes:**
 - Before `docker compose down` in `/opt/tracelens`, stop CareerOS first (`cd /opt/careeros && docker compose stop`), because it is attached to TraceLens's network. `docker compose up -d` and TraceLens's `ship-image.sh` are unaffected.
@@ -144,9 +147,11 @@ A browser's blank, unused profile is reused on reload, so only real new profiles
 | Previous CareerOS release | `ssh -i ~/.ssh/tracelens-lightsail ubuntu@16.178.65.23 /opt/careeros/rollback-app.sh` |
 | Named CareerOS release | `… rollback-app.sh <tag>`; list tags with `docker images careeros` |
 | Disable CareerOS, keep the route (`/careeros/` returns 502) | `… 'cd /opt/careeros && docker compose stop'` |
-| Remove the route: TraceLens's original Caddyfile, Caddy restart, TraceLens verified | `bash deploy/shared-tracelens/rollback-route.sh 16.178.65.23` |
-| Remove the route and stop CareerOS | `bash deploy/shared-tracelens/rollback-route.sh 16.178.65.23 --stop-careeros` |
+| Remove the route | In the TraceLens repository, delete the block from `---- CareerOS` to `---- end CareerOS ----` in `deploy/lightsail/Caddyfile` and run `bash deploy/lightsail/apply-config.sh 16.178.65.23`. Then stop CareerOS as above and remove `/etc/cron.d/careeros-healthwatch` |
+| Restore the previous proxy configuration | On the instance: `/opt/tracelens/apply-config.sh --rollback /opt/tracelens/backups/<UTC time>` (the paths are in `/opt/tracelens/releases.log`) |
 | Remove CareerOS entirely | Remove the route as above, then `cd /opt/careeros && docker compose down -v && docker rmi $(docker images careeros -q)`. TraceLens is untouched |
+
+The earlier `apply-route.sh` and `rollback-route.sh` were removed on 21 December 2026. They restored a Caddyfile that serves TraceLens at `/`, which would have undone its move to `/tracelens/`.
 
 ## Health checks and maintenance
 

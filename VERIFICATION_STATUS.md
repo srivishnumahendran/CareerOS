@@ -190,6 +190,20 @@ The checks cover:
   - Locally in Chrome at 390 px: a limited browser sees the amber notice with its retry time, the typed text is kept, and both buttons are disabled.
 - **Resources after deployment:** about 1.1 GB of host RAM available; CareerOS 49 MiB (peak 66 MiB, limit 320); TraceLens 286 MiB (unchanged); disk 14%; no unexpected restarts; both watchdogs OK.
 
+### Production update (21 December 2026)
+
+| Item | Value |
+|---|---|
+| Current image | `careeros:0c78ce1e22ca-careeros`, image ID `sha256:51a10c893020bb87304eabb7582c8831e543f1dccbdceeafb3cda9d8dddead33`, from commit `0c78ce1`, deployed 04:20 UTC. It adds a favicon; nothing else in the image changed |
+| Previous image (rollback) | `careeros:d2c1848d4812-careeros`, still loaded on the instance |
+| Proxy | TraceLens moved to `/tracelens/`; `/` redirects there temporarily. CareerOS's URL is unchanged. The proxy is now managed only from the TraceLens repository, so the route scripts here were removed (see `docs/DEPLOYMENT.md`) |
+
+- **Before release:** typecheck, 179/179 tests, and 16/16 container checks (one new, for the favicon).
+- **Browser:** the page loads and refreshes in Chrome with no console messages. Before this release it logged a 404 for `/favicon.ico`.
+- **Live AI workflow** (API, synthetic candidate, 7 Gemini requests): introduction extraction, profile confirmation, job retrieval with Gemini embeddings (`graduate_ai_engineer` in the top three), job analysis, CV generation (16 of 16 claims grounded in the deterministic audit), profile design, CV review and PDF export all succeeded.
+- **Not repeated:** evidence image analysis, interview audio and the microphone. They were last checked on 16 December.
+- **Observation, not fixed:** in this run the AI's CV review said the generated CV repeated content under Education and Achievements.
+
 ### Completion status
 
 **Complete** (16 December 2026). Every agreed check has passed: automated checks, the live workflow in a real browser, PDF export, session protection, limits, resources and monitoring. The only exception is live microphone recording, which could not be automated; the owner's manual test confirms it works. No further features, deployments or budget alerts are planned under this milestone.
